@@ -49,7 +49,8 @@ export const config = {
     //     - _next/static
     //     - _next/image
     //     - images  <--- เพิ่ม 'images' เข้าไปในรายการเพิกเฉย
-    //     - favicon.ico
-    '/((?!api|_next/static|_next/image|images|favicon.ico).*)'
+    //     - favicon.ico, sitemap.xml, robots.txt
+    //     - ไฟล์ใดๆ ที่มีนามสกุล (เช่น ไฟล์ใน public/) — ห้าม redirect ไป locale
+    '/((?!api|_next/static|_next/image|images|favicon.ico|sitemap.xml|robots.txt|.*\\..*).*)'
   ]
 };
