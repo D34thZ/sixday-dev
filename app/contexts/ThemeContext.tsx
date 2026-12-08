@@ -2,6 +2,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { siteConfig } from '../../lib/siteConfig';
 
 type Theme = 'light' | 'dark' | 'system';
 
@@ -13,7 +14,24 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-const LOCAL_STORAGE_KEY = 'sixday-dev-theme';
+const LOCAL_STORAGE_KEY = siteConfig.themeStorageKey;
+const LEGACY_STORAGE_KEY = siteConfig.legacyThemeStorageKey;
+
+// อ่านค่า theme และย้ายค่าจาก key เดิม (ถ้ามี) มาไว้ key ใหม่
+function readStoredTheme(): Theme | null {
+  try {
+    let stored = localStorage.getItem(LOCAL_STORAGE_KEY);
+    const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (!stored && legacy) {
+      localStorage.setItem(LOCAL_STORAGE_KEY, legacy);
+      stored = legacy;
+    }
+    if (legacy !== null) localStorage.removeItem(LEGACY_STORAGE_KEY);
+    return stored as Theme | null;
+  } catch {
+    return null;
+  }
+}
 
 export function CustomThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => {
@@ -22,7 +40,7 @@ export function CustomThemeProvider({ children }: { children: React.ReactNode })
       return 'system';
     }
     // 2. (สำหรับ Client) อ่านค่าจาก localStorage
-    return (localStorage.getItem(LOCAL_STORAGE_KEY) as Theme) || 'system';
+    return readStoredTheme() || 'system';
   });
   
   const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>('light');
@@ -46,10 +64,14 @@ export function CustomThemeProvider({ children }: { children: React.ReactNode })
     setResolvedTheme(actualTheme);
     
     // 6. บันทึกลง localStorage (ถ้าไม่ใช่ 'system')
-    if (theme !== 'system') {
-      localStorage.setItem(LOCAL_STORAGE_KEY, theme);
-    } else {
-      localStorage.removeItem(LOCAL_STORAGE_KEY);
+    try {
+      if (theme !== 'system') {
+        localStorage.setItem(LOCAL_STORAGE_KEY, theme);
+      } else {
+        localStorage.removeItem(LOCAL_STORAGE_KEY);
+      }
+    } catch {
+      // localStorage ใช้ไม่ได้ (เช่น private mode) — ข้าม
     }
     
     // 7. เพิ่ม Listener เพื่อตรวจจับการเปลี่ยนแปลง 'system'
