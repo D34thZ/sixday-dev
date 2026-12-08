@@ -40,7 +40,7 @@ const mockProjects: Project[] = [
   },
   {
     id: 4,
-    title: "ELIX Warranty - ระบบรับประกันฟิล์ม (Next.js & Firebase)",
+    title: "ELIX Warranty - ระบบรับประกัน (Next.js & Firebase)",
     categoryKey: "fullStack",
     imageUrl: "/images/work/elix-warranty-desktop.webp",
     projectUrl: "https://warranty.elixthailand.com/check"
