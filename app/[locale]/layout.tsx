@@ -1,6 +1,8 @@
 // 📍 ที่อยู่ไฟล์: app/[locale]/layout.tsx
 
 import { ReactNode } from 'react';
+import type { Metadata } from 'next';
+import { siteConfig } from '../../lib/siteConfig';
 import '../globals.css'; 
 import { ClientProviders } from "../ClientProviders";
 import { NewNavbar } from "../components/layout/NewNavbar";
@@ -26,10 +28,40 @@ const thNav = {
   contact: "ติดต่อ"
 };
 
-export const metadata = {
-  title: "sixday.dev",
-  description: "Kritsada's Portfolio",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale: rawLocale } = await params;
+  const locale = (siteConfig.locales as readonly string[]).includes(rawLocale)
+    ? rawLocale
+    : siteConfig.defaultLocale;
+  const languages: Record<string, string> = {};
+  for (const l of siteConfig.locales) languages[l] = `/${l}`;
+  languages['x-default'] = `/${siteConfig.defaultLocale}`;
+
+  return {
+    metadataBase: new URL(siteConfig.url),
+    title: siteConfig.title,
+    description: siteConfig.description,
+    alternates: {
+      canonical: `/${locale}`,
+      languages,
+    },
+    openGraph: {
+      type: 'website',
+      siteName: siteConfig.name,
+      title: siteConfig.title.default,
+      description: siteConfig.description,
+      url: `/${locale}`,
+      locale: siteConfig.ogLocales[locale],
+      alternateLocale: siteConfig.locales
+        .filter((l) => l !== locale)
+        .map((l) => siteConfig.ogLocales[l]),
+    },
+  };
+}
 
 const inter = Inter({ subsets: ['latin'] });
 
