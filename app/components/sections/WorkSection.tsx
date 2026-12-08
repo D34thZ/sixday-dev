@@ -21,35 +21,35 @@ const mockProjects: Project[] = [
     id: 1,
     title: "JOBESAN - เว็บแอปหางาน (React & Supabase)",
     categoryKey: "fullStack", // <-- (ตอนนี้ TypeScript ตรวจสอบแล้วว่า 'fullStack' ถูกต้อง)
-    imageUrl: "images/job-details-page.jpg",
+    imageUrl: "/images/job-details-page.jpg",
     projectUrl: "https://github.com/sixday-dev/jobesan-app-showcase" 
   },
   {
     id: 2,
     title: "ZEAL PROTECH - เว็บไซต์ Renewal (HTML/CSS/JS)",
     categoryKey: "uiUx", // <-- (ถูกต้อง)
-    imageUrl: "images/zeal-home-desktop.jpg",
+    imageUrl: "/images/zeal-home-desktop.jpg",
     projectUrl: "https://github.com/sixday-dev/zeal-website-showcase"
   },
   {
     id: 3,
     title: "UDA Website - การยกเครื่อง UI/UX (React)",
     categoryKey: "uiUx", // <-- (ถูกต้อง)
-    imageUrl: "images/about-us-page.jpg",
+    imageUrl: "/images/about-us-page.jpg",
     projectUrl: "https://github.com/sixday-dev/uda-website-showcase"
   },
   {
     id: 4,
     title: "ZEAL Warranty - ระบบประกันและวิเคราะห์ข้อมูล (Data-Driven)",
     categoryKey: "data", // <-- (ถูกต้อง)
-    imageUrl: "images/dashboard-qr-print.jpg",
+    imageUrl: "/images/dashboard-qr-print.jpg",
     projectUrl: "https://github.com/sixday-dev/zeal-warranty-system"
   },
   {
     id: 5,
     title: "UD Auto Glass - ระบบจองคิวและ Dashboard (Full-Stack)",
     categoryKey: "fullStack", // <-- (ถูกต้อง)
-    imageUrl: "images/booking-step2-calendar.jpg",
+    imageUrl: "/images/booking-step2-calendar.jpg",
     projectUrl: "https://github.com/sixday-dev/showcase-ud-auto-glass-UDG"
   },
   
