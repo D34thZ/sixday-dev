@@ -23,7 +23,9 @@ export function middleware(request: NextRequest) {
   
   // TAG: [Routing] (คงเดิม) ถ้าไม่มี (เช่น / หรือ /about)
   if (!pathnameHasLocale) {
-    const newUrl = new URL(`/${defaultLocale}${pathname}`, request.url);
+    // '/' ต้องไป '/th' (ไม่มี trailing slash) ให้ตรงกับ canonical/sitemap
+    const target = pathname === '/' ? `/${defaultLocale}` : `/${defaultLocale}${pathname}`;
+    const newUrl = new URL(target, request.url);
     return NextResponse.redirect(newUrl);
   }
 
