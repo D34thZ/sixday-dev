@@ -13,6 +13,10 @@ export const siteConfig = {
   locales: ['th', 'en'] as const,
   defaultLocale: 'th' as const,
   ogLocales: { th: 'th_TH', en: 'en_US' } as Record<string, string>,
+  social: {
+    github: 'https://github.com/D34thZ',
+    tiktok: 'https://www.tiktok.com/@sixnine.dev',
+  },
   themeStorageKey: 'sixnine-dev-theme',
   // key เดิมก่อน rebrand ใช้สำหรับย้ายค่า theme ของผู้ใช้เดิมเท่านั้น
   legacyThemeStorageKey: 'sixday-dev-theme',

@@ -9,6 +9,7 @@ import WorkSection from '../components/sections/WorkSection';
 import ExperienceSection from '../components/sections/ExperienceSection';
 import ContactSection from '../components/sections/ContactSection'; 
 import Footer from '../components/layout/Footer'; // <--- Import Footer Component
+import { siteConfig } from '../../lib/siteConfig';
 
 // (Icons ทั้งหมดคงเดิม)
 const IconReact = (props: React.SVGProps<SVGSVGElement>) => (
@@ -136,10 +137,10 @@ const enContent = {
     phoneRaw: "+66800606884", 
     socialTitle: "Find me online",
     links: {
-      github: "https://github.com/sixday-dev", 
+      github: siteConfig.social.github, 
       facebook: "https://www.facebook.com/k.khunon",
       instagram: "https://www.instagram.com/krishkhunon",
-      tiktok: "https://www.tiktok.com/@chrisparker6969",
+      tiktok: siteConfig.social.tiktok,
       line: "https://line.me/ti/p/whgj96JBlW",
       whatsapp: "https://wa.me/66800606884"
     }
@@ -244,10 +245,10 @@ const thContent = {
     phoneRaw: "+66800606884", 
     socialTitle: "ช่องทางติดตาม",
     links: {
-      github: "https://github.com/sixday-dev", 
+      github: siteConfig.social.github, 
       facebook: "https://www.facebook.com/k.khunon",
       instagram: "https://www.instagram.com/krishkhunon/",
-      tiktok: "https://www.tiktok.com/@chrisparker6969",
+      tiktok: siteConfig.social.tiktok,
       line: "https://line.me/ti/p/whgj96JBlW",
       whatsapp: "https://wa.me/66800606884"
     }
