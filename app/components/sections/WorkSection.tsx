@@ -19,28 +19,28 @@ const mockProjects: Project[] = [
   // --- ผลงานใหม่ (แสดงก่อน) ---
   {
     id: 1,
-    title: "27Speed - เว็บไซต์ศูนย์บริการรถยนต์ครบวงจร (Next.js)",
+    title: "27Speed - เว็บศูนย์บริการรถยนต์ (Next.js)",
     categoryKey: "fullStack",
     imageUrl: "/images/work/27speed-desktop.webp",
     projectUrl: "https://27speed.com"
   },
   {
     id: 2,
-    title: "ELIX Thailand - เว็บไซต์แบรนด์ฟิล์มกรองแสง Hi-End (Next.js)",
+    title: "ELIX Thailand - เว็บแบรนด์ฟิล์ม Hi-End (Next.js)",
     categoryKey: "fullStack",
     imageUrl: "/images/work/elixthailand-desktop.webp",
     projectUrl: "https://elixthailand.com"
   },
   {
     id: 3,
-    title: "UD Auto Glass - เว็บไซต์ศูนย์บริการกระจกรถยนต์ (Next.js)",
+    title: "UD Auto Glass - เว็บศูนย์กระจกรถยนต์ (Next.js)",
     categoryKey: "fullStack",
     imageUrl: "/images/work/udautoglass-desktop.webp",
     projectUrl: "https://udautoglass.com"
   },
   {
     id: 4,
-    title: "ELIX Warranty - ระบบรับประกันฟิล์มกรองแสง (Next.js & Firebase)",
+    title: "ELIX Warranty - ระบบรับประกันฟิล์ม (Next.js & Firebase)",
     categoryKey: "fullStack",
     imageUrl: "/images/work/elix-warranty-desktop.webp",
     projectUrl: "https://warranty.elixthailand.com/check"
