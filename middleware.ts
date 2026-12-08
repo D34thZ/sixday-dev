@@ -23,7 +23,9 @@ export function middleware(request: NextRequest) {
   
   // TAG: [Routing] (คงเดิม) ถ้าไม่มี (เช่น / หรือ /about)
   if (!pathnameHasLocale) {
-    const newUrl = new URL(`/${defaultLocale}${pathname}`, request.url);
+    // '/' ต้องไป '/th' (ไม่มี trailing slash) ให้ตรงกับ canonical/sitemap
+    const target = pathname === '/' ? `/${defaultLocale}` : `/${defaultLocale}${pathname}`;
+    const newUrl = new URL(target, request.url);
     return NextResponse.redirect(newUrl);
   }
 
@@ -49,7 +51,8 @@ export const config = {
     //     - _next/static
     //     - _next/image
     //     - images  <--- เพิ่ม 'images' เข้าไปในรายการเพิกเฉย
-    //     - favicon.ico
-    '/((?!api|_next/static|_next/image|images|favicon.ico).*)'
+    //     - favicon.ico, sitemap.xml, robots.txt
+    //     - ไฟล์ใดๆ ที่มีนามสกุล (เช่น ไฟล์ใน public/) — ห้าม redirect ไป locale
+    '/((?!api|_next/static|_next/image|images|favicon.ico|sitemap.xml|robots.txt|.*\\..*).*)'
   ]
 };

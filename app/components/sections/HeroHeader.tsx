@@ -3,6 +3,7 @@
 
 // TAG: [THE-FIX] (1/2) Import 'HTMLCanvasElement' Type
 import React, { useEffect, useRef, useState } from 'react';
+import { siteConfig } from '../../../lib/siteConfig';
 
 // * TAG: [i18n-FIX] (3/6)
 // * อัปเดต Interface ให้รองรับ 'buttons'
@@ -176,10 +177,10 @@ export default function HeroHeader({ t }: HeroHeaderProps) {
       <div className="relative z-10 flex flex-col items-center justify-center h-full px-4 text-center">
         <div className="relative mb-6">
           <h1 className="relative text-7xl md:text-8xl lg:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-br from-slate-900 via-slate-700 to-slate-900 dark:from-slate-100 dark:via-slate-300 dark:to-white tracking-tight">
-            SIXDAY
+            {siteConfig.nameUpper}
           </h1>
           <div className="absolute inset-0 text-7xl md:text-8xl lg:text-9xl font-black text-blue-500/5 dark:text-blue-400/10 blur-2xl">
-            SIXDAY
+            {siteConfig.nameUpper}
           </div>
         </div>
         <div className="space-y-5 max-w-3xl">
