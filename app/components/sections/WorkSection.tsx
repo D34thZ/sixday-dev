@@ -19,10 +19,10 @@ const mockProjects: Project[] = [
   // --- ผลงานใหม่ (แสดงก่อน) ---
   {
     id: 1,
-    title: "ELIX Warranty - ระบบรับประกันฟิล์มกรองแสง (Next.js & Firebase)",
+    title: "27Speed - เว็บไซต์ศูนย์บริการรถยนต์ครบวงจร (Next.js)",
     categoryKey: "fullStack",
-    imageUrl: "/images/work/elix-warranty-desktop.webp",
-    projectUrl: "https://warranty.elixthailand.com/check"
+    imageUrl: "/images/work/27speed-desktop.webp",
+    projectUrl: "https://27speed.com"
   },
   {
     id: 2,
@@ -40,10 +40,10 @@ const mockProjects: Project[] = [
   },
   {
     id: 4,
-    title: "27Speed - เว็บไซต์ศูนย์บริการรถยนต์ครบวงจร (Next.js)",
+    title: "ELIX Warranty - ระบบรับประกันฟิล์มกรองแสง (Next.js & Firebase)",
     categoryKey: "fullStack",
-    imageUrl: "/images/work/27speed-desktop.webp",
-    projectUrl: "https://27speed.com"
+    imageUrl: "/images/work/elix-warranty-desktop.webp",
+    projectUrl: "https://warranty.elixthailand.com/check"
   },
 
   // --- ผลงานเดิม ---
