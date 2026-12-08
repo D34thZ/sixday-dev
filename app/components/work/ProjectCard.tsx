@@ -80,7 +80,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, tCard, cardStyle }) 
       {/* TAG: Text Content (คงเดิม) */}
       <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
         
-        <h3 className="text-xl md:text-2xl font-bold mb-1 truncate">
+        <h3 className="text-xl md:text-2xl font-bold mb-1 line-clamp-2">
           {project.title}
         </h3>
         

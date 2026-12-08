@@ -16,37 +16,67 @@ import Spline from "@splinetool/react-spline";
 // TAG: [THE-FIX] (2/3) 📍📍📍 นี่คือจุดที่แก้ไข (จุดที่ 2) 📍📍📍
 // เรากำหนด Type 'Project[]' ให้กับ Array นี้
 const mockProjects: Project[] = [
-  // --- Pattern 1 (Index 0-4) ---
+  // --- ผลงานใหม่ (แสดงก่อน) ---
   {
     id: 1,
+    title: "27Speed - เว็บศูนย์บริการรถยนต์ (Next.js)",
+    categoryKey: "fullStack",
+    imageUrl: "/images/work/27speed-desktop.webp",
+    projectUrl: "https://27speed.com"
+  },
+  {
+    id: 2,
+    title: "ELIX Thailand - เว็บแบรนด์ฟิล์ม Hi-End (Next.js)",
+    categoryKey: "fullStack",
+    imageUrl: "/images/work/elixthailand-desktop.webp",
+    projectUrl: "https://elixthailand.com"
+  },
+  {
+    id: 3,
+    title: "UD Auto Glass - เว็บศูนย์กระจกรถยนต์ (Next.js)",
+    categoryKey: "fullStack",
+    imageUrl: "/images/work/udautoglass-desktop.webp",
+    projectUrl: "https://udautoglass.com"
+  },
+  {
+    id: 4,
+    title: "ELIX Warranty - ระบบรับประกัน (Next.js & Firebase)",
+    categoryKey: "fullStack",
+    imageUrl: "/images/work/elix-warranty-desktop.webp",
+    projectUrl: "https://warranty.elixthailand.com/check"
+  },
+
+  // --- ผลงานเดิม ---
+  {
+    id: 5,
     title: "JOBESAN - เว็บแอปหางาน (React & Supabase)",
     categoryKey: "fullStack", // <-- (ตอนนี้ TypeScript ตรวจสอบแล้วว่า 'fullStack' ถูกต้อง)
     imageUrl: "/images/job-details-page.jpg",
     projectUrl: "https://github.com/sixday-dev/jobesan-app-showcase" 
   },
   {
-    id: 2,
+    id: 6,
     title: "ZEAL PROTECH - เว็บไซต์ Renewal (HTML/CSS/JS)",
     categoryKey: "uiUx", // <-- (ถูกต้อง)
     imageUrl: "/images/zeal-home-desktop.jpg",
     projectUrl: "https://github.com/sixday-dev/zeal-website-showcase"
   },
   {
-    id: 3,
+    id: 7,
     title: "UDA Website - การยกเครื่อง UI/UX (React)",
     categoryKey: "uiUx", // <-- (ถูกต้อง)
     imageUrl: "/images/about-us-page.jpg",
     projectUrl: "https://github.com/sixday-dev/uda-website-showcase"
   },
   {
-    id: 4,
+    id: 8,
     title: "ZEAL Warranty - ระบบประกันและวิเคราะห์ข้อมูล (Data-Driven)",
     categoryKey: "data", // <-- (ถูกต้อง)
     imageUrl: "/images/dashboard-qr-print.jpg",
     projectUrl: "https://github.com/sixday-dev/zeal-warranty-system"
   },
   {
-    id: 5,
+    id: 9,
     title: "UD Auto Glass - ระบบจองคิวและ Dashboard (Full-Stack)",
     categoryKey: "fullStack", // <-- (ถูกต้อง)
     imageUrl: "/images/booking-step2-calendar.jpg",
