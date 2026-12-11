@@ -8,11 +8,16 @@ import { useCustomTheme } from '../../contexts/ThemeContext';
 import { motion } from 'framer-motion';
 import { Sun, Moon } from 'lucide-react';
 import React from 'react';
+import { useParams } from 'next/navigation';
+import { navLabels } from '../../../data/nav';
+import { pick } from '../../../lib/i18n';
 
 export function ThemeToggle() {
   
   // TAG: [THE-FIX] (1/2) ลบ 'theme' ที่ไม่ได้ใช้ออก (แก้ Warning)
   const { setTheme, resolvedTheme } = useCustomTheme();
+  const params = useParams();
+  const locale = params.locale as string;
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -40,14 +45,18 @@ export function ThemeToggle() {
   } as const; // <-- 📍 เพิ่มตรงนี้
 
   return (
-    <div 
+    <button
+      type="button"
+      role="switch"
+      aria-checked={isDarkMode}
       className={`
         w-14 h-8 p-1 flex items-center rounded-full cursor-pointer
         relative transition-colors duration-300
+        focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600
         ${isDarkMode ? 'bg-green-500' : 'bg-slate-200 dark:bg-slate-700'}
       `}
       onClick={toggleTheme}
-      aria-label="Toggle theme"
+      aria-label={pick(navLabels.themeToggle, locale)}
     >
       {/* ไอคอนจะถูกวางแบบ Absolute ซ้อนกัน */}
       <Sun className="w-4 h-4 absolute left-[7px] text-yellow-500 z-10" />
@@ -61,6 +70,6 @@ export function ThemeToggle() {
         // ถ้าเป็น Dark Mode ให้ margin-left เป็น auto (เลื่อนไปขวา)
         style={{ marginLeft: isDarkMode ? 'auto' : '0px' }} 
       />
-    </div>
+    </button>
   );
 }

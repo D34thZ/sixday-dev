@@ -5,7 +5,11 @@
 
 import { motion } from "framer-motion";
 
-const Footer: React.FC = () => {
+interface FooterProps {
+  t: { name: string; rights: string };
+}
+
+const Footer: React.FC<FooterProps> = ({ t }) => {
   return (
     <motion.footer
       className="
@@ -18,7 +22,9 @@ const Footer: React.FC = () => {
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.5, delay: 0.2 }}
     >
-      <p>&copy; 2025 Kritsada Khunon. All Rights Reserved.</p>
+      <p>
+        &copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> {t.name}. {t.rights}
+      </p>
     </motion.footer>
   );
 };

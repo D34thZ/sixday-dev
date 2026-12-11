@@ -6,64 +6,29 @@ import { siteConfig } from '../../lib/siteConfig';
 import '../globals.css'; 
 import { ClientProviders } from "../ClientProviders";
 import { NewNavbar } from "../components/layout/NewNavbar";
+import Footer from "../components/layout/Footer";
+import { footerLabels } from "../../data/ui";
+import { pick } from "../../lib/i18n";
 import thMessages from "../../messages/th.json";
 import enMessages from "../../messages/en.json";
-import { Inter } from 'next/font/google'; 
+import { Inter, Noto_Sans_Thai } from 'next/font/google'; 
 import { CustomThemeProvider } from '../contexts/ThemeContext';
 import { ThemeScript } from '../components/ThemeScript';
 
-const enNav = {
-  home: "home",
-  expertise: "expertise",
-  work: "work",
-  experience: "experience",
-  contact: "contact"
-};
-
-const thNav = {
-  home: "หน้าหลัก",
-  expertise: "ตัวตน",
-  work: "ผลงาน",
-  experience: "เส้นทาง",
-  contact: "ติดต่อ"
-};
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale: rawLocale } = await params;
-  const locale = (siteConfig.locales as readonly string[]).includes(rawLocale)
-    ? rawLocale
-    : siteConfig.defaultLocale;
-  const languages: Record<string, string> = {};
-  for (const l of siteConfig.locales) languages[l] = `/${l}`;
-  languages['x-default'] = `/${siteConfig.defaultLocale}`;
-
-  return {
-    metadataBase: new URL(siteConfig.url),
-    title: siteConfig.title,
-    description: siteConfig.description,
-    alternates: {
-      canonical: `/${locale}`,
-      languages,
-    },
-    openGraph: {
-      type: 'website',
-      siteName: siteConfig.name,
-      title: siteConfig.title.default,
-      description: siteConfig.description,
-      url: `/${locale}`,
-      locale: siteConfig.ogLocales[locale],
-      alternateLocale: siteConfig.locales
-        .filter((l) => l !== locale)
-        .map((l) => siteConfig.ogLocales[l]),
-    },
-  };
+export function generateStaticParams() {
+  return siteConfig.locales.map((locale) => ({ locale }));
 }
 
-const inter = Inter({ subsets: ['latin'] });
+// ค่าพื้นฐานของทุกหน้า — title/description/canonical/OG ของแต่ละหน้ากำหนดใน generateMetadata ของหน้านั้น (lib/seo.ts)
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  applicationName: siteConfig.name,
+  title: { default: siteConfig.title.default, template: siteConfig.title.template },
+};
+
+// Inter สำหรับตัวอักษรละติน + Noto Sans Thai สำหรับตัวอักษรไทย (ฟอนต์ไทยเดียวกับรูป OG) — swap ไม่บล็อกการแสดงผล
+const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
+const notoSansThai = Noto_Sans_Thai({ subsets: ['thai', 'latin'], display: 'swap', variable: '--font-noto-sans-thai' });
 
 // 🔥 FIX: เพิ่ม async และ await params
 export default async function LocaleLayout({
@@ -77,7 +42,6 @@ export default async function LocaleLayout({
   const { locale } = await params;
   
   const messages = locale === 'th' ? thMessages : enMessages;
-  const tNav = locale === 'th' ? thNav : enNav;
   
   return (
     <html 
@@ -94,16 +58,22 @@ export default async function LocaleLayout({
       </head>
 
       <body className={`
-        ${inter.className} 
+        ${inter.variable} ${notoSansThai.variable} font-body 
         text-slate-900 dark:text-slate-50 transition-colors duration-300
         min-h-screen flex flex-col
       `}> 
         <CustomThemeProvider>
           <ClientProviders messages={messages}>
-            <NewNavbar tNav={tNav} /> 
+            <NewNavbar /> 
             <main className="flex-grow">
               {children}
             </main>
+            <Footer
+              t={{
+                name: pick(siteConfig.person.display, locale),
+                rights: pick(footerLabels.rights, locale),
+              }}
+            />
           </ClientProviders>
         </CustomThemeProvider>
       </body>

@@ -6,14 +6,44 @@ import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ThemeToggle } from './ThemeToggle';
+import { navItems, navLabels, type NavId } from '../../../data/nav';
+import { pick } from '../../../lib/i18n';
 
-// (HamburgerButton คงเดิม)
-const HamburgerButton = ({ isOpen, toggle, color }: { isOpen: boolean, toggle: () => void, color: string }) => (
+const focusRing =
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 rounded';
+
+// ข้อความเมนูแบบโค้ด: </ และ > ซ่อนจาก screen reader (accessible name คือคำอ่านได้เท่านั้น)
+const CodeLabel = ({ label }: { label: string }) => (
+  <>
+    <span aria-hidden="true">&lt;/</span>
+    {label}
+    <span aria-hidden="true">&gt;</span>
+  </>
+);
+
+// ตามที่ตกลง: /th ใช้ aria-label "home (หน้าหลัก)" ส่วน /en ใช้ข้อความที่เห็น (ไม่ใส่ aria-label)
+const ariaLabelFor = (locale: string, item: (typeof navItems)[number]) =>
+  locale === 'th' ? `${item.label} (${item.thGloss})` : undefined;
+
+const HamburgerButton = ({
+  isOpen,
+  toggle,
+  color,
+  label,
+}: {
+  isOpen: boolean;
+  toggle: () => void;
+  color: string;
+  label: string;
+}) => (
   <motion.button
+    type="button"
     onClick={toggle}
-    className={`relative z-50 h-8 w-8 ${color} transition-colors`}
-    animate={isOpen ? "open" : "closed"}
-    aria-label="Toggle menu"
+    className={`relative z-50 h-8 w-8 ${color} transition-colors ${focusRing}`}
+    animate={isOpen ? 'open' : 'closed'}
+    aria-label={label}
+    aria-expanded={isOpen}
+    aria-controls="mobile-menu"
   >
     <motion.span style={{ left: '50%', top: '35%', x: '-50%', y: '-50%' }} className="absolute h-0.5 w-6 bg-current" variants={{ open: { rotate: 45, top: '50%' }, closed: { rotate: 0, top: '35%' } }} transition={{ duration: 0.3, ease: 'easeInOut' }} />
     <motion.span style={{ left: '50%', top: '50%', x: '-50%', y: '-50%' }} className="absolute h-0.5 w-6 bg-current" variants={{ open: { opacity: 0 }, closed: { opacity: 1 } }} transition={{ duration: 0.1 }} />
@@ -21,26 +51,24 @@ const HamburgerButton = ({ isOpen, toggle, color }: { isOpen: boolean, toggle: (
   </motion.button>
 );
 
-// TAG: (Type ที่เราแก้ไปแล้ว - คงเดิม)
-interface MobileNavItem {
-  id: string;
-  href: string;
-  label: string;
-  number: string;
+interface MenuProps {
   locale: string;
+  hrefFor: (id: NavId) => string;
+  activeId: NavId | null;
 }
 
-// (MobileMenuOverlay ที่เราแก้ไปแล้ว - คงเดิม)
-const MobileMenuOverlay = ({ items, onClose }: { items: MobileNavItem[], onClose: () => void }) => (
-  <motion.div
+const MobileMenuOverlay = ({ locale, hrefFor, activeId, onClose }: MenuProps & { onClose: () => void }) => (
+  <motion.nav
+    id="mobile-menu"
+    aria-label={pick(navLabels.mainNav, locale)}
     className="fixed inset-0 z-40 flex flex-col items-center justify-center space-y-8
-               bg-white dark:bg-slate-950" 
+               bg-white dark:bg-slate-950"
     initial={{ x: '-100%' }}
     animate={{ x: 0 }}
     exit={{ x: '-100%' }}
     transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
   >
-    {items.map((item, index) => (
+    {navItems.map((item, index) => (
       <motion.div
         key={item.id}
         initial={{ opacity: 0, y: 20 }}
@@ -48,58 +76,63 @@ const MobileMenuOverlay = ({ items, onClose }: { items: MobileNavItem[], onClose
         transition={{ duration: 0.5, ease: 'easeInOut', delay: 0.2 + index * 0.1 }}
       >
         <Link
-          href={item.href}
-          onClick={onClose} 
-          className="font-mono text-3xl text-slate-900 transition-colors hover:text-blue-600 font-bold
-                     dark:text-slate-50 dark:hover:text-blue-400"
+          href={hrefFor(item.id)}
+          onClick={onClose}
+          aria-label={ariaLabelFor(locale, item)}
+          aria-current={activeId === item.id ? 'location' : undefined}
+          className={`font-mono text-3xl text-slate-900 transition-colors hover:text-blue-600 font-bold
+                     dark:text-slate-50 dark:hover:text-blue-400 ${focusRing}`}
         >
-          {item.locale === 'en' ? (
-            <>&lt;/{item.label}&gt;</>
-          ) : (
-            <>{item.label}</>
-          )}
+          <CodeLabel label={item.label} />
         </Link>
       </motion.div>
     ))}
-  </motion.div>
+  </motion.nav>
 );
 
-// (LanguageToggle คงเดิม)
 const LanguageToggle = () => {
   const params = useParams();
   const pathname = usePathname();
   const currentLocale = params.locale as string;
 
-  const getNewPath = (targetLocale: 'th' | 'en') => {
-    return pathname.replace(`/${currentLocale}`, `/${targetLocale}`);
-  };
+  const getNewPath = (targetLocale: 'th' | 'en') => pathname.replace(`/${currentLocale}`, `/${targetLocale}`);
 
-  // TAG: [THE-FIX] 📍📍📍 นี่คือจุดที่แก้ไข 📍📍📍
-  // เราเพิ่ม 'as const' เพื่อบอก TypeScript ว่า "spring" คือค่าคงที่
-  const spring = { type: "spring", stiffness: 700, damping: 30 } as const;
+  const spring = { type: 'spring', stiffness: 700, damping: 30 } as const;
 
-  const linkClasses = "relative z-10 w-10 text-center rounded-full px-3 py-1 transition-colors duration-200";
-  const activeText = "text-slate-900 dark:text-slate-100";
-  const inactiveText = "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100";
+  const linkClasses = `relative z-10 w-10 text-center rounded-full px-3 py-1 transition-colors duration-200 ${focusRing}`;
+  const activeText = 'text-slate-900 dark:text-slate-100';
+  // slate-600 บน slate-200 ให้ contrast ≥ 4.5:1 (เดิม slate-500 = 3.86:1)
+  const inactiveText = 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100';
 
   return (
-    <div className="flex items-center gap-1 font-mono font-bold text-sm
+    <div
+      role="group"
+      aria-label={pick(navLabels.languageNav, currentLocale)}
+      className="flex items-center gap-1 font-mono font-bold text-sm
                   bg-slate-200 dark:bg-slate-800 rounded-full p-1 relative"
     >
       <motion.div
         className="absolute z-0 top-1 w-10 h-[calc(100%-8px)] bg-white dark:bg-slate-700 rounded-full shadow-sm"
         layout
-        transition={spring} // <-- บรรทัดนี้ (94) ตอนนี้ถูกต้องแล้ว
+        transition={spring}
         style={{ left: currentLocale === 'th' ? '4px' : '48px' }}
       />
-      <Link 
+      <Link
         href={getNewPath('th')}
+        lang="th"
+        hrefLang="th"
+        aria-label={`TH, ${navLabels.langTh.th}`}
+        aria-current={currentLocale === 'th' ? 'true' : undefined}
         className={`${linkClasses} ${currentLocale === 'th' ? activeText : inactiveText}`}
       >
         TH
       </Link>
-      <Link 
+      <Link
         href={getNewPath('en')}
+        lang="en"
+        hrefLang="en"
+        aria-label={`EN, ${navLabels.langEn.en}`}
+        aria-current={currentLocale === 'en' ? 'true' : undefined}
         className={`${linkClasses} ${currentLocale === 'en' ? activeText : inactiveText}`}
       >
         EN
@@ -108,109 +141,62 @@ const LanguageToggle = () => {
   );
 };
 
+const MenuLinks = ({
+  locale,
+  hrefFor,
+  activeId,
+  textColor,
+  hoveredItem,
+  setHoveredItem,
+}: MenuProps & {
+  textColor: string;
+  hoveredItem: string | null;
+  setHoveredItem: (id: string | null) => void;
+}) => (
+  <nav
+    aria-label={pick(navLabels.mainNav, locale)}
+    className="flex justify-center items-center gap-10"
+    onMouseLeave={() => setHoveredItem(null)}
+  >
+    {navItems.map((item) => {
+      const isHovered = hoveredItem === item.id;
+      const isOtherHovered = hoveredItem !== null && !isHovered;
+      const isActive = activeId === item.id;
 
-// TAG: (Type ที่เราแก้ไปแล้ว - คงเดิม)
-interface BaseNavItem {
-  id: string;
-  href: string;
-  label: string;
-  number: string;
-}
-
-// (MenuLinks ที่เราแก้ไปแล้ว - คงเดิม)
-const MenuLinks = ({ 
-  locale, 
-  navItems, 
-  textColor, 
-  hoveredItem, 
-  setHoveredItem 
-}: { 
-  locale: string;
-  navItems: BaseNavItem[], 
-  textColor: string, 
-  hoveredItem: string | null, 
-  setHoveredItem: (id: string | null) => void 
-}) => {
-  
-  const enLabels: { [key: string]: { label: string, splitAt: number } } = {
-    home: { label: "home", splitAt: 3 },
-    expertise: { label: "expertise", splitAt: 8 },
-    work: { label: "work", splitAt: 3 },
-    experience: { label: "experience", splitAt: 9 },
-    contact: { label: "contact", splitAt: 6 }
-  };
-
-  return (
-    <nav
-      className="flex justify-center items-center gap-10"
-      onMouseLeave={() => setHoveredItem(null)}
-    >
-      {navItems.map((item) => {
-        const isHovered = hoveredItem === item.id;
-        const isOtherHovered = hoveredItem !== null && !isHovered;
-
-        return (
-          <Link
-            key={item.id}
-            href={item.href}
-            onMouseEnter={() => setHoveredItem(item.id)}
-            className={`
-              relative transition-all duration-300 ease-out font-mono tracking-wide font-bold
-              text-[17.6px] 
-              whitespace-nowrap 
-              ${textColor}
-              ${isHovered ? 'opacity-100' : ''} 
-              ${isOtherHovered ? 'opacity-50' : ''}
-            `}
-          >
-            {locale === 'en' ? (
-              // === เวอร์ชันอังกฤษ (มี < / >) ===
-              <>
-                &lt;/{enLabels[item.id].label.slice(0, enLabels[item.id].splitAt)}
-                <span className="relative">
-                  <span className={`absolute -top-4 left-1/2 -translate-x-1/2 text-[10px] transition-opacity duration-300 ease-out ${isHovered ? 'opacity-100' : 'opacity-60'} ${isOtherHovered ? 'opacity-30' : ''}`}>
-                    {item.number}
-                  </span>
-                </span>
-                {enLabels[item.id].label.slice(enLabels[item.id].splitAt)}&gt;
-              </>
-            ) : (
-              // === เวอร์ชันไทย (ไม่มี < / >) ===
-              <>
-                {item.label} 
-                <span className="relative">
-                  <span className={`absolute -top-4 left-1/2 -translate-x-1/2 text-[10px] transition-opacity duration-300 ease-out ${isHovered ? 'opacity-100' : 'opacity-60'} ${isOtherHovered ? 'opacity-30' : ''}`}>
-                    {item.number}
-                  </span>
-                </span>
-              </>
-            )}
-          </Link>
-        );
-      })}
-    </nav>
-  );
-};
-
+      return (
+        <Link
+          key={item.id}
+          href={hrefFor(item.id)}
+          onMouseEnter={() => setHoveredItem(item.id)}
+          aria-label={ariaLabelFor(locale, item)}
+          aria-current={isActive ? 'location' : undefined}
+          className={`
+            relative transition-all duration-300 ease-out font-mono tracking-wide font-bold
+            text-[17.6px]
+            whitespace-nowrap
+            ${textColor}
+            ${isHovered || isActive ? 'opacity-100' : ''}
+            ${isOtherHovered ? 'opacity-50' : ''}
+            ${focusRing}
+          `}
+        >
+          <CodeLabel label={item.label} />
+        </Link>
+      );
+    })}
+  </nav>
+);
 
 // === Component หลัก ===
-
-// (Interface สำหรับ tNav - คงเดิม)
-interface NavTranslations {
-  home: string;
-  expertise: string;
-  work: string;
-  experience: string;
-  contact: string;
-}
-
-// (Component NewNavbar - คงเดิม)
-export function NewNavbar({ tNav }: { tNav: NavTranslations }) {
+export function NewNavbar() {
   const [scrolled, setScrolled] = useState(false);
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeId, setActiveId] = useState<NavId | null>(null);
   const params = useParams();
-  const locale = params.locale as string; 
+  const pathname = usePathname();
+  const locale = params.locale as string;
+  const isHome = pathname === `/${locale}`;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -218,26 +204,44 @@ export function NewNavbar({ tNav }: { tNav: NavTranslations }) {
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []); 
+  }, []);
 
-  // (navItems - คงเดิม)
-  const navItems: BaseNavItem[] = [
-    { id: 'home', href: `/${locale}#home`, label: tNav.home, number: '01' },
-    { id: 'expertise', href: `/${locale}#expertise`, label: tNav.expertise, number: '02' },
-    { id: 'work', href: `/${locale}#work`, label: tNav.work, number: '03' },
-    { id: 'experience', href: `/${locale}#experience`, label: tNav.experience, number: '04' },
-    { id: 'contact', href: `/${locale}#contact`, label: tNav.contact, number: '05' },
-  ];
+  // aria-current: ติดตาม section ที่อยู่กลางจอ (เฉพาะหน้าแรก)
+  useEffect(() => {
+    if (!isHome) return;
+    const sections = navItems
+      .map((item) => document.getElementById(item.id))
+      .filter((el): el is HTMLElement => el !== null);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActiveId(entry.target.id as NavId);
+        }
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    sections.forEach((el) => observer.observe(el));
+    return () => {
+      observer.disconnect();
+      setActiveId(null);
+    };
+  }, [isHome]);
 
-  // (mobileNavItems - คงเดิม)
-  const mobileNavItems: MobileNavItem[] = navItems.map(item => ({ ...item, locale: locale }));
+  // ปิดเมนูมือถือด้วยปุ่ม Escape
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isMobileMenuOpen]);
+
+  // หน้าอื่น (เช่น case study) ลิงก์กลับหน้าแรกพร้อม hash เช่น /th#work
+  const hrefFor = (id: NavId) => `/${locale}#${id}`;
 
   return (
-    <header 
-      className="fixed top-0 left-0 right-0 z-50 h-24"
-    >
-      
-      {/* (Background motion.div คงเดิม) */}
+    <header className="fixed top-0 left-0 right-0 z-50 h-24">
       <motion.div
         className="absolute inset-0 bg-white/90 backdrop-blur-md shadow-lg shadow-black/5
                    dark:bg-slate-950/90"
@@ -245,50 +249,51 @@ export function NewNavbar({ tNav }: { tNav: NavTranslations }) {
         animate={{ opacity: scrolled ? 1 : 0 }}
         transition={{ duration: 0.3, ease: 'easeInOut' }}
       />
-      
+
       <div className="relative z-50 pt-6 max-w-7xl mx-auto px-8 h-full grid grid-cols-3 items-center">
-        
-        {/* (Slot 1: ซ้าย คงเดิม) */}
+        {/* Slot 1: ซ้าย */}
         <div className="justify-self-start">
           <div className="hidden md:block">
             <ThemeToggle />
           </div>
           <div className="md:hidden">
-            <HamburgerButton 
+            <HamburgerButton
               isOpen={isMobileMenuOpen}
               toggle={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              color="text-gray-900 dark:text-gray-100" 
+              color="text-gray-900 dark:text-gray-100"
+              label={pick(navLabels.menuToggle, locale)}
             />
           </div>
         </div>
 
-        {/* === Slot 2: กลาง === */}
+        {/* Slot 2: กลาง */}
         <div className="justify-self-center">
-            <div className="hidden md:flex">
-              <MenuLinks 
-                locale={locale}
-                navItems={navItems}
-                textColor="text-gray-900 dark:text-gray-100" 
-                hoveredItem={hoveredItem}
-                setHoveredItem={setHoveredItem}
-              />
-            </div>
-            <div className="md:hidden">
-              <AnimatePresence>
-                {!isMobileMenuOpen && (
-                  <motion.div
-                    initial={false} 
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    transition={{ duration: 0.15, ease: 'easeOut' }}
-                  >
-                    <ThemeToggle />
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+          <div className="hidden md:flex">
+            <MenuLinks
+              locale={locale}
+              hrefFor={hrefFor}
+              activeId={activeId}
+              textColor="text-gray-900 dark:text-gray-100"
+              hoveredItem={hoveredItem}
+              setHoveredItem={setHoveredItem}
+            />
+          </div>
+          <div className="md:hidden">
+            <AnimatePresence>
+              {!isMobileMenuOpen && (
+                <motion.div
+                  initial={false}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.15, ease: 'easeOut' }}
+                >
+                  <ThemeToggle />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
 
-        {/* (Slot 3: ขวา คงเดิม) */}
+        {/* Slot 3: ขวา */}
         <div className="justify-self-end">
           <div className="hidden md:flex">
             <LanguageToggle />
@@ -309,12 +314,14 @@ export function NewNavbar({ tNav }: { tNav: NavTranslations }) {
         </div>
       </div>
 
-      {/* (Mobile-Overlay-Layer) */}
+      {/* Mobile-Overlay-Layer */}
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <MobileMenuOverlay 
-            items={mobileNavItems} 
-            onClose={() => setIsMobileMenuOpen(false)} 
+          <MobileMenuOverlay
+            locale={locale}
+            hrefFor={hrefFor}
+            activeId={activeId}
+            onClose={() => setIsMobileMenuOpen(false)}
           />
         )}
       </AnimatePresence>

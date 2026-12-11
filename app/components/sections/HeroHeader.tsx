@@ -4,12 +4,15 @@
 // TAG: [THE-FIX] (1/2) Import 'HTMLCanvasElement' Type
 import React, { useEffect, useRef, useState } from 'react';
 import { siteConfig } from '../../../lib/siteConfig';
+import type { CvLink } from '../../../lib/cv';
 
 // * TAG: [i18n-FIX] (3/6)
 // * อัปเดต Interface ให้รองรับ 'buttons'
 interface HeroHeaderProps {
+  cv: CvLink | null;
   t: {
-    subtitle: string;
+    name: string;
+    jobTitle: string;
     description: string;
     buttons: {
       projects: string;
@@ -18,7 +21,7 @@ interface HeroHeaderProps {
   };
 }
 
-export default function HeroHeader({ t }: HeroHeaderProps) {
+export default function HeroHeader({ t, cv }: HeroHeaderProps) {
   // TAG: [THE-FIX] (2/2) 📍📍📍 นี่คือจุดที่แก้ไข 📍📍📍
   // เราบอก TypeScript ว่า Ref นี้ จะเก็บ <HTMLCanvasElement>
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -176,17 +179,22 @@ export default function HeroHeader({ t }: HeroHeaderProps) {
       <div className="absolute top-1/3 right-1/3 w-3 h-3 bg-slate-400/30 rounded-full blur-sm animate-[float_8s_ease-in-out_infinite_reverse] dark:bg-slate-600/30" />
       <div className="relative z-10 flex flex-col items-center justify-center h-full px-4 text-center">
         <div className="relative mb-6">
-          <h1 className="relative text-7xl md:text-8xl lg:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-br from-slate-900 via-slate-700 to-slate-900 dark:from-slate-100 dark:via-slate-300 dark:to-white tracking-tight">
+          {/* ชื่อแบรนด์ตัวใหญ่เป็นของตกแต่ง (ไม่ใช่ heading) — h1 ของหน้าคือชื่อ + ตำแหน่งด้านล่าง */}
+          <p aria-hidden="true" className="relative text-7xl md:text-8xl lg:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-br from-slate-900 via-slate-700 to-slate-900 dark:from-slate-100 dark:via-slate-300 dark:to-white tracking-tight">
             {siteConfig.nameUpper}
-          </h1>
-          <div className="absolute inset-0 text-7xl md:text-8xl lg:text-9xl font-black text-blue-500/5 dark:text-blue-400/10 blur-2xl">
+          </p>
+          <div aria-hidden="true" className="absolute inset-0 text-7xl md:text-8xl lg:text-9xl font-black text-blue-500/5 dark:text-blue-400/10 blur-2xl">
             {siteConfig.nameUpper}
           </div>
         </div>
         <div className="space-y-5 max-w-3xl">
-          <h2 className="text-2xl md:text-4xl font-semibold text-slate-800 dark:text-slate-100 tracking-tight">
-            {t.subtitle}
-          </h2>
+          <h1 className="text-2xl md:text-4xl font-semibold text-slate-800 dark:text-slate-100 tracking-tight">
+            {t.name}
+            <span className="sr-only"> – </span>
+            <span className="mt-2 block text-lg md:text-2xl font-medium text-blue-600 dark:text-blue-400">
+              {t.jobTitle}
+            </span>
+          </h1>
           <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400 font-light leading-relaxed max-w-2xl mx-auto">
             {t.description}
           </p> 
@@ -219,6 +227,18 @@ export default function HeroHeader({ t }: HeroHeaderProps) {
           >
             {t.buttons.contact}
           </a>
+
+          {/* ปุ่ม Download CV: แสดงเมื่อมีไฟล์ public/cv/Kritsada-Khunon-CV.pdf ตอน build */}
+          {cv && (
+            <a
+              href={cv.href}
+              download
+              aria-label={cv.ariaLabel}
+              className="px-8 py-4 bg-white border border-slate-200 rounded-xl font-semibold text-slate-700 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 hover:bg-slate-50 hover:border-slate-300 hover:shadow-lg dark:hover:bg-slate-700 dark:hover:border-slate-600 dark:hover:shadow-lg transition-all duration-300 hover:scale-[1.02]"
+            >
+              {cv.label}
+            </a>
+          )}
         </div>
         <div className="relative mt-12 mx-auto animate-bounce sm:absolute sm:bottom-12 sm:left-1/2 sm:-translate-x-1-2 sm:mt-0 sm:mx-0">
           <div className="w-6 h-10 border-2 border-slate-300 dark:border-slate-700 rounded-full flex items-start justify-center p-2">
