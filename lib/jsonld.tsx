@@ -8,6 +8,7 @@ import { absoluteUrl, homeMeta, projectMeta } from './seo';
 import { currentOrganizations } from '../data/experience';
 import { knowsAbout } from '../data/expertise';
 import { faqForSchema } from '../data/faq';
+import { withoutPlaceholders } from './placeholder';
 import type { Project } from '../data/projects';
 
 type Node = Record<string, unknown>;
@@ -84,7 +85,7 @@ export function projectGraph(project: Project, locale: Locale): Node {
   const meta = projectMeta(project, locale);
   const pageUrl = absoluteUrl(`/${locale}/work/${project.slug}`);
   const workId = `${pageUrl}#work`;
-  const tech = project.tech.filter((t) => !t.startsWith('[รอยืนยัน'));
+  const tech = withoutPlaceholders(project.tech);
 
   const work: Node = {
     '@type': project.isApp ? 'SoftwareApplication' : 'CreativeWork',
@@ -93,11 +94,11 @@ export function projectGraph(project: Project, locale: Locale): Node {
     description: pick(project.summary, locale),
     inLanguage: locale,
     image: absoluteUrl(project.image),
-    keywords: tech.join(', '),
     creator: { '@id': personId },
     mainEntityOfPage: pageUrl,
     isPartOf: { '@id': websiteId },
   };
+  if (tech.length) work.keywords = tech.join(', ');
   if (project.liveUrl) work.url = project.liveUrl;
   if (project.isApp) {
     work.applicationCategory = 'WebApplication';

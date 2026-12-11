@@ -9,6 +9,7 @@ import { siteConfig } from '../../../../lib/siteConfig';
 import { isLocale, pick, type Locale } from '../../../../lib/i18n';
 import { getProject, otherProjects, projects } from '../../../../data/projects';
 import { caseStudyLabels as L } from '../../../../data/ui';
+import { isPlaceholder, withoutPlaceholders } from '../../../../lib/placeholder';
 import { buildMetadata, projectMeta } from '../../../../lib/seo';
 import { JsonLd, projectGraph } from '../../../../lib/jsonld';
 
@@ -37,6 +38,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
   const locale: Locale = rawLocale;
   const t = <T,>(v: { th: T; en: T }) => pick(v, locale);
   const others = otherProjects(slug, 3);
+
+  // ซ่อนทั้งหัวข้อเมื่อข้อมูลยังเป็น placeholder (ห้ามแสดง [รอยืนยัน…] บนหน้าเว็บ)
+  const problem = t(project.problem);
+  const role = t(project.role);
+  const did = withoutPlaceholders(project.whatIDid.map((i) => t(i)));
+  const techList = withoutPlaceholders(project.tech);
+  const results = withoutPlaceholders(project.results.map((i) => t(i)));
 
   return (
     <article className="max-w-4xl mx-auto px-6 pt-32 pb-24">
@@ -79,57 +87,67 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
       />
 
       <div className="space-y-12">
-        <section aria-labelledby="cs-problem">
-          <h2 id="cs-problem" className={sectionTitle}>
-            {t(L.problem)}
-          </h2>
-          <p className={bodyText}>{t(project.problem)}</p>
-        </section>
+        {!isPlaceholder(problem) && (
+          <section aria-labelledby="cs-problem">
+            <h2 id="cs-problem" className={sectionTitle}>
+              {t(L.problem)}
+            </h2>
+            <p className={bodyText}>{problem}</p>
+          </section>
+        )}
 
-        <section aria-labelledby="cs-role">
-          <h2 id="cs-role" className={sectionTitle}>
-            {t(L.role)}
-          </h2>
-          <p className={bodyText}>{t(project.role)}</p>
-        </section>
+        {!isPlaceholder(role) && (
+          <section aria-labelledby="cs-role">
+            <h2 id="cs-role" className={sectionTitle}>
+              {t(L.role)}
+            </h2>
+            <p className={bodyText}>{role}</p>
+          </section>
+        )}
 
-        <section aria-labelledby="cs-did">
-          <h2 id="cs-did" className={sectionTitle}>
-            {t(L.whatIDid)}
-          </h2>
-          <ul className={`${bodyText} list-disc pl-6 space-y-2`}>
-            {project.whatIDid.map((item, i) => (
-              <li key={i}>{t(item)}</li>
-            ))}
-          </ul>
-        </section>
+        {did.length > 0 && (
+          <section aria-labelledby="cs-did">
+            <h2 id="cs-did" className={sectionTitle}>
+              {t(L.whatIDid)}
+            </h2>
+            <ul className={`${bodyText} list-disc pl-6 space-y-2`}>
+              {did.map((item, i) => (
+                <li key={i}>{item}</li>
+              ))}
+            </ul>
+          </section>
+        )}
 
-        <section aria-labelledby="cs-tech">
-          <h2 id="cs-tech" className={sectionTitle}>
-            {t(L.tech)}
-          </h2>
-          <ul className="flex flex-wrap gap-2">
-            {project.tech.map((tech) => (
-              <li
-                key={tech}
-                className="rounded-full px-4 py-1.5 text-sm font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-200"
-              >
-                {tech}
-              </li>
-            ))}
-          </ul>
-        </section>
+        {techList.length > 0 && (
+          <section aria-labelledby="cs-tech">
+            <h2 id="cs-tech" className={sectionTitle}>
+              {t(L.tech)}
+            </h2>
+            <ul className="flex flex-wrap gap-2">
+              {techList.map((tech) => (
+                <li
+                  key={tech}
+                  className="rounded-full px-4 py-1.5 text-sm font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-200"
+                >
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
-        <section aria-labelledby="cs-results">
-          <h2 id="cs-results" className={sectionTitle}>
-            {t(L.results)}
-          </h2>
-          <ul className={`${bodyText} list-disc pl-6 space-y-2`}>
-            {project.results.map((item, i) => (
-              <li key={i}>{t(item)}</li>
-            ))}
-          </ul>
-        </section>
+        {results.length > 0 && (
+          <section aria-labelledby="cs-results">
+            <h2 id="cs-results" className={sectionTitle}>
+              {t(L.results)}
+            </h2>
+            <ul className={`${bodyText} list-disc pl-6 space-y-2`}>
+              {results.map((item, i) => (
+                <li key={i}>{item}</li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {(project.liveUrl || project.repoUrl) && (
           <section aria-labelledby="cs-links">

@@ -4,7 +4,7 @@
 import { siteConfig } from '../../lib/siteConfig';
 import { absoluteUrl } from '../../lib/seo';
 import { expertise } from '../../data/expertise';
-import { hasPlaceholder } from '../../data/faq';
+import { containsPlaceholder, isPlaceholder } from '../../lib/placeholder';
 import { resolveTimeline } from '../../data/experience';
 import { sortedProjects } from '../../data/projects';
 
@@ -23,14 +23,15 @@ function buildLlmsTxt(): string {
 
   lines.push('## Services', '');
   for (const c of expertise.cards) {
-    const detail = hasPlaceholder(c.desc.en) ? c.sub.en : c.desc.en;
+    const detail = containsPlaceholder(c.desc.en) ? c.sub.en : c.desc.en;
     lines.push(`- ${c.title.en}: ${detail}`);
   }
   lines.push('');
 
   lines.push('## Selected Work', '');
   for (const proj of sortedProjects) {
-    lines.push(`- [${proj.name}](${absoluteUrl(`/en/work/${proj.slug}`)}): ${proj.summary.en}`);
+    const summary = isPlaceholder(proj.summary.en) ? '' : `: ${proj.summary.en}`;
+    lines.push(`- [${proj.name}](${absoluteUrl(`/en/work/${proj.slug}`)})${summary}`);
   }
   lines.push('');
 

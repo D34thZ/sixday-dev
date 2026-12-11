@@ -1,10 +1,11 @@
 // 📍 data/faq.ts
 // FAQ (แสดงบนหน้าแรก + FAQPage JSON-LD) — ข้อความที่แสดงกับใน JSON-LD ต้องเป็นข้อความเดียวกันทุกคำ
-// คำตอบที่ยังเป็น placeholder ([รอยืนยัน: …]) จะไม่ถูกใส่ใน JSON-LD จนกว่าเจ้าของจะเติมข้อมูล
+// คำตอบที่ยังเป็น placeholder ([รอยืนยัน: …]) จะถูกซ่อนทั้งบนหน้าเว็บและใน JSON-LD จนกว่าเจ้าของจะเติมข้อมูล
 
 import type { Locale, Localized } from '../lib/i18n';
 import { siteConfig } from '../lib/siteConfig';
 import { currentOrganizations, timeline } from './experience';
+import { isPlaceholder } from '../lib/placeholder';
 
 const currentOrgs = (locale: Locale) => currentOrganizations.map((p) => p.org[locale]).join(', ');
 
@@ -65,13 +66,11 @@ export const faqItems: FaqItem[] = [
   },
 ];
 
-export const hasPlaceholder = (text: string) => text.includes('[รอยืนยัน');
-
+/** รายการ FAQ ที่มีคำตอบจริง (ซ่อนข้อที่ยังเป็น placeholder) — ใช้ทั้งหน้าเว็บและ FAQPage JSON-LD */
 export function resolveFaq(locale: Locale) {
-  return faqItems.map((f) => ({ id: f.id, q: f.q[locale], a: f.a[locale] }));
+  return faqItems
+    .map((f) => ({ id: f.id, q: f.q[locale], a: f.a[locale] }))
+    .filter((f) => !isPlaceholder(f.a));
 }
 
-/** รายการที่ใส่ใน FAQPage JSON-LD ได้ (ตัดคำตอบที่ยังเป็น placeholder) */
-export function faqForSchema(locale: Locale) {
-  return resolveFaq(locale).filter((f) => !hasPlaceholder(f.a));
-}
+export const faqForSchema = resolveFaq;

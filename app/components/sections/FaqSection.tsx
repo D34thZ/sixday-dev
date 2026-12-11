@@ -8,6 +8,7 @@ import { faqLabels } from '../../../data/ui';
 export default function FaqSection({ locale }: { locale: string }) {
   const loc = isLocale(locale) ? locale : 'en';
   const items = resolveFaq(loc);
+  if (items.length === 0) return null;
 
   return (
     <section id="faq" aria-labelledby="faq-title" className="mb-32 scroll-mt-24">
