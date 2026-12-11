@@ -122,7 +122,7 @@ const ExperienceSection: React.FC<ExperienceSectionProps> = ({ t }) => {
   };
 
   return (
-    <section id="experience" className="mb-32 scroll-mt-24">
+    <section id="journey" className="mb-32 scroll-mt-24">
       <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-12 text-center">
         {t.title}
       </h2>

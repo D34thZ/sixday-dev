@@ -12,22 +12,6 @@ import { Inter } from 'next/font/google';
 import { CustomThemeProvider } from '../contexts/ThemeContext';
 import { ThemeScript } from '../components/ThemeScript';
 
-const enNav = {
-  home: "home",
-  expertise: "expertise",
-  work: "work",
-  experience: "experience",
-  contact: "contact"
-};
-
-const thNav = {
-  home: "หน้าหลัก",
-  expertise: "ตัวตน",
-  work: "ผลงาน",
-  experience: "เส้นทาง",
-  contact: "ติดต่อ"
-};
-
 export async function generateMetadata({
   params,
 }: {
@@ -77,7 +61,6 @@ export default async function LocaleLayout({
   const { locale } = await params;
   
   const messages = locale === 'th' ? thMessages : enMessages;
-  const tNav = locale === 'th' ? thNav : enNav;
   
   return (
     <html 
@@ -100,7 +83,7 @@ export default async function LocaleLayout({
       `}> 
         <CustomThemeProvider>
           <ClientProviders messages={messages}>
-            <NewNavbar tNav={tNav} /> 
+            <NewNavbar /> 
             <main className="flex-grow">
               {children}
             </main>
