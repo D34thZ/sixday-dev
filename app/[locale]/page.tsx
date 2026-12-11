@@ -8,6 +8,7 @@ import ExperienceSection from '../components/sections/ExperienceSection';
 import ContactSection from '../components/sections/ContactSection'; 
 import Footer from '../components/layout/Footer'; // <--- Import Footer Component
 import { siteConfig } from '../../lib/siteConfig';
+import { expertise, workDescription, type ExpertiseIconKey } from '../../data/expertise';
 
 // (Icons ทั้งหมดคงเดิม)
 const IconReact = (props: React.SVGProps<SVGSVGElement>) => (
@@ -31,11 +32,12 @@ const IconStrategy = (props: React.SVGProps<SVGSVGElement>) => (
     <path strokeLinecap="round" strokeLinejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625C9.75 8.004 10.254 7.5 10.875 7.5h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25A1.125 1.125 0 0 1 9.75 19.875V8.625ZM16.5 4.125C16.5 3.504 17.004 3 17.625 3h2.25c.621 0 1.125.504 1.125 1.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25A1.125 1.125 0 0 1 16.5 19.875V4.125Z" />
   </svg>
 );
-const IconCode = (props: React.SVGProps<SVGSVGElement>) => (
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" {...props}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5 0-4.5 9" />
-  </svg>
-);
+
+const expertiseIcons: Record<ExpertiseIconKey, typeof IconReact> = {
+  code: IconReact,
+  design: IconDesign,
+  strategy: IconStrategy,
+};
 
 // --------------------------------------------------------------------------------
 // TAG: [Content] English Content
@@ -62,17 +64,18 @@ const enContent = {
     contact: "contact"
   },
   expertise: {
-    title: "My Expertise",
-    subtitle: "My capabilities aren't just limited to code. I combine strategic development with over a decade of design experience to build solutions that are not only functional, but also beautiful and business-driven.",
-    cards: [
-      { icon: IconReact, title: "Full-Stack Development", sub: "React, Next.js", desc: "Over 5 years of experience in building modern, high-performance web applications. Deep experience with JavaScript, TypeScript, React, Next.js, and integrating backend services like Firebase, Supabase, and PostgreSQL." },
-      { icon: IconDesign, title: "Graphic Design & UI/UX", sub: "11+ Years of Experience", desc: "A designer's eye with a developer's mind. Over a decade of professional experience in branding, visual identity, and creating intuitive, beautiful user interfaces (UI/UX)." },
-      { icon: IconStrategy, title: "Digital Strategy & Data", sub: "Business-Driven Solutions", desc: "Building software is not just about code; it's about solving real-world business problems. 4+ years of experience in digital marketing, data analysis, and developing solutions that deliver measurable results." }
-    ]
+    title: expertise.title.en,
+    subtitle: expertise.subtitle.en,
+    cards: expertise.cards.map((c) => ({
+      icon: expertiseIcons[c.iconKey],
+      title: c.title.en,
+      sub: c.sub.en,
+      desc: c.desc.en
+    }))
   },
   work: {
     title: 'My Work',
-    description: "While others build apps, I build experiences. Where they focus on features, I focus on results. As a Creative Technologist with 11+ years in design and 5+ in full-stack engineering, I manage the entire process from pixel to production—ensuring every solution is not only a technical success but a strategic one.",
+    description: workDescription.en,
     filters: {
       all: "All",
       fullStack: "Full-Stack Applications",
@@ -179,17 +182,18 @@ const thContent: Content = {
     contact: "ติดต่อ"
   },
   expertise: {
-    title: "ความเชี่ยวชาญของผม",
-    subtitle: "ความสามารถของผมไม่ได้จำกัดอยู่แค่การเขียนโค้ด แต่คือการผสมผสานการพัฒนาเชิงกลยุทธ์เข้ากับประสบการณ์ด้านการออกแบบกว่าทศวรรษ เพื่อสร้างโซลูชันที่ไม่เพียงแค่ทำงานได้ แต่ยังสวยงามและตอบโจทย์ทางธุรกิจอีกด้วย",
-    cards: [
-      { icon: IconReact, title: "การพัฒนาแบบ Full-Stack", sub: "React, Next.js", desc: "ประสบการณ์มากกว่า 5 ปี ในการสร้างเว็บแอปพลิเคชันสมัยใหม่ประสิทธิภาพสูง มีประสบการณ์ลึกซึ้งกับ JavaScript, TypeScript, React, Next.js และการเชื่อมต่อบริการ Backend อย่าง Firebase, Supabase และ PostgreSQL" },
-      { icon: IconDesign, title: "การออกแบบกราฟิก & UI/UX", sub: "ประสบการณ์มากกว่า 11 ปี", desc: "มองปัญหาด้วยสายตาของดีไซเนอร์ แก้ปัญหาด้วยสมองของนักพัฒนา ประสบการณ์กว่าทศวรรษในการสร้างแบรนด์, อัตลักษณ์องค์กร (Branding) และการออกแบบ User Interface (UI/UX) ที่สวยงามและใช้งานง่าย" },
-      { icon: IconStrategy, title: "กลยุทธ์ดิจิทัล & ข้อมูล", sub: "โซลูชันที่ขับเคลื่อนด้วยธุรกิจ", desc: "การสร้างซอฟต์แewvไม่่ใช่แค่การเขียนโค้ด แต่คือการแก้ปัญหาทางธุรกิจในโลกแห่งความเป็นจริง ประสบการณ์มากกว่า 4 ปี ด้านการตลาดดิจิทัล, การวิเคราะห์ข้อมูล และการพัฒนาโซลูชันที่สร้างผลลัพธ์ที่วัดผลได้จริง" }
-    ]
+    title: expertise.title.th,
+    subtitle: expertise.subtitle.th,
+    cards: expertise.cards.map((c) => ({
+      icon: expertiseIcons[c.iconKey],
+      title: c.title.th,
+      sub: c.sub.th,
+      desc: c.desc.th
+    }))
   },
   work: {
     title: 'ผลงานของฉัน',
-    description: "ในขณะที่คนอื่นสร้าง 'แอป', ผมสร้าง 'ประสบการณ์' ในขณะที่พวกเขาสนใจ 'ฟีเจอร์', ผมสนใจ 'ผลลัพธ์' ในฐานะ Creative Technologist ที่มีประสบการณ์ด้านดีไซน์ 11+ ปี และวิศวกรรม Full-Stack 5+ ปี ผมบริหารจัดการกระบวนการทั้งหมดตั้งแต่เม็ดพิกเซลไปจนถึงการใช้งานจริง เพื่อให้มั่นใจว่าทุกโซลูชันไม่ใช่แค่สำเร็จในเชิงเทคนิค แต่ยังสำเร็จในเชิงกลยุทธ์ด้วย",
+    description: workDescription.th,
     filters: {
       all: "ทั้งหมด",
       fullStack: "เว็บแอปพลิเคชัน",
@@ -282,13 +286,6 @@ export default async function HomePage({
   const { locale } = await params;
   const t = locale === 'th' ? thContent : enContent;
   
-  const secretCard = {
-    icon: IconCode,
-    title: locale === 'th' ? "ความเชี่ยวชาญของผม" : "My Expertise",
-    sub: locale === 'th' ? "จุดที่โค้ดบรรจบกับดีไซน์และกลยุทธ์" : "Where Code Meets Design & Strategy",
-    desc: t.expertise.subtitle 
-  };
-
   return (
     // TAG: [FIX] ปรับ min-h-screen และโครงสร้าง
     <div className="
@@ -316,7 +313,7 @@ export default async function HomePage({
               }}
             />
             <div className="relative z-10 space-y-12">
-              <div className="text-center max-w-3xl mx-auto block md:hidden lg:block">
+              <div className="text-center max-w-3xl mx-auto">
                 <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4">
                   {t.expertise.title}
                 </h2>
@@ -325,10 +322,10 @@ export default async function HomePage({
                 </p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {t.expertise.cards.map((card) => (
+                {t.expertise.cards.map((card, index) => (
                   <div 
                     key={card.title}
-                    className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl p-8 border border-gray-200 dark:border-slate-700 shadow-xl flex flex-col space-y-4 hover:shadow-2xl hover:scale-[1.02] transition-all duration-300"
+                    className={`${index === 2 ? 'md:col-span-2 lg:col-span-1 ' : ''}bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl p-8 border border-gray-200 dark:border-slate-700 shadow-xl flex flex-col space-y-4 hover:shadow-2xl hover:scale-[1.02] transition-all duration-300`}
                   >
                     <card.icon className="h-10 w-10 text-blue-600 dark:text-blue-400" />
                     <h3 className="text-2xl font-semibold text-slate-900 dark:text-white pt-2">
@@ -342,20 +339,6 @@ export default async function HomePage({
                     </p>
                   </div>
                 ))}
-                <div 
-                  className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl p-8 border border-gray-200 dark:border-slate-700 shadow-xl flex-col space-y-4 hover:shadow-2xl hover:scale-[1.02] transition-all duration-300 hidden md:flex lg:hidden"
-                >
-                  <secretCard.icon className="h-10 w-10 text-blue-600 dark:text-blue-400" />
-                  <h3 className="text-2xl font-semibold text-slate-900 dark:text-white pt-2">
-                    {secretCard.title}
-                  </h3>
-                  <span className="block text-blue-600 dark:text-blue-400 font-medium">
-                    {secretCard.sub}
-                  </span>
-                  <p className="text-slate-600 dark:text-slate-300 flex-1">
-                    {secretCard.desc}
-                  </p>
-                </div>
               </div>
             </div>
           </section>
