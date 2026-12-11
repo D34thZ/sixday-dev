@@ -8,6 +8,8 @@ import { siteConfig } from '../../../../lib/siteConfig';
 import { isLocale, pick, type Locale } from '../../../../lib/i18n';
 import { getProject, otherProjects, projects } from '../../../../data/projects';
 import { caseStudyLabels as L } from '../../../../data/ui';
+import { buildMetadata, projectMeta } from '../../../../lib/seo';
+import { JsonLd, projectGraph } from '../../../../lib/jsonld';
 
 type Params = { locale: string; slug: string };
 
@@ -19,16 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { locale, slug } = await params;
   const project = getProject(slug);
   if (!project || !isLocale(locale)) return {};
-
-  const languages: Record<string, string> = {};
-  for (const l of siteConfig.locales) languages[l] = `/${l}/work/${slug}`;
-  languages['x-default'] = `/${siteConfig.defaultLocale}/work/${slug}`;
-
-  return {
-    title: project.title[locale],
-    description: project.summary[locale],
-    alternates: { canonical: `/${locale}/work/${slug}`, languages },
-  };
+  return buildMetadata(projectMeta(project, locale));
 }
 
 const sectionTitle = 'text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-4';
@@ -46,6 +39,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
 
   return (
     <article className="max-w-4xl mx-auto px-6 pt-32 pb-24">
+      <JsonLd data={projectGraph(project, locale)} />
       <nav aria-label={t(L.breadcrumbLabel)} className="text-sm text-slate-600 dark:text-slate-400 mb-8">
         <ol className="flex flex-wrap items-center gap-2">
           <li>

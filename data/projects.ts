@@ -17,6 +17,10 @@ export interface Project {
   order: number;
   /** ชื่อสั้น (ชื่อแบรนด์/โปรเจกต์) ใช้บนการ์ด */
   name: string;
+  /** ชนิดผลงานแบบสั้น ใช้ใน <title> */
+  seoKind: Localized;
+  /** true = ระบบ/แอป (SoftwareApplication) false = เว็บไซต์/งานออกแบบ (CreativeWork) */
+  isApp: boolean;
   title: Localized;
   summary: Localized;
   problem: Localized;
@@ -43,6 +47,8 @@ export const projects: Project[] = [
     featured: true,
     order: 1,
     name: 'ELIX Warranty',
+    seoKind: { th: 'ระบบประกันฟิล์ม', en: 'Film Warranty System' },
+    isApp: true,
     title: {
       th: 'ELIX Warranty – ระบบลงทะเบียนและตรวจสอบประกันฟิล์มออนไลน์',
       en: 'ELIX Warranty – Online Warranty Registration & Verification for Window Film',
@@ -86,6 +92,8 @@ export const projects: Project[] = [
     featured: true,
     order: 2,
     name: 'ZEAL Warranty',
+    seoKind: { th: 'ระบบประกันและข้อมูล', en: 'Warranty & Data System' },
+    isApp: true,
     title: {
       th: 'ZEAL Warranty – ระบบรับประกันและวิเคราะห์ข้อมูล',
       en: 'ZEAL Warranty – Warranty & Data Analytics System',
@@ -129,6 +137,8 @@ export const projects: Project[] = [
     featured: true,
     order: 3,
     name: 'UD Auto Glass Booking',
+    seoKind: { th: 'ระบบจองคิว', en: 'Booking System' },
+    isApp: true,
     title: {
       th: 'UD Auto Glass Booking – ระบบจองคิวและ Dashboard',
       en: 'UD Auto Glass Booking – Appointment Booking & Dashboard',
@@ -173,6 +183,8 @@ export const projects: Project[] = [
     featured: false,
     order: 4,
     name: 'ELIX Thailand',
+    seoKind: { th: 'เว็บไซต์แบรนด์', en: 'Brand Website' },
+    isApp: false,
     title: {
       th: 'ELIX Thailand – เว็บแบรนด์ฟิล์ม Hi-End',
       en: 'ELIX Thailand – Hi-End Window Film Brand Website',
@@ -212,6 +224,8 @@ export const projects: Project[] = [
     featured: false,
     order: 5,
     name: 'UD Auto Glass',
+    seoKind: { th: 'เว็บศูนย์กระจกรถยนต์', en: 'Car Glass Website' },
+    isApp: false,
     title: {
       th: 'UD Auto Glass – เว็บศูนย์กระจกรถยนต์',
       en: 'UD Auto Glass – Car Glass Service Center Website',
@@ -251,6 +265,8 @@ export const projects: Project[] = [
     featured: false,
     order: 6,
     name: '27Speed',
+    seoKind: { th: 'เว็บศูนย์บริการรถยนต์', en: 'Car Service Website' },
+    isApp: false,
     title: {
       th: '27Speed – เว็บศูนย์บริการรถยนต์',
       en: '27Speed – Car Service Center Website',
@@ -290,6 +306,8 @@ export const projects: Project[] = [
     featured: false,
     order: 7,
     name: 'UDA Website',
+    seoKind: { th: 'ยกเครื่อง UI/UX', en: 'UI/UX Overhaul' },
+    isApp: false,
     title: {
       th: 'UDA Website – ยกเครื่อง UI/UX',
       en: 'UDA Website – UI/UX Overhaul',
@@ -325,6 +343,8 @@ export const projects: Project[] = [
     featured: false,
     order: 8,
     name: 'ZEAL PROTECH',
+    seoKind: { th: 'ปรับปรุงเว็บไซต์', en: 'Website Renewal' },
+    isApp: false,
     title: {
       th: 'ZEAL PROTECH – Website Renewal',
       en: 'ZEAL PROTECH – Website Renewal',
@@ -364,6 +384,8 @@ export const projects: Project[] = [
     featured: false,
     order: 9,
     name: 'JOBESAN',
+    seoKind: { th: 'เว็บแอปหางาน', en: 'Job-Search Web App' },
+    isApp: true,
     title: {
       th: 'JOBESAN – เว็บแอปหางาน',
       en: 'JOBESAN – Job-Search Web App',

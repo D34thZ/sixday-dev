@@ -12,6 +12,9 @@ import { expertise, workDescription, type ExpertiseIconKey } from '../../data/ex
 import { resolveTimeline } from '../../data/experience';
 import { cardProjects } from '../../data/projects';
 import { isLocale } from '../../lib/i18n';
+import type { Metadata } from 'next';
+import { buildMetadata, homeMeta } from '../../lib/seo';
+import { JsonLd, homeGraph } from '../../lib/jsonld';
 
 // (Icons ทั้งหมดคงเดิม)
 const IconReact = (props: React.SVGProps<SVGSVGElement>) => (
@@ -207,6 +210,15 @@ export function generateStaticParams() {
   return siteConfig.locales.map((locale) => ({ locale }));
 }
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return buildMetadata(homeMeta(isLocale(locale) ? locale : siteConfig.defaultLocale));
+}
+
 export default async function HomePage({
   params,
 }: {
@@ -224,6 +236,8 @@ export default async function HomePage({
       transition-colors duration-300
     ">
       
+      <JsonLd data={homeGraph(isLocale(locale) ? locale : siteConfig.defaultLocale)} />
+
       <HeroHeader t={t.hero} />
 
       {/* TAG: [FIX] ใช้ main tag เพื่อห่อหุ้ม Section ต่างๆ */}

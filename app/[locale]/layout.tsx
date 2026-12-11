@@ -15,40 +15,16 @@ import { Inter } from 'next/font/google';
 import { CustomThemeProvider } from '../contexts/ThemeContext';
 import { ThemeScript } from '../components/ThemeScript';
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale: rawLocale } = await params;
-  const locale = (siteConfig.locales as readonly string[]).includes(rawLocale)
-    ? rawLocale
-    : siteConfig.defaultLocale;
-  const languages: Record<string, string> = {};
-  for (const l of siteConfig.locales) languages[l] = `/${l}`;
-  languages['x-default'] = `/${siteConfig.defaultLocale}`;
-
-  return {
-    metadataBase: new URL(siteConfig.url),
-    title: siteConfig.title,
-    description: siteConfig.description,
-    alternates: {
-      canonical: `/${locale}`,
-      languages,
-    },
-    openGraph: {
-      type: 'website',
-      siteName: siteConfig.name,
-      title: siteConfig.title.default,
-      description: siteConfig.description,
-      url: `/${locale}`,
-      locale: siteConfig.ogLocales[locale],
-      alternateLocale: siteConfig.locales
-        .filter((l) => l !== locale)
-        .map((l) => siteConfig.ogLocales[l]),
-    },
-  };
+export function generateStaticParams() {
+  return siteConfig.locales.map((locale) => ({ locale }));
 }
+
+// ค่าพื้นฐานของทุกหน้า — title/description/canonical/OG ของแต่ละหน้ากำหนดใน generateMetadata ของหน้านั้น (lib/seo.ts)
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  applicationName: siteConfig.name,
+  title: { default: siteConfig.title.default, template: siteConfig.title.template },
+};
 
 const inter = Inter({ subsets: ['latin'] });
 

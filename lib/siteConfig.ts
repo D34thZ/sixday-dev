@@ -22,6 +22,8 @@ export const siteConfig = {
     display: { en: 'Kritsada Khunon (Park)', th: 'กฤษฎา ขุนอ่อน (ปาร์ค)' },
     // [รอยืนยัน: jobTitle] ค่าชั่วคราวจากหัวข้อไทม์ไลน์แถวแรก รอเจ้าของยืนยัน
     jobTitle: { en: 'Creative Technologist Team Lead', th: 'ครีเอทีฟเทคโนโลจิสต์ หัวหน้าทีม' },
+    // [รอยืนยัน: jobTitle] ชื่อตำแหน่งแบบสั้น ใช้ใน <title>/OG ให้ตรงกับ jobTitle ด้านบนเมื่อเจ้าของยืนยัน
+    roleShort: { en: 'Creative Technologist', th: 'Creative Technologist' },
     image: '/images/profile-kritsada.webp',
     imageAlt: {
       en: 'Portrait of Kritsada Khunon (Park) wearing round black-framed glasses and a black blazer over a white shirt, one hand raised to the temple',

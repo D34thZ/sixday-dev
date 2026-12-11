@@ -76,3 +76,39 @@ export const workDescription: Localized = {
   th: `ในขณะที่คนอื่นสร้าง 'แอป', ผมสร้าง 'ประสบการณ์' ในขณะที่พวกเขาสนใจ 'ฟีเจอร์', ผมสนใจ 'ผลลัพธ์' ในฐานะ Creative Technologist ที่มีประสบการณ์ด้านดีไซน์ ${years.uiuxDesign.th} และวิศวกรรม Full-Stack ${years.webFullStack.th} ผมบริหารจัดการกระบวนการทั้งหมดตั้งแต่เม็ดพิกเซลไปจนถึงการใช้งานจริง เพื่อให้มั่นใจว่าทุกโซลูชันไม่ใช่แค่สำเร็จในเชิงเทคนิค แต่ยังสำเร็จในเชิงกลยุทธ์ด้วย`,
   en: `While others build apps, I build experiences. Where they focus on features, I focus on results. As a Creative Technologist with ${years.uiuxDesign.en} in design and ${years.webFullStack.en} in full-stack engineering, I manage the entire process from pixel to production—ensuring every solution is not only a technical success but a strategic one.`,
 };
+
+// หัวข้อความเชี่ยวชาญสำหรับ JSON-LD (knowsAbout) — ทุกคำต้องปรากฏในหน้าเว็บของภาษานั้น
+export const knowsAbout: Localized<string[]> = {
+  en: [
+    'Web development',
+    'Full-stack development',
+    'JavaScript',
+    'TypeScript',
+    'React',
+    'Next.js',
+    'Firebase',
+    'Supabase',
+    'PostgreSQL',
+    'WordPress',
+    'UI/UX design',
+    'Branding',
+    'Digital marketing',
+    'Data analysis',
+  ],
+  th: [
+    'การพัฒนาเว็บ',
+    'Full-Stack',
+    'JavaScript',
+    'TypeScript',
+    'React',
+    'Next.js',
+    'Firebase',
+    'Supabase',
+    'PostgreSQL',
+    'WordPress',
+    'UI/UX',
+    'การสร้างแบรนด์',
+    'การตลาดดิจิทัล',
+    'การวิเคราะห์ข้อมูล',
+  ],
+};
