@@ -26,3 +26,8 @@ export const footerLabels = {
 export const faqLabels = {
   title: { th: 'คำถามที่พบบ่อย', en: 'Frequently Asked Questions' },
 } satisfies Record<string, Localized>;
+
+export const cvLabels = {
+  label: { th: 'ดาวน์โหลด CV', en: 'Download CV' },
+  aria: { th: 'ดาวน์โหลด CV (ไฟล์ PDF)', en: 'Download CV (PDF file)' },
+} satisfies Record<string, Localized>;

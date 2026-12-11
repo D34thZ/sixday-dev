@@ -44,6 +44,8 @@ export const siteConfig = {
     line: 'https://line.me/ti/p/whgj96JBlW',
     whatsapp: 'https://wa.me/66800606884',
   },
+  // ไฟล์ CV: ปุ่มดาวน์โหลดจะแสดงก็ต่อเมื่อมีไฟล์นี้ตอน build (ไม่มีลิงก์ 404)
+  cv: { href: '/cv/Kritsada-Khunon-CV.pdf', file: 'public/cv/Kritsada-Khunon-CV.pdf' },
   themeStorageKey: 'sixnine-dev-theme',
   // key เดิมก่อน rebrand ใช้สำหรับย้ายค่า theme ของผู้ใช้เดิมเท่านั้น
   legacyThemeStorageKey: 'sixday-dev-theme',

@@ -12,6 +12,7 @@ import { expertise, workDescription, type ExpertiseIconKey } from '../../data/ex
 import { resolveTimeline } from '../../data/experience';
 import { cardProjects } from '../../data/projects';
 import { isLocale } from '../../lib/i18n';
+import { cvLink } from '../../lib/cv';
 import type { Metadata } from 'next';
 import { buildMetadata, homeMeta } from '../../lib/seo';
 import { JsonLd, homeGraph } from '../../lib/jsonld';
@@ -240,7 +241,7 @@ export default async function HomePage({
       
       <JsonLd data={homeGraph(isLocale(locale) ? locale : siteConfig.defaultLocale)} />
 
-      <HeroHeader t={t.hero} />
+      <HeroHeader t={t.hero} cv={cvLink(locale)} />
 
       {/* TAG: [FIX] ใช้ main tag เพื่อห่อหุ้ม Section ต่างๆ */}
       <div className="flex-grow pt-32 px-6">
@@ -296,7 +297,7 @@ export default async function HomePage({
 
           <FaqSection locale={locale} />
 
-          <ContactSection t={t.contact} />
+          <ContactSection t={t.contact} cv={cvLink(locale)} />
 
         </div>
       </div>

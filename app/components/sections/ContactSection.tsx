@@ -5,6 +5,7 @@
 // เราใช้ "use client" สำหรับ Framer Motion
 
 import Image from "next/image";
+import type { CvLink } from "../../../lib/cv";
 import { motion } from "framer-motion";
 // TAG: [FIX] Import ไอคอนมาตรฐานจาก Lucide (ลบ Github ออก)
 import { Mail, Phone, ArrowUpRight } from "lucide-react";
@@ -89,10 +90,11 @@ interface ContactTranslations {
 }
 
 interface ContactSectionProps {
-  t: ContactTranslations; 
+  t: ContactTranslations;
+  cv: CvLink | null;
 }
 
-const ContactSection: React.FC<ContactSectionProps> = ({ t }) => {
+const ContactSection: React.FC<ContactSectionProps> = ({ t, cv }) => {
   // TAG: (Socials array - คงเดิม)
   const socials = [
     { name: "GitHub", icon: FaGithub, link: t.links.github },
@@ -154,6 +156,19 @@ const ContactSection: React.FC<ContactSectionProps> = ({ t }) => {
             <motion.p variants={itemVariants} className="text-base lg:text-lg text-slate-600 dark:text-slate-300 mt-3 max-w-md">
               {t.body}
             </motion.p>
+
+            {/* ปุ่ม Download CV: แสดงเมื่อมีไฟล์ PDF ตอน build */}
+            {cv && (
+              <motion.a
+                variants={itemVariants}
+                href={cv.href}
+                download
+                aria-label={cv.ariaLabel}
+                className="mt-6 inline-flex items-center rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              >
+                {cv.label}
+              </motion.a>
+            )}
           </div>
 
           {/* ----------------------------------- */}
