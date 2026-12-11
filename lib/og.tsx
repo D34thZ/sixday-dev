@@ -14,12 +14,23 @@ const fontDir = path.join(process.cwd(), 'assets', 'fonts', 'noto-sans-thai');
 const loadFont = (file: string) => readFile(path.join(fontDir, file));
 
 interface OgProps {
-  eyebrow: string;
+  /** ชื่อแบรนด์ (ตัวอักษรละติน — ใช้ letter-spacing ได้) */
+  brand: string;
+  /** ชนิดผลงาน (อาจเป็นภาษาไทย — ห้ามใช้ letter-spacing เพราะจะทำให้สระ/วรรณยุกต์ลอยแยก) */
+  kind?: string;
   title: string;
   subtitle?: string;
+  locale: 'th' | 'en';
 }
 
-export async function renderOg({ eyebrow, title, subtitle }: OgProps) {
+// ภาษาไทยไม่มีช่องว่างระหว่างคำ: แทรก zero-width space ตามขอบคำ (Intl.Segmenter) ให้ตัดบรรทัดได้ ไม่ล้นขอบรูป
+function softWrap(text: string, locale: 'th' | 'en'): string {
+  if (locale !== 'th') return text;
+  const seg = new Intl.Segmenter('th', { granularity: 'word' });
+  return Array.from(seg.segment(text), (s) => s.segment).join('​');
+}
+
+export async function renderOg({ brand, kind, title, subtitle, locale }: OgProps) {
   const [thai400, thai700, latin400, latin700] = await Promise.all([
     loadFont('noto-sans-thai-thai-400-normal.woff'),
     loadFont('noto-sans-thai-thai-700-normal.woff'),
@@ -44,14 +55,15 @@ export async function renderOg({ eyebrow, title, subtitle }: OgProps) {
           fontFamily: 'Noto Sans Thai',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 30, fontWeight: 700, letterSpacing: 6, color: '#60a5fa' }}>
-          {eyebrow}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 30, fontWeight: 700, color: '#60a5fa' }}>
+          <span style={{ letterSpacing: 6 }}>{brand}</span>
+          {kind ? <span>{`· ${kind}`}</span> : null}
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-          <div style={{ display: 'flex', fontSize: titleSize, fontWeight: 700, lineHeight: 1.25 }}>{title}</div>
+          <div style={{ display: 'flex', fontSize: titleSize, fontWeight: 700, lineHeight: 1.25 }}>{softWrap(title, locale)}</div>
           {subtitle ? (
             <div style={{ display: 'flex', fontSize: 34, fontWeight: 400, lineHeight: 1.4, color: '#cbd5e1' }}>
-              {subtitle}
+              {softWrap(subtitle, locale)}
             </div>
           ) : null}
         </div>

@@ -16,10 +16,12 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
   const { locale: raw, slug } = await params;
   const locale = isLocale(raw) ? raw : siteConfig.defaultLocale;
   const project = getProject(slug);
-  if (!project) return renderOg({ eyebrow: siteConfig.nameUpper, title: siteConfig.person.display[locale] });
+  if (!project) return renderOg({ brand: siteConfig.nameUpper, title: siteConfig.person.display[locale], locale });
   return renderOg({
-    eyebrow: `${siteConfig.nameUpper} · ${pick(project.seoKind, locale).toUpperCase()}`,
+    brand: siteConfig.nameUpper,
+    kind: locale === 'en' ? pick(project.seoKind, locale).toUpperCase() : pick(project.seoKind, locale),
     title: pick(project.title, locale),
     subtitle: pick(project.summary, locale),
+    locale,
   });
 }

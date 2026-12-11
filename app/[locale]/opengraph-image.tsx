@@ -16,8 +16,9 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
   const locale = isLocale(raw) ? raw : siteConfig.defaultLocale;
   const p = siteConfig.person;
   return renderOg({
-    eyebrow: siteConfig.nameUpper,
+    brand: siteConfig.nameUpper,
     title: pick(p.display, locale),
     subtitle: pick(p.jobTitle, locale),
+    locale,
   });
 }
