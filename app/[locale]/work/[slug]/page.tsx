@@ -3,6 +3,7 @@
 
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { siteConfig } from '../../../../lib/siteConfig';
 import { isLocale, pick, type Locale } from '../../../../lib/i18n';
@@ -67,10 +68,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
         <p className={bodyText}>{t(project.summary)}</p>
       </header>
 
-      <img
+      <Image
         src={project.image}
         alt={t(project.imageAlt)}
-        className="w-full rounded-2xl shadow-xl mb-12"
+        width={project.imageSize.width}
+        height={project.imageSize.height}
+        sizes="(min-width: 896px) 848px, 100vw"
+        preload
+        className="w-full h-auto rounded-2xl shadow-xl mb-12"
       />
 
       <div className="space-y-12">

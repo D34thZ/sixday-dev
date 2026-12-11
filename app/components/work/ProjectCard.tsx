@@ -3,6 +3,7 @@
 // 📍 ที่อยู่ไฟล์: app/components/work/ProjectCard.tsx
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import type { CardProject } from "../../../data/projects";
@@ -53,11 +54,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, href, tCard }) => {
       layout
     >
       {/* TAG: Background Image */}
-      <img
+      <Image
         src={project.image}
         alt={project.imageAlt}
-        loading="lazy"
-        className="object-cover w-full h-full transition-transform duration-500 ease-in-out group-hover:scale-110"
+        fill
+        sizes={project.featured ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 33vw, 100vw"}
+        className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
       />
 
       {/* TAG: Gradient Overlay */}

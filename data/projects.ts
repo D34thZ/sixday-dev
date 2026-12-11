@@ -31,6 +31,8 @@ export interface Project {
   liveUrl?: string;
   repoUrl?: string; // ลิงก์ github.com/sixday-dev/... ของผลงานเดิม — ห้ามแก้ (งานค้างรอเปลี่ยนชื่อ org)
   image: string;
+  /** ขนาดจริงของไฟล์ภาพ (กัน CLS ใน next/image) */
+  imageSize: { width: number; height: number };
   imageAlt: Localized;
   categoryKey: CategoryKey;
   year?: string;
@@ -81,6 +83,7 @@ export const projects: Project[] = [
     results: [RESULT],
     liveUrl: 'https://warranty.elixthailand.com/check',
     image: '/images/work/elix-warranty-desktop.webp',
+    imageSize: { width: 1440, height: 900 },
     imageAlt: {
       th: 'หน้าตรวจสอบประกัน ELIX Warranty โทนสีดำ มีข้อความ Verify Your Warranty แท็บสลับ QR Code กับ LINE รูป QR Code ปุ่มเปิดกล้องสแกน และช่องกรอกรหัสประกัน',
       en: 'The dark ELIX Warranty page titled “Verify Your Warranty”, with QR Code and LINE tabs, a QR code, a button to open the camera for scanning, and a field to enter a warranty code.',
@@ -125,7 +128,8 @@ export const projects: Project[] = [
     tech: ['Next.js', 'Firebase', 'Vercel'],
     results: [RESULT],
     repoUrl: 'https://github.com/sixday-dev/zeal-warranty-system',
-    image: '/images/dashboard-qr-print.jpg',
+    image: '/images/work/zeal-warranty-desktop.webp',
+    imageSize: { width: 1440, height: 672 },
     imageAlt: {
       th: 'ZEAL PROTECH Dashboard มีเมนูด้านซ้ายสีดำ และกล่องยืนยันการพิมพ์สติกเกอร์ QR Code แสดงตัวอย่างสติกเกอร์ 5 × 7.5 ซม. ข้อมูลการพิมพ์ และปุ่มยืนยันและดาวน์โหลด (.zip) ข้อมูลส่วนบุคคลถูกปิดทึบ',
       en: 'The ZEAL PROTECH Dashboard with a dark sidebar and a dialog confirming QR code sticker printing, showing a 5 × 7.5 cm sample sticker, the print details and a confirm-and-download (.zip) button; personal details are blacked out.',
@@ -170,7 +174,8 @@ export const projects: Project[] = [
     tech: ['Full-stack', '[รอยืนยัน: tech stack]'],
     results: [RESULT],
     repoUrl: 'https://github.com/sixday-dev/showcase-ud-auto-glass-UDG',
-    image: '/images/booking-step2-calendar.jpg',
+    image: '/images/work/ud-auto-glass-booking-desktop.webp',
+    imageSize: { width: 1209, height: 906 },
     imageAlt: {
       th: 'ฟอร์มจองคิว UD Auto Glass ขั้นที่ 2 จาก 3 มีช่องข้อมูลรถ ช่องอัปโหลดรูปความเสียหาย ตัวเลือกเข้ารับบริการที่สาขาหรือนอกสถานที่ และช่องเลือกวันที่',
       en: 'The UD Auto Glass booking form at step 2 of 3, with car detail fields, a damage-photo upload, a choice of branch or on-site service, and a date picker.',
@@ -213,6 +218,7 @@ export const projects: Project[] = [
     results: [RESULT],
     liveUrl: 'https://elixthailand.com',
     image: '/images/work/elixthailand-desktop.webp',
+    imageSize: { width: 1440, height: 900 },
     imageAlt: {
       th: 'หน้าแรก ELIX Thailand โทนมืด มีโลโก้ ELIX เมนูผลิตภัณฑ์ นวัตกรรม ราคา ผลงานติดตั้ง ติดต่อเรา หัวข้อฟิล์มกรองแสงรถยนต์ระดับ Hi-End และปุ่มสำรวจผลิตภัณฑ์กับดูราคา',
       en: 'The dark ELIX Thailand home page with the ELIX logo, a menu (Products, Innovation, Price, Installations, Contact), a headline about Hi-End car window film, and buttons to explore products and see prices.',
@@ -254,6 +260,7 @@ export const projects: Project[] = [
     results: [RESULT],
     liveUrl: 'https://udautoglass.com',
     image: '/images/work/udautoglass-desktop.webp',
+    imageSize: { width: 1440, height: 900 },
     imageAlt: {
       th: 'หน้าแรก UD Auto Glass มีโลโก้ UD auto glass หัวข้อศูนย์บริการซ่อมและเปลี่ยนกระจกรถยนต์ แถบสีแดงด้านบน และแถบเมนูสีม่วงพร้อมไอคอนช่องทางติดต่อ',
       en: 'The UD Auto Glass home page with the UD auto glass logo, a headline for the car glass repair and replacement center, a red top bar and a purple menu bar with contact icons.',
@@ -295,6 +302,7 @@ export const projects: Project[] = [
     results: [RESULT],
     liveUrl: 'https://27speed.com',
     image: '/images/work/27speed-desktop.webp',
+    imageSize: { width: 1440, height: 900 },
     imageAlt: {
       th: 'หน้าแรก 27Speed โทนส้มดำ แถบด้านบนบอกเวลาเปิดบริการ หัวข้อศูนย์บริการดูแลรถครบวงจรที่บางนา-ตราด 38 ภาพปืนพ่นสี และตัวเลื่อนดูความเข้มของฟิล์ม',
       en: 'The orange-and-black 27Speed home page with an opening-hours bar, a headline for the full-service car care center at Bang Na–Trat 38, a photo of a paint spray gun, and a film-darkness slider.',
@@ -331,7 +339,8 @@ export const projects: Project[] = [
     tech: ['React'],
     results: [RESULT],
     repoUrl: 'https://github.com/sixday-dev/uda-website-showcase',
-    image: '/images/about-us-page.jpg',
+    image: '/images/work/uda-website-desktop.webp',
+    imageSize: { width: 1440, height: 953 },
     imageAlt: {
       th: 'หน้าเกี่ยวกับเราของ UDA Auto Glass มีแถบสีเหลืองด้านบน แถบเมนูสีม่วงพร้อมโลโก้และปุ่มติดต่อ หัวข้อผู้เชี่ยวชาญกระจกรถยนต์ ADAS และฟิล์มกรองแสง และสไลด์โปสเตอร์ความร่วมมือกับ AGE',
       en: 'The UDA Auto Glass About page with a yellow top bar, a purple menu bar with logo and contact buttons, a headline about ADAS car-glass and window film specialists, and a slideshow poster about the partnership with AGE.',
@@ -372,7 +381,8 @@ export const projects: Project[] = [
     tech: ['HTML', 'CSS', 'JavaScript'],
     results: [RESULT],
     repoUrl: 'https://github.com/sixday-dev/zeal-website-showcase',
-    image: '/images/zeal-home-desktop.jpg',
+    image: '/images/work/zeal-protech-desktop.webp',
+    imageSize: { width: 1440, height: 767 },
     imageAlt: {
       th: 'หน้าแรก ZEAL PROTECH FILM ภาพเต็มจอชายคนหนึ่งก้าวลงจากรถ หัวข้อ ZEAL PROTECH FILM ปุ่มดูผลิตภัณฑ์ของเรา และเมนู Products, Price List, About, Contact Us, Dealer',
       en: 'The ZEAL PROTECH FILM home page with a full-width photo of a man stepping out of a car, the heading ZEAL PROTECH FILM, a button to view products, and a menu (Products, Price List, About, Contact Us, Dealer).',
@@ -413,7 +423,8 @@ export const projects: Project[] = [
     tech: ['React', 'Supabase'],
     results: [RESULT],
     repoUrl: 'https://github.com/sixday-dev/jobesan-app-showcase',
-    image: '/images/job-details-page.jpg',
+    image: '/images/work/jobesan-desktop.webp',
+    imageSize: { width: 1117, height: 907 },
     imageAlt: {
       th: 'หน้ารายละเอียดงานของ JOBESAN ตำแหน่งหัวหน้าควบคุมการติดตั้งกระจกรถยนต์ มีหัวเว็บสีน้ำเงิน รายละเอียดงาน คุณสมบัติ สวัสดิการ ปุ่มสมัครทันที และโลโก้บริษัท',
       en: 'A JOBESAN job detail page for a car glass installation supervisor, with a blue header, job details, qualifications, benefits, an apply-now button and the company logo.',

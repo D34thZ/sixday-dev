@@ -79,6 +79,7 @@ const enContent = {
   work: {
     title: 'My Work',
     description: workDescription.en,
+    loading3d: "Loading 3D model…",
     filters: {
       all: "All",
       fullStack: "Full-Stack Applications",
@@ -160,6 +161,7 @@ const thContent: Content = {
   work: {
     title: 'ผลงานของฉัน',
     description: workDescription.th,
+    loading3d: "กำลังโหลดโมเดล 3 มิติ…",
     filters: {
       all: "ทั้งหมด",
       fullStack: "เว็บแอปพลิเคชัน",
@@ -249,7 +251,7 @@ export default async function HomePage({
             <div 
               className="absolute inset-0 z-0 opacity-20 dark:opacity-10"
               style={{
-                backgroundImage: "url('/images/code-bg-light.png')",
+                backgroundImage: "url('/images/code-bg-light.webp')",
                 backgroundPosition: 'bottom center',
                 backgroundRepeat: 'no-repeat',
                 backgroundSize: '600px auto'

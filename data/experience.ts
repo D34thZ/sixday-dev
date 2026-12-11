@@ -41,7 +41,7 @@ export const timeline: TimelineEntry[] = [
         role: { en: 'Senior Full-Stack Developer', th: 'นักพัฒนา Full-Stack อาวุโส' },
         period: { start: { y: 2023 }, end: 'present' },
         domain: 'zealprotech.com',
-        logo: '/images/logo_tbi.jpg',
+        logo: '/images/logos/logo-tbi.webp',
       },
       {
         id: 'ud-auto-glass',
@@ -49,7 +49,7 @@ export const timeline: TimelineEntry[] = [
         role: { en: 'Digital Marketing', th: 'การตลาดดิจิทัล' },
         period: { start: { y: 2023, m: 5 }, end: 'present' },
         domain: 'udautoglass.com',
-        logo: '/images/logo-udg.png',
+        logo: '/images/logos/logo-udg.webp',
       },
       {
         id: 'uda',
@@ -60,7 +60,7 @@ export const timeline: TimelineEntry[] = [
         role: { en: 'Digital Marketing', th: 'การตลาดดิจิทัล' },
         period: { start: { y: 2023, m: 5 }, end: 'present' },
         domain: 'uda.co.th',
-        logo: '/images/logo-uda.png',
+        logo: '/images/logos/logo-uda.webp',
       },
       {
         id: 'elix',
@@ -128,7 +128,7 @@ export const timeline: TimelineEntry[] = [
         },
         domain: 'romaclinic.co',
         location: { en: 'Udon Thani, Thailand', th: 'อุดรธานี, ประเทศไทย' },
-        logo: '/images/logo-roma.png',
+        logo: '/images/logos/logo-roma.webp',
       },
     ],
   },
@@ -141,7 +141,7 @@ export const timeline: TimelineEntry[] = [
         id: 'jood3jood',
         // [รอยืนยัน: ชื่ออังกฤษ] ใช้ชื่อไทยในหน้า /en ไปก่อน
         org: { en: 'จุด3จุด', th: 'จุด3จุด' },
-        logo: '/images/logo-jood3jood.jpg',
+        logo: '/images/logos/logo-jood3jood.webp',
       },
     ],
   },

@@ -4,6 +4,7 @@
 // นี่คือ Component สุดท้ายสำหรับส่วน "Contact"
 // เราใช้ "use client" สำหรับ Framer Motion
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 // TAG: [FIX] Import ไอคอนมาตรฐานจาก Lucide (ลบ Github ออก)
 import { Mail, Phone, ArrowUpRight } from "lucide-react";
@@ -21,6 +22,8 @@ import { SiLine } from "react-icons/si"; // LINE อยู่ใน 'si' (Simple
 // --------------------------------------------------------------------------------
 // TAG: [FIX] เราลบ 'const FacebookIcon = ...' ทั้งหมดทิ้ง
 // --------------------------------------------------------------------------------
+
+const MotionImage = motion.create(Image);
 
 // --------------------------------------------------------------------------------
 // TAG: Animation Variants (คงเดิม)
@@ -128,9 +131,12 @@ const ContactSection: React.FC<ContactSectionProps> = ({ t }) => {
           {/* ----------------------------------- */}
           <div className="p-8 md:p-12 lg:p-16 flex flex-col items-center md:items-start text-center md:text-left">
             {/* TAG: [Placeholder] รูปภาพโปรไฟล์ (250x250) */}
-            <motion.img
+            <MotionImage
               src={t.imageSrc}
               alt={t.imageAlt}
+              width={250}
+              height={250}
+              sizes="(min-width: 768px) 250px, 180px"
               className="rounded-full w-[180px] h-[180px] md:w-[250px] md:h-[250px] object-cover shadow-2xl mb-6"
               variants={itemVariants}
             />

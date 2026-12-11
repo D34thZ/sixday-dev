@@ -4,6 +4,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { MapPin, Globe, Plus, Minus } from "lucide-react";
 import type { ResolvedEntry, ResolvedPeriod, ResolvedPlace } from "../../../data/experience";
 
@@ -63,9 +64,12 @@ const PlaceItem: React.FC<{ place: ResolvedPlace }> = ({ place }) => (
   <li className="flex items-start gap-4">
     {place.logo ? (
       // โลโก้เป็นของตกแต่ง (ชื่อบริษัทอยู่ในข้อความข้างๆ) จึงใช้ alt ว่าง
-      <img
+      <Image
         src={place.logo}
         alt=""
+        width={64}
+        height={64}
+        unoptimized
         className="h-16 w-16 flex-shrink-0 object-contain rounded-lg bg-white p-2 shadow-md dark:bg-slate-700"
       />
     ) : (

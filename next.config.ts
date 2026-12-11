@@ -9,6 +9,14 @@ const nextConfig: NextConfig = {
   experimental: {
     // ว่างไว้
   },
+  images: {
+    // ลดการใช้โควตา Image Optimization ของ Vercel (แผน Hobby): ใช้ WebP อย่างเดียว, จำกัดจำนวนความกว้าง,
+    // แคชนาน 1 ปี (ชื่อไฟล์ภาพคงที่) และใช้ unoptimized กับโลโก้เล็กที่ย่อไว้แล้ว
+    formats: ['image/webp'],
+    deviceSizes: [480, 768, 1080, 1440],
+    imageSizes: [128, 256],
+    minimumCacheTTL: 31536000,
+  },
 };
 
 // TAG: [Fix-1.3.6] ส่งออก 'nextConfig' แบบ "สะอาด"
