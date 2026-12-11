@@ -6,89 +6,9 @@ import React, { useState, useEffect } from "react";
 
 // TAG: [THE-FIX] (1/3) 📍📍📍 นี่คือจุดที่แก้ไข (จุดที่ 1) 📍📍📍
 // Import 'ProjectCard' (Default) และ 'Project' (Type)
-import ProjectCard, { type Project } from "../work/ProjectCard"; 
+import ProjectCard from "../work/ProjectCard";
+import type { CardProject } from "../../../data/projects";
 import Spline from "@splinetool/react-spline";
-
-// --------------------------------------------------------------------------------
-// TAG: Mock Data
-// --------------------------------------------------------------------------------
-
-// TAG: [THE-FIX] (2/3) 📍📍📍 นี่คือจุดที่แก้ไข (จุดที่ 2) 📍📍📍
-// เรากำหนด Type 'Project[]' ให้กับ Array นี้
-const mockProjects: Project[] = [
-  // --- ผลงานใหม่ (แสดงก่อน) ---
-  {
-    id: 1,
-    title: "27Speed - เว็บศูนย์บริการรถยนต์ (Next.js)",
-    categoryKey: "fullStack",
-    imageUrl: "/images/work/27speed-desktop.webp",
-    projectUrl: "https://27speed.com"
-  },
-  {
-    id: 2,
-    title: "ELIX Thailand - เว็บแบรนด์ฟิล์ม Hi-End (Next.js)",
-    categoryKey: "fullStack",
-    imageUrl: "/images/work/elixthailand-desktop.webp",
-    projectUrl: "https://elixthailand.com"
-  },
-  {
-    id: 3,
-    title: "UD Auto Glass - เว็บศูนย์กระจกรถยนต์ (Next.js)",
-    categoryKey: "fullStack",
-    imageUrl: "/images/work/udautoglass-desktop.webp",
-    projectUrl: "https://udautoglass.com"
-  },
-  {
-    id: 4,
-    title: "ELIX Warranty - ระบบรับประกัน (Next.js & Firebase)",
-    categoryKey: "fullStack",
-    imageUrl: "/images/work/elix-warranty-desktop.webp",
-    projectUrl: "https://warranty.elixthailand.com/check"
-  },
-
-  // --- ผลงานเดิม ---
-  {
-    id: 5,
-    title: "JOBESAN - เว็บแอปหางาน (React & Supabase)",
-    categoryKey: "fullStack", // <-- (ตอนนี้ TypeScript ตรวจสอบแล้วว่า 'fullStack' ถูกต้อง)
-    imageUrl: "/images/job-details-page.jpg",
-    projectUrl: "https://github.com/sixday-dev/jobesan-app-showcase" 
-  },
-  {
-    id: 6,
-    title: "ZEAL PROTECH - เว็บไซต์ Renewal (HTML/CSS/JS)",
-    categoryKey: "uiUx", // <-- (ถูกต้อง)
-    imageUrl: "/images/zeal-home-desktop.jpg",
-    projectUrl: "https://github.com/sixday-dev/zeal-website-showcase"
-  },
-  {
-    id: 7,
-    title: "UDA Website - การยกเครื่อง UI/UX (React)",
-    categoryKey: "uiUx", // <-- (ถูกต้อง)
-    imageUrl: "/images/about-us-page.jpg",
-    projectUrl: "https://github.com/sixday-dev/uda-website-showcase"
-  },
-  {
-    id: 8,
-    title: "ZEAL Warranty - ระบบประกันและวิเคราะห์ข้อมูล (Data-Driven)",
-    categoryKey: "data", // <-- (ถูกต้อง)
-    imageUrl: "/images/dashboard-qr-print.jpg",
-    projectUrl: "https://github.com/sixday-dev/zeal-warranty-system"
-  },
-  {
-    id: 9,
-    title: "UD Auto Glass - ระบบจองคิวและ Dashboard (Full-Stack)",
-    categoryKey: "fullStack", // <-- (ถูกต้อง)
-    imageUrl: "/images/booking-step2-calendar.jpg",
-    projectUrl: "https://github.com/sixday-dev/showcase-ud-auto-glass-UDG"
-  },
-  
-  // (Mock Data ที่เหลือ (ที่คอมเมนต์ไว้) คงเดิม)
-  //{
-  //  ...
-  //},
-];
-// --------------------------------------------------------------------------------
 
 // (Interface WorkTranslations ที่เราแก้ไปแล้ว - คงเดิม)
 interface WorkTranslations {
@@ -116,12 +36,14 @@ type FilterKey = keyof WorkTranslations['filters'];
 
 interface WorkSectionProps {
   t: WorkTranslations;
+  projects: CardProject[];
+  locale: string;
 }
 
 // (const filterCategories ที่เราแก้ไปแล้ว - คงเดิม)
 const filterCategories: FilterKey[] = ["all", "fullStack", "uiUx", "data"];
 
-const WorkSection: React.FC<WorkSectionProps> = ({ t }) => {
+const WorkSection: React.FC<WorkSectionProps> = ({ t, projects, locale }) => {
   // (State, useEffect, filteredProjects, tWork - คงเดิม)
   const [activeFilter, setActiveFilter] = useState("all");
   const [isClient, setIsClient] = useState(false);
@@ -133,8 +55,8 @@ const WorkSection: React.FC<WorkSectionProps> = ({ t }) => {
   
   const filteredProjects =
     activeFilter === "all"
-      ? mockProjects
-      : mockProjects.filter((p) => p.categoryKey === activeFilter);
+      ? projects
+      : projects.filter((p) => p.categoryKey === activeFilter);
   
   const tWork = t;
 
@@ -195,32 +117,16 @@ const WorkSection: React.FC<WorkSectionProps> = ({ t }) => {
           })}
         </div>
 
-        {/* (Row 3: Abstract Project Grid - คงเดิม) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {filteredProjects.map((project, index) => {
-            
-            const patternIndex = index % 5;
-            
-            let cardStyle = "col-span-1 aspect-[4/3]"; 
-
-            if (patternIndex === 3) {
-              cardStyle = "md:col-span-2 aspect-video";
-            } else if (patternIndex === 4) {
-              cardStyle = "col-span-1 aspect-[3/4]";
-            }
-            
-            return (
-              // TAG: [THE-FIX] (3/3) 📍📍📍 นี่คือจุดที่แก้ไข (จุดที่ 3) 📍📍📍
-              // 'project' (ที่ส่งเข้าไป) ตอนนี้มี Type ที่ถูกต้องแล้ว
-              // Error 'Type error' จะหายไป
-              <ProjectCard
-                key={project.id}
-                project={project}
-                tCard={tWork.card}
-                cardStyle={cardStyle}
-              />
-            );
-          })}
+        {/* (Row 3: Project Grid) — ลายการ์ดผูกกับผลงาน ไม่เปลี่ยนเมื่อกรอง; dense ช่วยเติมช่องว่าง */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 grid-flow-dense">
+          {filteredProjects.map((project) => (
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              href={`/${locale}/work/${project.slug}`}
+              tCard={tWork.card}
+            />
+          ))}
         </div>
         
       </div>

@@ -10,6 +10,8 @@ import Footer from '../components/layout/Footer'; // <--- Import Footer Componen
 import { siteConfig } from '../../lib/siteConfig';
 import { expertise, workDescription, type ExpertiseIconKey } from '../../data/expertise';
 import { resolveTimeline } from '../../data/experience';
+import { cardProjects } from '../../data/projects';
+import { isLocale } from '../../lib/i18n';
 
 // (Icons ทั้งหมดคงเดิม)
 const IconReact = (props: React.SVGProps<SVGSVGElement>) => (
@@ -84,7 +86,7 @@ const enContent = {
       data: "Data-Driven Solutions"
     },
     card: {
-      showProject: "Show project",
+      showProject: "View case study",
       categories: {
         fullStack: "Full-Stack Application",
         uiUx: "UI/UX & Branding",
@@ -165,7 +167,7 @@ const thContent: Content = {
       data: "โซลูชันเชิงข้อมูล"
     },
     card: {
-      showProject: "ชมโปรเจกต์",
+      showProject: "ดูรายละเอียดผลงาน",
       categories: {
         fullStack: "เว็บแอปพลิเคชัน",
         uiUx: "ดีไซน์และแบรนด์",
@@ -271,7 +273,7 @@ export default async function HomePage({
           </section>
 
           {/* TAG: [THE-FIX] ลบ locale={locale} (ที่ไม่ได้ใช้) ออก */}
-          <WorkSection t={t.work} />
+          <WorkSection t={t.work} projects={cardProjects(isLocale(locale) ? locale : 'en')} locale={locale} />
           
           {/* TAG: [THE-FIX] ลบ locale={locale} (ที่ไม่ได้ใช้) ออก */}
           <ExperienceSection t={t.experience} />
