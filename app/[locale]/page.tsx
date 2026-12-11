@@ -6,7 +6,7 @@ import HeroHeader from "../components/sections/HeroHeader";
 import WorkSection from '../components/sections/WorkSection';
 import ExperienceSection from '../components/sections/ExperienceSection';
 import ContactSection from '../components/sections/ContactSection'; 
-import Footer from '../components/layout/Footer'; // <--- Import Footer Component
+import FaqSection from '../components/sections/FaqSection';
 import { siteConfig } from '../../lib/siteConfig';
 import { expertise, workDescription, type ExpertiseIconKey } from '../../data/expertise';
 import { resolveTimeline } from '../../data/experience';
@@ -47,12 +47,9 @@ const expertiseIcons: Record<ExpertiseIconKey, typeof IconReact> = {
 // (ย่อไว้)
 // --------------------------------------------------------------------------------
 const enContent = {
-  footer: {
-    name: siteConfig.person.display.en,
-    rights: "All Rights Reserved."
-  },
   hero: {
-    subtitle: "Full-Stack Developer",
+    name: siteConfig.person.display.en,
+    jobTitle: siteConfig.person.jobTitle.en,
     description: "Building solutions that are functional, beautiful, and business-driven.",
     buttons: {
       projects: "View Projects",
@@ -105,17 +102,20 @@ const enContent = {
     title: "My focus is on the next challenge.",
     body: "Have a complex problem that needs a creative and strategic solution? Let's start the conversation.",
     connectTitle: "Let's Connect",
-    email: "kk.papark@gmail.com",
-    phoneDisplay: "080-060-6884", 
-    phoneRaw: "+66800606884", 
+    emailLabel: "Email",
+    email: siteConfig.contact.email,
+    phoneLabel: "Phone",
+    phoneDisplay: siteConfig.contact.phoneDisplay,
+    phoneRaw: siteConfig.contact.phoneRaw,
     socialTitle: "Find me online",
+    followOn: "Follow on",
     links: {
       github: siteConfig.social.github, 
-      facebook: "https://www.facebook.com/k.khunon",
-      instagram: "https://www.instagram.com/krishkhunon",
+      facebook: siteConfig.social.facebook,
+      instagram: siteConfig.social.instagram,
       tiktok: siteConfig.social.tiktok,
-      line: "https://line.me/ti/p/whgj96JBlW",
-      whatsapp: "https://wa.me/66800606884"
+      line: siteConfig.social.line,
+      whatsapp: siteConfig.social.whatsapp
     }
   }
 };
@@ -128,12 +128,9 @@ type Content = typeof enContent;
 // (ย่อไว้)
 // --------------------------------------------------------------------------------
 const thContent: Content = {
-  footer: {
-    name: siteConfig.person.display.th,
-    rights: "สงวนลิขสิทธิ์"
-  },
   hero: {
-    subtitle: "นักพัฒนา Full-Stack",
+    name: siteConfig.person.display.th,
+    jobTitle: siteConfig.person.jobTitle.th,
     description: "สร้างสรรค์โซลูชันที่ทำงานได้จริง สวยงาม และตอบโจทย์ธุรกิจ",
     buttons: {
       projects: "ชมผลงาน",
@@ -186,17 +183,20 @@ const thContent: Content = {
     title: "ผมโฟกัสที่ \"ความท้าทาย\" ครั้งต่อไป",
     body: "มีปัญหาที่ซับซ้อนที่ต้องการโซลูชันที่ \"สร้างสรรค์\" และ \"มีกลยุทธ์\" ไหมครับ? มาเริ่มต้นบทสนทนากัน",
     connectTitle: "ติดต่อ",
-    email: "kk.papark@gmail.com",
-    phoneDisplay: "080-060-6884", 
-    phoneRaw: "+66800606884", 
+    emailLabel: "อีเมล",
+    email: siteConfig.contact.email,
+    phoneLabel: "โทรศัพท์",
+    phoneDisplay: siteConfig.contact.phoneDisplay,
+    phoneRaw: siteConfig.contact.phoneRaw,
     socialTitle: "ช่องทางติดตาม",
+    followOn: "ติดตามทาง",
     links: {
       github: siteConfig.social.github, 
-      facebook: "https://www.facebook.com/k.khunon",
-      instagram: "https://www.instagram.com/krishkhunon/",
+      facebook: siteConfig.social.facebook,
+      instagram: siteConfig.social.instagram,
       tiktok: siteConfig.social.tiktok,
-      line: "https://line.me/ti/p/whgj96JBlW",
-      whatsapp: "https://wa.me/66800606884"
+      line: siteConfig.social.line,
+      whatsapp: siteConfig.social.whatsapp
     }
   }
 };
@@ -227,10 +227,10 @@ export default async function HomePage({
       <HeroHeader t={t.hero} />
 
       {/* TAG: [FIX] ใช้ main tag เพื่อห่อหุ้ม Section ต่างๆ */}
-      <main className="flex-grow pt-32 px-6">
+      <div className="flex-grow pt-32 px-6">
         <div className="max-w-7xl mx-auto">
           
-          <section id="expertise" className="relative pb-56 scroll-mt-24 pt-32 md:pt-24 lg:pt-32">
+          <section id="expertise" aria-labelledby="expertise-title" className="relative pb-56 scroll-mt-24 pt-32 md:pt-24 lg:pt-32">
             
             <div 
               className="absolute inset-0 z-0 opacity-20 dark:opacity-10"
@@ -243,7 +243,7 @@ export default async function HomePage({
             />
             <div className="relative z-10 space-y-12">
               <div className="text-center max-w-3xl mx-auto">
-                <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4">
+                <h2 id="expertise-title" className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4">
                   {t.expertise.title}
                 </h2>
                 <p className="text-lg text-slate-600 dark:text-slate-300">
@@ -278,13 +278,12 @@ export default async function HomePage({
           {/* TAG: [THE-FIX] ลบ locale={locale} (ที่ไม่ได้ใช้) ออก */}
           <ExperienceSection t={t.experience} />
 
+          <FaqSection locale={locale} />
+
           <ContactSection t={t.contact} />
 
         </div>
-      </main> {/* <-- ปิด main tag */}
-
-      {/* TAG: [FIX] เพิ่ม Footer ที่นี่ (ตามที่คุณยืนยันไว้) */}
-      <Footer t={t.footer} />
+      </div>
 
     </div>
   );

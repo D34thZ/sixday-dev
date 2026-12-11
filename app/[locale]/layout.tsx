@@ -6,6 +6,9 @@ import { siteConfig } from '../../lib/siteConfig';
 import '../globals.css'; 
 import { ClientProviders } from "../ClientProviders";
 import { NewNavbar } from "../components/layout/NewNavbar";
+import Footer from "../components/layout/Footer";
+import { footerLabels } from "../../data/ui";
+import { pick } from "../../lib/i18n";
 import thMessages from "../../messages/th.json";
 import enMessages from "../../messages/en.json";
 import { Inter } from 'next/font/google'; 
@@ -87,6 +90,12 @@ export default async function LocaleLayout({
             <main className="flex-grow">
               {children}
             </main>
+            <Footer
+              t={{
+                name: pick(siteConfig.person.display, locale),
+                rights: pick(footerLabels.rights, locale),
+              }}
+            />
           </ClientProviders>
         </CustomThemeProvider>
       </body>

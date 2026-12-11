@@ -63,6 +63,9 @@ const iconHover = {
 // TAG: (Type ที่เราแก้ไปแล้ว - คงเดิม)
 interface ContactTranslations {
   name: string;
+  emailLabel: string;
+  phoneLabel: string;
+  followOn: string;
   imageSrc: string;
   imageAlt: string;
   title: string;
@@ -101,6 +104,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({ t }) => {
     // TAG: Section Wrapper (คงเดิม)
     <motion.section
       id="contact"
+      aria-labelledby="contact-title"
       className="mb-32 scroll-mt-24"
       variants={sectionVariants}
       initial="hidden"
@@ -131,9 +135,9 @@ const ContactSection: React.FC<ContactSectionProps> = ({ t }) => {
               variants={itemVariants}
             />
             {/* TAG: [Placeholder] ชื่อ */}
-            <motion.h3 variants={itemVariants} className="text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white">
+            <motion.p variants={itemVariants} className="text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white">
               {t.name}
-            </motion.h3>
+            </motion.p>
             
             {/* TAG: [Placeholder] Title (EN/TH) */}
             <motion.p variants={itemVariants} className="text-lg lg:text-xl font-semibold text-blue-600 dark:text-blue-400 mt-4">
@@ -151,9 +155,9 @@ const ContactSection: React.FC<ContactSectionProps> = ({ t }) => {
           {/* ----------------------------------- */}
           <div className="p-8 md:p-12 lg:p-16 bg-gray-50 dark:bg-slate-900/50 border-t md:border-t-0 md:border-l border-gray-200 dark:border-slate-700">
             
-            <motion.h3 variants={itemVariants} className="text-3xl font-bold text-slate-900 dark:text-white mb-8">
+            <motion.h2 id="contact-title" variants={itemVariants} className="text-3xl font-bold text-slate-900 dark:text-white mb-8">
               {t.connectTitle}
-            </motion.h3>
+            </motion.h2>
 
             {/* --- Links (Email & Phone) --- */}
             <motion.div className="space-y-6" variants={itemVariants}>
@@ -167,7 +171,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({ t }) => {
               >
                 <Mail className="h-6 w-6 text-blue-600 dark:text-blue-400" />
                 <div>
-                  <span className="text-sm text-slate-500 dark:text-slate-400">Email</span>
+                  <span className="text-sm text-slate-500 dark:text-slate-400">{t.emailLabel}</span>
                   {/* TAG: [Placeholder] Email */}
                   <p className="text-base font-semibold text-slate-800 dark:text-white group-hover:underline">
                     {t.email}
@@ -186,7 +190,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({ t }) => {
               >
                 <Phone className="h-6 w-6 text-blue-600 dark:text-blue-400" />
                 <div>
-                  <span className="text-sm text-slate-500 dark:text-slate-400">Phone</span>
+                  <span className="text-sm text-slate-500 dark:text-slate-400">{t.phoneLabel}</span>
                   {/* TAG: [Placeholder] Phone */}
                   <p className="text-base font-semibold text-slate-800 dark:text-white group-hover:underline">
                     {t.phoneDisplay}
@@ -204,26 +208,25 @@ const ContactSection: React.FC<ContactSectionProps> = ({ t }) => {
               {t.socialTitle}
             </motion.h3> 
 
-            <motion.div 
+            <motion.ul
               className="flex flex-wrap gap-5"
               variants={itemVariants}
             >
               {socials.map((social) => (
-                // TAG: [Placeholder] Social Links
-                <motion.a
-                  key={social.name}
-                  href={social.link} 
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Follow on ${social.name}`}
-                  variants={itemVariants}
-                  whileHover={iconHover} // <-- (ที่นี่ก็ใช้ 'iconHover' ที่เราแก้แล้ว)
-                  className="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                >
-                  <social.icon className="h-7 w-7" />
-                </motion.a>
+                <motion.li key={social.name} variants={itemVariants}>
+                  <motion.a
+                    href={social.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${t.followOn} ${social.name}`}
+                    whileHover={iconHover}
+                    className="block text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 rounded"
+                  >
+                    <social.icon className="h-7 w-7" aria-hidden="true" />
+                  </motion.a>
+                </motion.li>
               ))}
-            </motion.div>
+            </motion.ul>
 
           </div>
 

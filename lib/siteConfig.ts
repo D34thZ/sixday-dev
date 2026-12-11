@@ -28,9 +28,19 @@ export const siteConfig = {
       th: 'ภาพถ่ายบุคคลของกฤษฎา ขุนอ่อน (ปาร์ค) สวมแว่นกรอบกลมสีดำและสูทสีดำทับเสื้อเชิ้ตสีขาว ยกมือข้างหนึ่งแตะที่ขมับ',
     },
   },
+  contact: {
+    email: 'kk.papark@gmail.com',
+    phoneDisplay: '080-060-6884',
+    phoneRaw: '+66800606884',
+  },
   social: {
     github: 'https://github.com/D34thZ',
+    facebook: 'https://www.facebook.com/k.khunon',
+    instagram: 'https://www.instagram.com/krishkhunon',
     tiktok: 'https://www.tiktok.com/@sixnine.dev',
+    // LINE และ WhatsApp เป็นบัญชีส่วนตัว: แสดงเป็นไอคอนในหน้า Contact เท่านั้น ห้ามใส่ใน JSON-LD sameAs และ llms.txt
+    line: 'https://line.me/ti/p/whgj96JBlW',
+    whatsapp: 'https://wa.me/66800606884',
   },
   themeStorageKey: 'sixnine-dev-theme',
   // key เดิมก่อน rebrand ใช้สำหรับย้ายค่า theme ของผู้ใช้เดิมเท่านั้น

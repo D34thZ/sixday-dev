@@ -3,7 +3,7 @@
 // 📍 ที่อยู่ไฟล์: app/components/sections/ExperienceSection.tsx
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { MapPin, Globe, Plus, Minus } from "lucide-react";
 import type { ResolvedEntry, ResolvedPeriod, ResolvedPlace } from "../../../data/experience";
 
@@ -17,12 +17,14 @@ const contentVariants = {
     opacity: 0,
     marginTop: 0,
     transition: { duration: 0.3, ease: "easeInOut" } as const,
+    transitionEnd: { visibility: "hidden" as const },
   },
   // สถานะ "ขยาย" (open)
   open: {
     height: "auto", // ขยายตามความสูงเนื้อหา
     opacity: 1,
     marginTop: "1rem", // เว้นระยะห่างจากแถบ Header
+    visibility: "visible" as const,
     transition: { duration: 0.3, ease: "easeInOut" } as const,
   },
 };
@@ -122,8 +124,8 @@ const ExperienceSection: React.FC<ExperienceSectionProps> = ({ t }) => {
   };
 
   return (
-    <section id="journey" className="mb-32 scroll-mt-24">
-      <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-12 text-center">
+    <section id="journey" aria-labelledby="journey-title" className="mb-32 scroll-mt-24">
+      <h2 id="journey-title" className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-12 text-center">
         {t.title}
       </h2>
 
@@ -153,6 +155,7 @@ const ExperienceSection: React.FC<ExperienceSectionProps> = ({ t }) => {
                   <span className="text-lg md:text-xl font-semibold text-slate-900 dark:text-white">
                     {entry.title}
                   </span>
+                  <span className="sr-only"> – </span>
                   <span className="flex flex-shrink-0 items-center gap-4">
                     <span className="text-sm md:text-base font-medium text-blue-600 dark:text-blue-400">
                       <Period period={entry.period} />
@@ -166,29 +169,26 @@ const ExperienceSection: React.FC<ExperienceSectionProps> = ({ t }) => {
                 </button>
               </h3>
 
-              <AnimatePresence>
-                {isOpen && (
-                  <motion.div
-                    key="content"
-                    id={panelId}
-                    initial="collapsed"
-                    animate="open"
-                    exit="collapsed"
-                    variants={contentVariants}
-                    className="
-                      bg-white/60 dark:bg-slate-800/60 backdrop-blur-sm
-                      border-x border-b border-gray-200 dark:border-slate-700
-                      rounded-b-2xl shadow-inner
-                    "
-                  >
-                    <ul className="p-6 space-y-6">
-                      {entry.places.map((place) => (
-                        <PlaceItem key={place.id} place={place} />
-                      ))}
-                    </ul>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {/* เนื้อหาอยู่ใน DOM เสมอ (ให้ crawler/AI อ่านได้) แต่ซ่อนและ inert เมื่อพับ */}
+              <motion.div
+                id={panelId}
+                inert={!isOpen}
+                initial={false}
+                animate={isOpen ? "open" : "collapsed"}
+                variants={contentVariants}
+                className="
+                  overflow-hidden
+                  bg-white/60 dark:bg-slate-800/60 backdrop-blur-sm
+                  border-x border-b border-gray-200 dark:border-slate-700
+                  rounded-b-2xl shadow-inner
+                "
+              >
+                <ul className="p-6 space-y-6">
+                  {entry.places.map((place) => (
+                    <PlaceItem key={place.id} place={place} />
+                  ))}
+                </ul>
+              </motion.div>
             </li>
           );
         })}

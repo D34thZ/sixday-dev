@@ -63,6 +63,7 @@ const WorkSection: React.FC<WorkSectionProps> = ({ t, projects, locale }) => {
   return (
     <section 
       id="work" 
+      aria-labelledby="work-title"
       className="py-24 md:py-32 scroll-mt-24"
     >
       <div className="container mx-auto px-4 md:px-8">
@@ -71,7 +72,7 @@ const WorkSection: React.FC<WorkSectionProps> = ({ t, projects, locale }) => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center mb-16 md:mb-24">
           
           <div className="text-slate-900 dark:text-white">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+            <h2 id="work-title" className="text-4xl md:text-5xl font-bold mb-6">
               {tWork.title}
             </h2>
             <p className="text-base md:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">

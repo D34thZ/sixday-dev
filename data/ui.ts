@@ -18,3 +18,11 @@ export const caseStudyLabels = {
   opensNewTab: { th: '(เปิดในแท็บใหม่)', en: '(opens in a new tab)' },
   moreWork: { th: 'ผลงานอื่น', en: 'More work' },
 } satisfies Record<string, Localized>;
+
+export const footerLabels = {
+  rights: { th: 'สงวนลิขสิทธิ์', en: 'All Rights Reserved.' },
+} satisfies Record<string, Localized>;
+
+export const faqLabels = {
+  title: { th: 'คำถามที่พบบ่อย', en: 'Frequently Asked Questions' },
+} satisfies Record<string, Localized>;
