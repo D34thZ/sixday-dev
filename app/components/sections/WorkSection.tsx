@@ -2,18 +2,19 @@
 
 // 📍 ที่อยู่ไฟล์: app/components/sections/WorkSection.tsx
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 
 // TAG: [THE-FIX] (1/3) 📍📍📍 นี่คือจุดที่แก้ไข (จุดที่ 1) 📍📍📍
 // Import 'ProjectCard' (Default) และ 'Project' (Type)
 import ProjectCard from "../work/ProjectCard";
 import type { CardProject } from "../../../data/projects";
-import Spline from "@splinetool/react-spline";
+import SplineScene from "../work/SplineScene";
 
 // (Interface WorkTranslations ที่เราแก้ไปแล้ว - คงเดิม)
 interface WorkTranslations {
   title: string;
   description: string;
+  loading3d: string;
   filters: {
     all: string;
     fullStack: string;
@@ -44,15 +45,8 @@ interface WorkSectionProps {
 const filterCategories: FilterKey[] = ["all", "fullStack", "uiUx", "data"];
 
 const WorkSection: React.FC<WorkSectionProps> = ({ t, projects, locale }) => {
-  // (State, useEffect, filteredProjects, tWork - คงเดิม)
   const [activeFilter, setActiveFilter] = useState("all");
-  const [isClient, setIsClient] = useState(false);
 
-  useEffect(() => {
-    setIsClient(true);
-  }, []); 
-
-  
   const filteredProjects =
     activeFilter === "all"
       ? projects
@@ -84,15 +78,10 @@ const WorkSection: React.FC<WorkSectionProps> = ({ t, projects, locale }) => {
             w-full h-[400px] md:h-full md:min-h-[450px] 
             rounded-2xl overflow-hidden
           ">
-            {isClient ? (
-              <Spline
-                scene="https://prod.spline.design/EKRHHTipp0MXQQgx/scene.splinecode" 
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center text-slate-500 dark:text-slate-400">
-                Loading 3D Model...
-              </div>
-            )}
+            <SplineScene
+              scene="https://prod.spline.design/EKRHHTipp0MXQQgx/scene.splinecode"
+              loadingLabel={tWork.loading3d}
+            />
           </div>
         </div>
 
