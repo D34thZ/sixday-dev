@@ -1,7 +1,5 @@
 // 📍 ที่อยู่ไฟล์: app/[locale]/page.tsx
-'use client'; 
-
-import { useParams } from 'next/navigation';
+// (Server Component — ส่วนที่ต้อง interactive อยู่ใน client component ของแต่ละ section)
 
 // TAG: [Import] Import 5 Section ของเรา + Footer
 import HeroHeader from "../components/sections/HeroHeader";
@@ -257,9 +255,16 @@ const thContent = {
 
 // --------------------------------------------------------------------------------
 
-export default function HomePage() {
-  const params = useParams();
-  const locale = params.locale as string;
+export function generateStaticParams() {
+  return siteConfig.locales.map((locale) => ({ locale }));
+}
+
+export default async function HomePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
   const t = locale === 'th' ? thContent : enContent;
   
   const secretCard = {
