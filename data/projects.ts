@@ -39,7 +39,7 @@ export interface Project {
 }
 
 export const projects: Project[] = [
-  // ---------------- ผลงานเด่น (featured) ----------------
+  // ---------------- ผลงานเด่น (featured): ELIX Warranty, ZEAL Warranty, ELIX Thailand ----------------
   {
     slug: 'elix-warranty',
     featured: true,
@@ -163,58 +163,9 @@ export const projects: Project[] = [
     categoryKey: 'data',
   },
   {
-    slug: 'ud-auto-glass-booking',
+    slug: 'elix-thailand',
     featured: true,
     order: 3,
-    name: 'UD Auto Glass Booking',
-    seoKind: { th: 'ระบบจองคิว', en: 'Booking System' },
-    isApp: true,
-    title: {
-      th: 'UD Auto Glass Booking – ระบบจองคิวและ Dashboard',
-      en: 'UD Auto Glass Booking – Appointment Booking & Dashboard',
-    },
-    summary: {
-      th: 'ระบบจองคิวเข้ารับบริการแบบ 3 ขั้นตอน เลือกบริการ กรอกรายละเอียด และยืนยัน พร้อม Dashboard',
-      en: 'A 3-step service booking flow — choose a service, enter details, confirm — with a dashboard.',
-    },
-    // แหล่งข้อมูล: summary / whatIDid / imageAlt เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
-    // problem / role / results ยังรอเจ้าของ: เป็น placeholder ของผลงานนี้โดยเฉพาะ (ซ่อนบนเว็บจนกว่าจะเติมข้อมูลจริง)
-    problem: tbc('โจทย์/ปัญหาของลูกค้า — UD Auto Glass Booking', "the client's brief / problem — UD Auto Glass Booking"),
-    role: tbc('บทบาทของผมใน UD Auto Glass Booking', 'my role on UD Auto Glass Booking'),
-    whatIDid: [
-      {
-        th: 'ขั้นตอนจองคิว 3 ขั้น: เลือกบริการ → รายละเอียด → ยืนยัน',
-        en: 'A 3-step flow: Select service → Details → Confirm.',
-      },
-      {
-        th: 'ฟอร์มข้อมูลรถ (ยี่ห้อ รุ่น เลขทะเบียน) และอัปโหลดรูปความเสียหาย (บังคับ)',
-        en: 'A car details form (make, model, license plate) with a required damage-photo upload.',
-      },
-      {
-        th: 'เลือกสถานที่รับบริการได้ทั้งเข้ารับบริการที่สาขาและบริการนอกสถานที่ พร้อมเลือกสาขา',
-        en: 'Choose between in-branch service and on-site service, with a branch selector.',
-      },
-      {
-        th: 'เลือกวันและเวลานัดหมาย',
-        en: 'Pick the appointment date and time.',
-      },
-    ],
-    tech: ['Full-stack', '[รอยืนยัน: tech stack]'],
-    results: [num('ผลลัพธ์ที่วัดได้ — UD Auto Glass Booking', 'measurable result — UD Auto Glass Booking')],
-    repoUrl: 'https://github.com/sixday-dev/showcase-ud-auto-glass-UDG',
-    image: '/images/work/ud-auto-glass-booking-desktop.webp',
-    imageSize: { width: 1209, height: 906 },
-    imageAlt: {
-      th: 'ฟอร์มจองคิว UD Auto Glass ขั้นที่ 2 จาก 3 มีช่องข้อมูลรถ ช่องอัปโหลดรูปความเสียหาย ตัวเลือกเข้ารับบริการที่สาขาหรือนอกสถานที่ และช่องเลือกวันที่',
-      en: 'The UD Auto Glass booking form at step 2 of 3, with car detail fields, a damage-photo upload, a choice of branch or on-site service, and a date picker.',
-    },
-    categoryKey: 'fullStack',
-  },
-  // ---------------- ผลงานอื่น ----------------
-  {
-    slug: 'elix-thailand',
-    featured: false,
-    order: 4,
     name: 'ELIX Thailand',
     seoKind: { th: 'เว็บไซต์แบรนด์', en: 'Brand Website' },
     isApp: false,
@@ -255,10 +206,11 @@ export const projects: Project[] = [
     },
     categoryKey: 'fullStack',
   },
+  // ---------------- ผลงานอื่น ----------------
   {
     slug: 'ud-auto-glass',
     featured: false,
-    order: 5,
+    order: 4,
     name: 'UD Auto Glass',
     seoKind: { th: 'เว็บศูนย์กระจกรถยนต์', en: 'Car Glass Website' },
     isApp: false,
@@ -302,7 +254,7 @@ export const projects: Project[] = [
   {
     slug: '27speed',
     featured: false,
-    order: 6,
+    order: 5,
     name: '27Speed',
     seoKind: { th: 'เว็บศูนย์บริการรถยนต์', en: 'Car Service Website' },
     isApp: false,
@@ -346,7 +298,7 @@ export const projects: Project[] = [
   {
     slug: 'uda-website',
     featured: false,
-    order: 7,
+    order: 6,
     name: 'UDA Website',
     seoKind: { th: 'ยกเครื่อง UI/UX', en: 'UI/UX Overhaul' },
     isApp: false,
@@ -386,7 +338,7 @@ export const projects: Project[] = [
   {
     slug: 'zeal-protech',
     featured: false,
-    order: 8,
+    order: 7,
     name: 'ZEAL PROTECH',
     seoKind: { th: 'ปรับปรุงเว็บไซต์', en: 'Website Renewal' },
     isApp: false,
@@ -430,7 +382,7 @@ export const projects: Project[] = [
   {
     slug: 'jobesan',
     featured: false,
-    order: 9,
+    order: 8,
     name: 'JOBESAN',
     seoKind: { th: 'เว็บแอปหางาน', en: 'Job-Search Web App' },
     isApp: true,
@@ -468,6 +420,64 @@ export const projects: Project[] = [
     imageAlt: {
       th: 'หน้ารายละเอียดงานของ JOBESAN ตำแหน่งหัวหน้าควบคุมการติดตั้งกระจกรถยนต์ มีหัวเว็บสีน้ำเงิน รายละเอียดงาน คุณสมบัติ สวัสดิการ ปุ่มสมัครทันที และโลโก้บริษัท',
       en: 'A JOBESAN job detail page for a car glass installation supervisor, with a blue header, job details, qualifications, benefits, an apply-now button and the company logo.',
+    },
+    categoryKey: 'fullStack',
+  },
+  {
+    slug: 'ud-auto-glass-booking',
+    featured: false,
+    order: 9,
+    name: 'UD Auto Glass Booking',
+    seoKind: { th: 'ระบบจองคิว (ต้นแบบ)', en: 'Booking System (Prototype)' },
+    // ต้นแบบที่ไม่ได้เปิดใช้งานจริง → CreativeWork (ไม่ระบุ operatingSystem/applicationCategory ใน JSON-LD)
+    isApp: false,
+    title: {
+      // source: owner, 2026-12-11
+      th: 'UD Auto Glass Booking - ระบบจองคิวบริการถึงบ้าน (ต้นแบบ)',
+      en: 'UD Auto Glass Booking - At-home Service Booking (Prototype)',
+    },
+    summary: {
+      th: 'ต้นแบบระบบจองคิวแบบ 3 ขั้นตอน เลือกบริการ กรอกรายละเอียด และยืนยัน พร้อม Dashboard',
+      en: 'A prototype 3-step booking flow — choose a service, enter details, confirm — with a dashboard.',
+    },
+    // แหล่งข้อมูล: summary / whatIDid / imageAlt เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
+    // problem / results: ได้จากเจ้าของแล้ว (ดู source ด้านล่าง); role และ tech ยังรอเจ้าของ (ซ่อนบนเว็บ)
+    // source: owner, 2026-12-11
+    problem: {
+      th: 'ผู้บริหารต้องการเปิดบริการถึงบ้านลูกค้า แต่บริษัทยังไม่มีระบบรองรับการจองคิวและจัดการงาน',
+      en: 'Management wanted to launch an at-home service, but the company had no system for booking and managing jobs.',
+    },
+    role: tbc('บทบาทของผมใน UD Auto Glass Booking', 'my role on UD Auto Glass Booking'),
+    whatIDid: [
+      {
+        th: 'ขั้นตอนจองคิว 3 ขั้น: เลือกบริการ → รายละเอียด → ยืนยัน',
+        en: 'A 3-step flow: Select service → Details → Confirm.',
+      },
+      {
+        th: 'ฟอร์มข้อมูลรถ (ยี่ห้อ รุ่น เลขทะเบียน) และอัปโหลดรูปความเสียหาย (บังคับ)',
+        en: 'A car details form (make, model, license plate) with a required damage-photo upload.',
+      },
+      {
+        th: 'เลือกสถานที่รับบริการได้ทั้งเข้ารับบริการที่สาขาและบริการนอกสถานที่ พร้อมเลือกสาขา',
+        en: 'Choose between in-branch service and on-site service, with a branch selector.',
+      },
+      {
+        th: 'เลือกวันและเวลานัดหมาย',
+        en: 'Pick the appointment date and time.',
+      },
+    ],
+    tech: ['Full-stack', '[รอยืนยัน: tech stack]'],
+    // source: owner, 2026-12-11
+    results: [
+      { th: 'พัฒนาระบบจองคิวและ Dashboard จนใช้งานได้ครบในรูปแบบต้นแบบ', en: 'Delivered a working booking system and dashboard as a functional prototype' },
+      { th: 'ไม่ได้เปิดใช้งานจริง หลังประเมินร่วมกับผู้บริหารแล้วพบว่าความต้องการของลูกค้ายังไม่มากพอ', en: 'Not launched: after review with management, customer demand was too low to justify it' },
+    ],
+    repoUrl: 'https://github.com/sixday-dev/showcase-ud-auto-glass-UDG',
+    image: '/images/work/ud-auto-glass-booking-desktop.webp',
+    imageSize: { width: 1209, height: 906 },
+    imageAlt: {
+      th: 'ภาพหน้าจอต้นแบบ: ฟอร์มจองคิว UD Auto Glass ขั้นที่ 2 จาก 3 มีช่องข้อมูลรถ ช่องอัปโหลดรูปความเสียหาย ตัวเลือกเข้ารับบริการที่สาขาหรือนอกสถานที่ และช่องเลือกวันที่',
+      en: 'Prototype screenshot: the UD Auto Glass booking form at step 2 of 3, with car detail fields, a damage-photo upload, a choice of branch or on-site service, and a date picker.',
     },
     categoryKey: 'fullStack',
   },
