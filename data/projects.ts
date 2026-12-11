@@ -7,7 +7,7 @@ import type { Locale, Localized } from '../lib/i18n';
 
 export type CategoryKey = 'fullStack' | 'uiUx' | 'data';
 
-/** placeholder รูปแบบ [รอยืนยัน: …] — ค้นหาได้ด้วย grep */
+/** placeholder รูปแบบ [รอยืนยัน: …] — ค้นหาได้ด้วย grep (หน้าเว็บ/JSON-LD/OG/llms.txt จะซ่อนหัวข้อที่ยังเป็น placeholder: lib/placeholder.ts) */
 const tbc = (th: string, en: string): Localized => ({ th: `[รอยืนยัน: ${th}]`, en: `[รอยืนยัน: ${en}]` });
 const num = (th: string, en: string): Localized => ({ th: `[ตัวเลข: ${th}]`, en: `[ตัวเลข: ${en}]` });
 
@@ -38,10 +38,6 @@ export interface Project {
   year?: string;
 }
 
-const PROBLEM = tbc('โจทย์/ปัญหาของลูกค้า', "the client's brief / problem");
-const ROLE = tbc('บทบาทของผมในโปรเจกต์นี้', 'my role on this project');
-const RESULT = num('ผลลัพธ์ที่วัดได้', 'measurable result');
-
 export const projects: Project[] = [
   // ---------------- ผลงานเด่น (featured) ----------------
   {
@@ -59,8 +55,10 @@ export const projects: Project[] = [
       th: 'ระบบลงทะเบียนและตรวจสอบประกันฟิล์มกรองแสงออนไลน์ ตรวจสอบได้ด้วย QR Code, LINE หรือรหัสประกัน',
       en: 'An online system for registering and verifying window-film warranties — check by QR code, LINE or warranty code.',
     },
-    problem: PROBLEM,
-    role: ROLE,
+    // แหล่งข้อมูล: summary / whatIDid / imageAlt เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
+    // problem / role / results ยังรอเจ้าของ: เป็น placeholder ของผลงานนี้โดยเฉพาะ (ซ่อนบนเว็บจนกว่าจะเติมข้อมูลจริง)
+    problem: tbc('โจทย์/ปัญหาของลูกค้า — ELIX Warranty', "the client's brief / problem — ELIX Warranty"),
+    role: tbc('บทบาทของผมใน ELIX Warranty', 'my role on ELIX Warranty'),
     whatIDid: [
       {
         th: 'หน้าตรวจสอบประกันที่เลือกวิธีตรวจสอบได้ 2 แบบ: QR Code และ LINE',
@@ -80,7 +78,7 @@ export const projects: Project[] = [
       },
     ],
     tech: ['Next.js', 'Firebase', 'Vercel'],
-    results: [RESULT],
+    results: [num('ผลลัพธ์ที่วัดได้ — ELIX Warranty', 'measurable result — ELIX Warranty')],
     liveUrl: 'https://warranty.elixthailand.com/check',
     image: '/images/work/elix-warranty-desktop.webp',
     imageSize: { width: 1440, height: 900 },
@@ -105,8 +103,10 @@ export const projects: Project[] = [
       th: 'ระบบรับประกันฟิล์มพร้อมแดชบอร์ดดูข้อมูลลูกค้าและพิมพ์สติกเกอร์ QR Code สำหรับงานรับประกัน',
       en: 'A film-warranty system with a dashboard for customer records and printable QR code stickers for warranties.',
     },
-    problem: PROBLEM,
-    role: ROLE,
+    // แหล่งข้อมูล: summary / whatIDid / imageAlt เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
+    // problem / role / results ยังรอเจ้าของ: เป็น placeholder ของผลงานนี้โดยเฉพาะ (ซ่อนบนเว็บจนกว่าจะเติมข้อมูลจริง)
+    problem: tbc('โจทย์/ปัญหาของลูกค้า — ZEAL Warranty', "the client's brief / problem — ZEAL Warranty"),
+    role: tbc('บทบาทของผมใน ZEAL Warranty', 'my role on ZEAL Warranty'),
     whatIDid: [
       {
         th: 'แดชบอร์ดที่มีเมนูหน้าหลัก ลงทะเบียนใหม่ และดูข้อมูลลูกค้า',
@@ -126,7 +126,7 @@ export const projects: Project[] = [
       },
     ],
     tech: ['Next.js', 'Firebase', 'Vercel'],
-    results: [RESULT],
+    results: [num('ผลลัพธ์ที่วัดได้ — ZEAL Warranty', 'measurable result — ZEAL Warranty')],
     repoUrl: 'https://github.com/sixday-dev/zeal-warranty-system',
     image: '/images/work/zeal-warranty-desktop.webp',
     imageSize: { width: 1440, height: 672 },
@@ -151,8 +151,10 @@ export const projects: Project[] = [
       th: 'ระบบจองคิวเข้ารับบริการแบบ 3 ขั้นตอน เลือกบริการ กรอกรายละเอียด และยืนยัน พร้อม Dashboard',
       en: 'A 3-step service booking flow — choose a service, enter details, confirm — with a dashboard.',
     },
-    problem: PROBLEM,
-    role: ROLE,
+    // แหล่งข้อมูล: summary / whatIDid / imageAlt เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
+    // problem / role / results ยังรอเจ้าของ: เป็น placeholder ของผลงานนี้โดยเฉพาะ (ซ่อนบนเว็บจนกว่าจะเติมข้อมูลจริง)
+    problem: tbc('โจทย์/ปัญหาของลูกค้า — UD Auto Glass Booking', "the client's brief / problem — UD Auto Glass Booking"),
+    role: tbc('บทบาทของผมใน UD Auto Glass Booking', 'my role on UD Auto Glass Booking'),
     whatIDid: [
       {
         th: 'ขั้นตอนจองคิว 3 ขั้น: เลือกบริการ → รายละเอียด → ยืนยัน',
@@ -172,7 +174,7 @@ export const projects: Project[] = [
       },
     ],
     tech: ['Full-stack', '[รอยืนยัน: tech stack]'],
-    results: [RESULT],
+    results: [num('ผลลัพธ์ที่วัดได้ — UD Auto Glass Booking', 'measurable result — UD Auto Glass Booking')],
     repoUrl: 'https://github.com/sixday-dev/showcase-ud-auto-glass-UDG',
     image: '/images/work/ud-auto-glass-booking-desktop.webp',
     imageSize: { width: 1209, height: 906 },
@@ -198,8 +200,10 @@ export const projects: Project[] = [
       th: 'เว็บไซต์แบรนด์ฟิล์มกรองแสงรถยนต์ระดับ Hi-End แนะนำฟิล์มซีรีส์ Diamond, Platinum และ Gold',
       en: 'A brand website for Hi-End car window film, presenting the Diamond, Platinum and Gold series.',
     },
-    problem: PROBLEM,
-    role: ROLE,
+    // แหล่งข้อมูล: summary / whatIDid / imageAlt เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
+    // problem / role / results ยังรอเจ้าของ: เป็น placeholder ของผลงานนี้โดยเฉพาะ (ซ่อนบนเว็บจนกว่าจะเติมข้อมูลจริง)
+    problem: tbc('โจทย์/ปัญหาของลูกค้า — ELIX Thailand', "the client's brief / problem — ELIX Thailand"),
+    role: tbc('บทบาทของผมใน ELIX Thailand', 'my role on ELIX Thailand'),
     whatIDid: [
       {
         th: 'หน้าแรกพร้อมเมนูผลิตภัณฑ์ นวัตกรรม ราคา ผลงานติดตั้ง และติดต่อเรา',
@@ -215,7 +219,7 @@ export const projects: Project[] = [
       },
     ],
     tech: ['Next.js'],
-    results: [RESULT],
+    results: [num('ผลลัพธ์ที่วัดได้ — ELIX Thailand', 'measurable result — ELIX Thailand')],
     liveUrl: 'https://elixthailand.com',
     image: '/images/work/elixthailand-desktop.webp',
     imageSize: { width: 1440, height: 900 },
@@ -240,8 +244,10 @@ export const projects: Project[] = [
       th: 'เว็บไซต์ศูนย์ซ่อม-เปลี่ยนกระจกรถยนต์และติดฟิล์มกรองแสง มาตรฐาน ISO 9001:2015 พร้อมทีม Mobile Service',
       en: 'A website for a car glass repair-and-replacement and window film center — ISO 9001:2015 with a Mobile Service team.',
     },
-    problem: PROBLEM,
-    role: ROLE,
+    // แหล่งข้อมูล: summary / whatIDid / imageAlt เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
+    // problem / role / results ยังรอเจ้าของ: เป็น placeholder ของผลงานนี้โดยเฉพาะ (ซ่อนบนเว็บจนกว่าจะเติมข้อมูลจริง)
+    problem: tbc('โจทย์/ปัญหาของลูกค้า — UD Auto Glass', "the client's brief / problem — UD Auto Glass"),
+    role: tbc('บทบาทของผมใน UD Auto Glass', 'my role on UD Auto Glass'),
     whatIDid: [
       {
         th: 'หน้าแรกแนะนำศูนย์บริการ พร้อมเมนูหน้าหลัก เกี่ยวกับเรา สินค้าและบริการ ติดต่อเรา และสาขา',
@@ -257,7 +263,7 @@ export const projects: Project[] = [
       },
     ],
     tech: ['Next.js'],
-    results: [RESULT],
+    results: [num('ผลลัพธ์ที่วัดได้ — UD Auto Glass', 'measurable result — UD Auto Glass')],
     liveUrl: 'https://udautoglass.com',
     image: '/images/work/udautoglass-desktop.webp',
     imageSize: { width: 1440, height: 900 },
@@ -282,8 +288,10 @@ export const projects: Project[] = [
       th: 'เว็บไซต์ศูนย์บริการรถยนต์ครบวงจรที่บางนา-ตราด ซอย 38 ดูแลฟิล์ม 3 แบรนด์ เคลือบแก้ว กระจก และคาร์แคร์',
       en: 'A website for a full-service car center on Bang Na–Trat Soi 38 — three film brands, glass coating, glass and car care.',
     },
-    problem: PROBLEM,
-    role: ROLE,
+    // แหล่งข้อมูล: summary / whatIDid / imageAlt เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
+    // problem / role / results ยังรอเจ้าของ: เป็น placeholder ของผลงานนี้โดยเฉพาะ (ซ่อนบนเว็บจนกว่าจะเติมข้อมูลจริง)
+    problem: tbc('โจทย์/ปัญหาของลูกค้า — 27Speed', "the client's brief / problem — 27Speed"),
+    role: tbc('บทบาทของผมใน 27Speed', 'my role on 27Speed'),
     whatIDid: [
       {
         th: 'ตัวเลื่อนจำลองความเข้มของฟิล์ม (แสดงเปอร์เซ็นต์แสงส่องผ่าน) บนหน้าแรก',
@@ -299,7 +307,7 @@ export const projects: Project[] = [
       },
     ],
     tech: ['Next.js'],
-    results: [RESULT],
+    results: [num('ผลลัพธ์ที่วัดได้ — 27Speed', 'measurable result — 27Speed')],
     liveUrl: 'https://27speed.com',
     image: '/images/work/27speed-desktop.webp',
     imageSize: { width: 1440, height: 900 },
@@ -324,8 +332,10 @@ export const projects: Project[] = [
       th: 'ยกเครื่อง UI/UX เว็บไซต์ UDA Auto Glass ผู้เชี่ยวชาญกระจกรถยนต์ ADAS และฟิล์มกรองแสง',
       en: 'A UI/UX overhaul of the UDA Auto Glass website — specialists in car glass, ADAS and window film.',
     },
-    problem: PROBLEM,
-    role: ROLE,
+    // แหล่งข้อมูล: summary / whatIDid / imageAlt เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
+    // problem / role / results ยังรอเจ้าของ: เป็น placeholder ของผลงานนี้โดยเฉพาะ (ซ่อนบนเว็บจนกว่าจะเติมข้อมูลจริง)
+    problem: tbc('โจทย์/ปัญหาของลูกค้า — UDA Website', "the client's brief / problem — UDA Website"),
+    role: tbc('บทบาทของผมใน UDA Website', 'my role on UDA Website'),
     whatIDid: [
       {
         th: 'หน้าเกี่ยวกับเรามีไทม์ไลน์ประวัติและเกียรติประวัติแบบสไลด์',
@@ -337,7 +347,7 @@ export const projects: Project[] = [
       },
     ],
     tech: ['React'],
-    results: [RESULT],
+    results: [num('ผลลัพธ์ที่วัดได้ — UDA Website', 'measurable result — UDA Website')],
     repoUrl: 'https://github.com/sixday-dev/uda-website-showcase',
     image: '/images/work/uda-website-desktop.webp',
     imageSize: { width: 1440, height: 953 },
@@ -362,8 +372,10 @@ export const projects: Project[] = [
       th: 'ปรับปรุงเว็บไซต์ ZEAL PROTECH FILM ใหม่ พร้อมเมนูผลิตภัณฑ์ ราคา และปุ่มตรวจสถานะประกัน',
       en: 'A renewal of the ZEAL PROTECH FILM website, with product and price menus and a warranty-status button.',
     },
-    problem: PROBLEM,
-    role: ROLE,
+    // แหล่งข้อมูล: summary / whatIDid / imageAlt เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
+    // problem / role / results ยังรอเจ้าของ: เป็น placeholder ของผลงานนี้โดยเฉพาะ (ซ่อนบนเว็บจนกว่าจะเติมข้อมูลจริง)
+    problem: tbc('โจทย์/ปัญหาของลูกค้า — ZEAL PROTECH', "the client's brief / problem — ZEAL PROTECH"),
+    role: tbc('บทบาทของผมใน ZEAL PROTECH', 'my role on ZEAL PROTECH'),
     whatIDid: [
       {
         th: 'หน้าแรกภาพเต็มจอพร้อมข้อความหลักและปุ่มดูผลิตภัณฑ์',
@@ -379,7 +391,7 @@ export const projects: Project[] = [
       },
     ],
     tech: ['HTML', 'CSS', 'JavaScript'],
-    results: [RESULT],
+    results: [num('ผลลัพธ์ที่วัดได้ — ZEAL PROTECH', 'measurable result — ZEAL PROTECH')],
     repoUrl: 'https://github.com/sixday-dev/zeal-website-showcase',
     image: '/images/work/zeal-protech-desktop.webp',
     imageSize: { width: 1440, height: 767 },
@@ -404,8 +416,10 @@ export const projects: Project[] = [
       th: 'เว็บแอปหางานและหาคน มีหน้ารายละเอียดงาน อัตราค่าสมาชิก และแจ้งชำระเงิน',
       en: 'A web app for finding jobs and candidates, with job detail pages, membership rates and payment notification.',
     },
-    problem: PROBLEM,
-    role: ROLE,
+    // แหล่งข้อมูล: summary / whatIDid / imageAlt เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
+    // problem / role / results ยังรอเจ้าของ: เป็น placeholder ของผลงานนี้โดยเฉพาะ (ซ่อนบนเว็บจนกว่าจะเติมข้อมูลจริง)
+    problem: tbc('โจทย์/ปัญหาของลูกค้า — JOBESAN', "the client's brief / problem — JOBESAN"),
+    role: tbc('บทบาทของผมใน JOBESAN', 'my role on JOBESAN'),
     whatIDid: [
       {
         th: 'หน้ารายละเอียดงาน: รายละเอียดงาน คุณสมบัติผู้สมัคร ลักษณะงาน สวัสดิการ และช่องทางการสมัคร',
@@ -421,7 +435,7 @@ export const projects: Project[] = [
       },
     ],
     tech: ['React', 'Supabase'],
-    results: [RESULT],
+    results: [num('ผลลัพธ์ที่วัดได้ — JOBESAN', 'measurable result — JOBESAN')],
     repoUrl: 'https://github.com/sixday-dev/jobesan-app-showcase',
     image: '/images/work/jobesan-desktop.webp',
     imageSize: { width: 1117, height: 907 },
