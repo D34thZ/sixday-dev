@@ -75,3 +75,7 @@ a {
     scrollbar-color: #555 #f1f1f1;
   }
 }
+/* ฟอนต์หลัก: Inter (ละติน) แล้วตกไป Noto Sans Thai เมื่อเป็นตัวอักษรไทย (ตัวแปรมาจาก next/font ใน layout) */
+.font-body {
+  font-family: var(--font-inter), var(--font-noto-sans-thai), ui-sans-serif, system-ui, sans-serif;
+}

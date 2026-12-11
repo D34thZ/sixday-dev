@@ -11,7 +11,7 @@ import { footerLabels } from "../../data/ui";
 import { pick } from "../../lib/i18n";
 import thMessages from "../../messages/th.json";
 import enMessages from "../../messages/en.json";
-import { Inter } from 'next/font/google'; 
+import { Inter, Noto_Sans_Thai } from 'next/font/google'; 
 import { CustomThemeProvider } from '../contexts/ThemeContext';
 import { ThemeScript } from '../components/ThemeScript';
 
@@ -26,7 +26,9 @@ export const metadata: Metadata = {
   title: { default: siteConfig.title.default, template: siteConfig.title.template },
 };
 
-const inter = Inter({ subsets: ['latin'] });
+// Inter สำหรับตัวอักษรละติน + Noto Sans Thai สำหรับตัวอักษรไทย (ฟอนต์ไทยเดียวกับรูป OG) — swap ไม่บล็อกการแสดงผล
+const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
+const notoSansThai = Noto_Sans_Thai({ subsets: ['thai', 'latin'], display: 'swap', variable: '--font-noto-sans-thai' });
 
 // 🔥 FIX: เพิ่ม async และ await params
 export default async function LocaleLayout({
@@ -56,7 +58,7 @@ export default async function LocaleLayout({
       </head>
 
       <body className={`
-        ${inter.className} 
+        ${inter.variable} ${notoSansThai.variable} font-body 
         text-slate-900 dark:text-slate-50 transition-colors duration-300
         min-h-screen flex flex-col
       `}> 
