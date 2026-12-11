@@ -56,9 +56,17 @@ export const projects: Project[] = [
       en: 'An online system for registering and verifying window-film warranties — check by QR code, LINE or warranty code.',
     },
     // แหล่งข้อมูล: summary / whatIDid / imageAlt เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
-    // problem / role / results ยังรอเจ้าของ: เป็น placeholder ของผลงานนี้โดยเฉพาะ (ซ่อนบนเว็บจนกว่าจะเติมข้อมูลจริง)
-    problem: tbc('โจทย์/ปัญหาของลูกค้า — ELIX Warranty', "the client's brief / problem — ELIX Warranty"),
-    role: tbc('บทบาทของผมใน ELIX Warranty', 'my role on ELIX Warranty'),
+    // problem / role / results: ได้จากเจ้าของแล้ว (ดู source ด้านล่าง)
+    // source: owner, 2026-12-11
+    problem: {
+      th: 'ELIX เป็นแบรนด์ใหม่ที่ต้องมีระบบรับประกันออนไลน์พร้อมใช้ตั้งแต่วันแรก จึงนำปัญหาและจุดอ่อนที่พบระหว่างใช้งาน ZEAL Warranty มาแก้ตั้งแต่ขั้นออกแบบ',
+      en: 'As a new brand, ELIX needed an online warranty system from day one. The design built in the problems and weak points found while running ZEAL Warranty.',
+    },
+    // source: owner, 2026-12-11
+    role: {
+      th: 'ทำคนเดียวทั้งหมด ต่อยอดจากประสบการณ์พัฒนา ZEAL Warranty จึงพัฒนาได้เร็วกว่าเดิม',
+      en: 'Solo project. Building on the ZEAL Warranty experience made delivery faster.',
+    },
     whatIDid: [
       {
         th: 'หน้าตรวจสอบประกันที่เลือกวิธีตรวจสอบได้ 2 แบบ: QR Code และ LINE',
@@ -78,7 +86,11 @@ export const projects: Project[] = [
       },
     ],
     tech: ['Next.js', 'Firebase', 'Vercel'],
-    results: [num('ผลลัพธ์ที่วัดได้ — ELIX Warranty', 'measurable result — ELIX Warranty')],
+    // source: owner, 2026-12-11
+    results: [
+      { th: 'มี Dashboard ภาพรวม ระบบเคลม และหน้าวิเคราะห์ข้อมูลสำหรับทีมงาน', en: 'Overview dashboard, claims management and analytics for the team' },
+      { th: 'ใบรับประกันในระบบกว่า 1,200 ใบ (ข้อมูล ธ.ค. 2026)', en: '1,200+ warranties in the system (as of Dec 2026)' },
+    ],
     liveUrl: 'https://warranty.elixthailand.com/check',
     image: '/images/work/elix-warranty-desktop.webp',
     imageSize: { width: 1440, height: 900 },
@@ -104,9 +116,17 @@ export const projects: Project[] = [
       en: 'A film-warranty system with a dashboard for customer records and printable QR code stickers for warranties.',
     },
     // แหล่งข้อมูล: summary / whatIDid / imageAlt เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
-    // problem / role / results ยังรอเจ้าของ: เป็น placeholder ของผลงานนี้โดยเฉพาะ (ซ่อนบนเว็บจนกว่าจะเติมข้อมูลจริง)
-    problem: tbc('โจทย์/ปัญหาของลูกค้า — ZEAL Warranty', "the client's brief / problem — ZEAL Warranty"),
-    role: tbc('บทบาทของผมใน ZEAL Warranty', 'my role on ZEAL Warranty'),
+    // problem / role / results: ได้จากเจ้าของแล้ว (ดู source ด้านล่าง)
+    // source: owner, 2026-12-11
+    problem: {
+      th: 'เดิมใช้ใบรับประกันกระดาษแบบฉีก 3 ส่วน ให้บริษัท ลูกค้า และสาขาเก็บคนละส่วน ลูกค้ามักทำหาย สาขาลืมส่งส่วนของบริษัทกลับมา ส่วนข้อมูลที่จดด้วยมือหรือเก็บในระบบปิดก็ดึงออกมาติดตามหรือวิเคราะห์ได้ยาก',
+      en: 'Warranties were issued on three-part paper forms, with one copy each for the company, the customer and the branch. Customers often lost theirs, branches forgot to send the company copy back, and handwritten or closed-system records were hard to retrieve for follow-up or analysis.',
+    },
+    // source: owner, 2026-12-11
+    role: {
+      th: 'ทำคนเดียวทั้งหมด ตั้งแต่ออกแบบ พัฒนา ทดสอบ จนถึงนำไปใช้งานจริง ใช้เวลาพัฒนา 1 เดือน ทดสอบ 1 เดือน และเริ่มใช้งานจริงที่บางสาขาในเดือนที่ 3',
+      en: 'Solo project covering design, development, testing and rollout: one month to build, one month of testing, and a live pilot at selected branches in month three.',
+    },
     whatIDid: [
       {
         th: 'แดชบอร์ดที่มีเมนูหน้าหลัก ลงทะเบียนใหม่ และดูข้อมูลลูกค้า',
@@ -126,7 +146,13 @@ export const projects: Project[] = [
       },
     ],
     tech: ['Next.js', 'Firebase', 'Vercel'],
-    results: [num('ผลลัพธ์ที่วัดได้ — ZEAL Warranty', 'measurable result — ZEAL Warranty')],
+    // source: owner, 2026-12-11
+    results: [
+      { th: 'เปลี่ยนใบรับประกันกระดาษเป็นระบบออนไลน์ ไม่มีปัญหาใบหายหรือเอกสารตกหล่นระหว่างสาขากับบริษัทอีก', en: 'Replaced paper forms with an online system, so warranties are no longer lost between customers, branches and head office' },
+      { th: 'ตัดขั้นตอนจดมือ ฉีกแยกเอกสาร และส่งไปบริษัทแม่ ประหยัดทั้งเวลาและต้นทุน', en: 'Removed handwriting, form splitting and shipping to head office, saving time and cost' },
+      { th: 'มี Dashboard สรุปข้อมูลรวมทุกสาขาสำหรับผู้บริหาร และ export เป็น Excel ให้ทีม Data วิเคราะห์ต่อ', en: 'Executive dashboard consolidating all branches, plus Excel export for the data team' },
+      { th: 'งานรับประกันในระบบกว่า 19,000 รายการ (ข้อมูล ธ.ค. 2026)', en: '19,000+ warranty jobs in the system (as of Dec 2026)' },
+    ],
     repoUrl: 'https://github.com/sixday-dev/zeal-warranty-system',
     image: '/images/work/zeal-warranty-desktop.webp',
     imageSize: { width: 1440, height: 672 },
