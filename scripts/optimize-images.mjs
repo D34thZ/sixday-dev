@@ -1,6 +1,8 @@
 // 📍 scripts/optimize-images.mjs
 // แปลงรูปผลงาน/โลโก้เป็น WebP ขนาดพอดีกับที่แสดง (ไม่ครอป ไม่แก้ภาพ) และสร้าง favicon.ico ที่ถูกต้อง
-// ใช้งาน: node scripts/optimize-images.mjs   — ไฟล์ต้นฉบับยังอยู่ที่เดิม (รออนุมัติก่อนลบ)
+// หมายเหตุ: ต้นฉบับ (job-details-page.jpg, zeal-home-desktop.jpg, about-us-page.jpg, dashboard-qr-print.jpg,
+// booking-step2-calendar.jpg, logo_tbi.jpg) ถูกลบออกจาก public/images แล้วหลังแปลงเสร็จ — ดูได้จาก git history
+// (commit ก่อนหน้า chore: remove unused original images) สคริปต์นี้เก็บไว้เป็นบันทึกวิธีแปลง ใช้ซ้ำได้เมื่อมีรูปต้นฉบับใหม่
 
 import sharp from 'sharp';
 import fs from 'node:fs/promises';
