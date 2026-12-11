@@ -42,6 +42,10 @@ const IconCode = (props: React.SVGProps<SVGSVGElement>) => (
 // (ย่อไว้)
 // --------------------------------------------------------------------------------
 const enContent = {
+  footer: {
+    name: siteConfig.person.display.en,
+    rights: "All Rights Reserved."
+  },
   hero: {
     subtitle: "Full-Stack Developer",
     description: "Building solutions that are functional, beautiful, and business-driven.",
@@ -126,7 +130,9 @@ const enContent = {
     ]
   },
   contact: {
-    name: "Park",
+    name: siteConfig.person.display.en,
+    imageSrc: siteConfig.person.image,
+    imageAlt: siteConfig.person.imageAlt.en,
     title: "My focus is on the next challenge.",
     body: "Have a complex problem that needs a creative and strategic solution? Let's start the conversation.",
     connectTitle: "Let's Connect",
@@ -145,11 +151,18 @@ const enContent = {
   }
 };
 
+// ทั้งสองภาษาต้องมีโครงสร้างเดียวกัน — ขาด key ใดตัวหนึ่ง tsc/build จะ fail
+type Content = typeof enContent;
+
 // --------------------------------------------------------------------------------
 // TAG: [Content] Thai Content
 // (ย่อไว้)
 // --------------------------------------------------------------------------------
-const thContent = {
+const thContent: Content = {
+  footer: {
+    name: siteConfig.person.display.th,
+    rights: "สงวนลิขสิทธิ์"
+  },
   hero: {
     subtitle: "นักพัฒนา Full-Stack",
     description: "สร้างสรรค์โซลูชันที่ทำงานได้จริง สวยงาม และตอบโจทย์ธุรกิจ",
@@ -234,7 +247,9 @@ const thContent = {
     ]
   },
   contact: {
-    name: "ปาร์ค",
+    name: siteConfig.person.display.th,
+    imageSrc: siteConfig.person.image,
+    imageAlt: siteConfig.person.imageAlt.th,
     title: "ผมโฟกัสที่ \"ความท้าทาย\" ครั้งต่อไป",
     body: "มีปัญหาที่ซับซ้อนที่ต้องการโซลูชันที่ \"สร้างสรรค์\" และ \"มีกลยุทธ์\" ไหมครับ? มาเริ่มต้นบทสนทนากัน",
     connectTitle: "ติดต่อ",
@@ -357,7 +372,7 @@ export default async function HomePage({
       </main> {/* <-- ปิด main tag */}
 
       {/* TAG: [FIX] เพิ่ม Footer ที่นี่ (ตามที่คุณยืนยันไว้) */}
-      <Footer />
+      <Footer t={t.footer} />
 
     </div>
   );

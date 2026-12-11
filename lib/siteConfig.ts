@@ -13,6 +13,21 @@ export const siteConfig = {
   locales: ['th', 'en'] as const,
   defaultLocale: 'th' as const,
   ogLocales: { th: 'th_TH', en: 'en_US' } as Record<string, string>,
+  person: {
+    name: 'Kritsada Khunon',
+    nameTh: 'กฤษฎา ขุนอ่อน',
+    nickname: 'Park',
+    nicknameTh: 'ปาร์ค',
+    // รูปแบบแสดงผล: "Kritsada Khunon (Park)" / "กฤษฎา ขุนอ่อน (ปาร์ค)"
+    display: { en: 'Kritsada Khunon (Park)', th: 'กฤษฎา ขุนอ่อน (ปาร์ค)' },
+    // [รอยืนยัน: jobTitle] ค่าชั่วคราวจากหัวข้อไทม์ไลน์แถวแรก รอเจ้าของยืนยัน
+    jobTitle: { en: 'Creative Technologist Team Lead', th: 'ครีเอทีฟเทคโนโลจิสต์ หัวหน้าทีม' },
+    image: '/images/profile-kritsada.webp',
+    imageAlt: {
+      en: 'Portrait of Kritsada Khunon (Park) wearing round black-framed glasses and a black blazer over a white shirt, one hand raised to the temple',
+      th: 'ภาพถ่ายบุคคลของกฤษฎา ขุนอ่อน (ปาร์ค) สวมแว่นกรอบกลมสีดำและสูทสีดำทับเสื้อเชิ้ตสีขาว ยกมือข้างหนึ่งแตะที่ขมับ',
+    },
+  },
   social: {
     github: 'https://github.com/D34thZ',
     tiktok: 'https://www.tiktok.com/@sixnine.dev',

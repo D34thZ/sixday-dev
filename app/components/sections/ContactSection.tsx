@@ -63,6 +63,8 @@ const iconHover = {
 // TAG: (Type ที่เราแก้ไปแล้ว - คงเดิม)
 interface ContactTranslations {
   name: string;
+  imageSrc: string;
+  imageAlt: string;
   title: string;
   body: string;
   connectTitle: string;
@@ -123,8 +125,8 @@ const ContactSection: React.FC<ContactSectionProps> = ({ t }) => {
           <div className="p-8 md:p-12 lg:p-16 flex flex-col items-center md:items-start text-center md:text-left">
             {/* TAG: [Placeholder] รูปภาพโปรไฟล์ (250x250) */}
             <motion.img
-              src="/images/profile_chris.png" 
-              alt="Chris Profile Picture"
+              src={t.imageSrc}
+              alt={t.imageAlt}
               className="rounded-full w-[180px] h-[180px] md:w-[250px] md:h-[250px] object-cover shadow-2xl mb-6"
               variants={itemVariants}
             />
