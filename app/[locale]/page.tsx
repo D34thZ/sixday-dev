@@ -9,6 +9,7 @@ import ContactSection from '../components/sections/ContactSection';
 import Footer from '../components/layout/Footer'; // <--- Import Footer Component
 import { siteConfig } from '../../lib/siteConfig';
 import { expertise, workDescription, type ExpertiseIconKey } from '../../data/expertise';
+import { resolveTimeline } from '../../data/experience';
 
 // (Icons ทั้งหมดคงเดิม)
 const IconReact = (props: React.SVGProps<SVGSVGElement>) => (
@@ -92,45 +93,8 @@ const enContent = {
     }
   },
   experience: {
-    title: "My Journey", 
-    items: [
-      {
-        title: "Lead Creative Technologist",
-        years: "2025 - Present",
-        location: "Udon thani, Thailand",
-        domain: "udautoglass.com",
-        description: "Leading the development of high-impact web applications, bridging the gap between complex engineering and pixel-perfect design.",
-        tech: ["Next.js", "Node.js", "Vercel", "PostgreSQL", "Firebase"],
-        logoUrl: "/images/test_logo_udg.png"
-      },
-      {
-        title: "Senior Full-Stack Developer",
-        years: "2024 - Present",
-        location: "Udon thani, Thailand",
-        domain: "uda.co.th",
-        description: "Architected and built scalable SaaS platforms using React and Python (Django). Focused on performance optimization and database management.",
-        tech: ["React", "WordPress", "MySQL", "PHP", "JavaScript"],
-        logoUrl: "/images/test_logo_uda.png"
-      },
-      {
-        title: "UI/UX Designer & Frontend Dev",
-        years: "2023 - Present",
-        location: "Udon thani, Thailand",
-        domain: "zealprotech.com",
-        description: "Worked directly with clients to design brand identities, user interfaces (UI/UX), and develop custom websites (WordPress, Webflow).",
-        tech: ["Figma", "WordPress", "HTML", "CSS", "JavaScript"],
-        logoUrl: "/images/logo_tbi.jpg"
-      },
-      {
-        title: "Junior Graphic Designer",
-        years: "2019 - 2022",
-        location: "Udon thani, Thailand",
-        domain: "romaclinic.co",
-        description: "Started my career in design, focusing on print media, branding, and marketing materials for local businesses.",
-        tech: ["Photoshop", "Illustrator", "Premiere Pro", "After Effects"],
-        logoUrl: "/images/logo-roma.png"
-      }
-    ]
+    title: "My Journey",
+    entries: resolveTimeline('en')
   },
   contact: {
     name: siteConfig.person.display.en,
@@ -210,45 +174,8 @@ const thContent: Content = {
     }
   },
   experience: {
-    title: "เส้นทางของผม", 
-    items: [
-      {
-        title: "หัวหน้าทีม Creative Technologist",
-        years: "2025 - ปัจจุบัน",
-        location: "อุดรธานี, ประเทศไทย",
-        domain: "udautoglass.com",
-        description: "นำทีมพัฒนาเว็บแอปพลิเคชันที่มีผลกระทบสูง เชื่อมช่องว่างระหว่างวิศวกรรมที่ซับซ้อนและการออกแบบที่สมบูรณ์แบบทุกพิกเซล",
-        tech: ["Next.js", "Node.js", "Vercel", "PostgreSQL", "Firebase"],
-        logoUrl: "/images/test_logo_udg.png"
-      },
-      {
-        title: "นักพัฒนา Full-Stack อาวุโส",
-        years: "2024 - ปัจจุบัน",
-        location: "อุดรธานี, ประเทศไทย",
-        domain: "uda.co.th",
-        description: "ออกแบบสถาปัตยกรรมและสร้างแพลตฟอร์ม SaaS ที่ขยายตัวได้ โดยใช้ React และ Python (Django) เน้นการเพิ่มประสิทธิภาพและการจัดการฐานข้อมูล",
-        tech: ["React", "WordPress", "MySQL", "PHP", "JavaScript"],
-        logoUrl: "/images/test_logo_uda.png"
-      },
-      {
-        title: "นักออกแบบ UI/UX & นักพัฒนา Frontend",
-        years: "2023 - ปัจจุบัน",
-        location: "อุดรธานี, ประเทศไทย",
-        domain: "zealprotech.com",
-        description: "ทำงานร่วมกับลูกค้าโดยตรงเพื่อออกแบบอัตลักษณ์แบรนด์, User Interfaces (UI/UX), และพัฒนาเว็บไซต์ (WordPress, Webflow)",
-        tech: ["Figma", "WordPress", "HTML", "CSS", "JavaScript"],
-        logoUrl: "/images/logo_tbi.jpg"
-      },
-      {
-        title: "นักออกแบบกราฟิก (Junior)",
-        years: "2019 - 2022",
-        location: "อุดรธานี, ประเทศไทย",
-        domain: "romaclinic.co",
-        description: "เริ่มต้นอาชีพด้านการออกแบบ โดยเน้นที่สื่อสิ่งพิมพ์, การสร้างแบรนด์, และสื่อการตลาดสำหรับธุรกิจในท้องถิ่น",
-        tech: ["Photoshop", "Illustrator", "Premiere Pro", "After Effects"],
-        logoUrl: "/images/logo-roma.png"
-      }
-    ]
+    title: "เส้นทางของผม",
+    entries: resolveTimeline('th')
   },
   contact: {
     name: siteConfig.person.display.th,
