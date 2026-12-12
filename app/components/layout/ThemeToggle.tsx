@@ -7,10 +7,12 @@
 import { useCustomTheme } from '../../contexts/ThemeContext';
 import { motion } from 'framer-motion';
 import { Sun, Moon } from 'lucide-react';
-import React from 'react';
+import React, { useSyncExternalStore } from 'react';
 import { useParams } from 'next/navigation';
 import { navLabels } from '../../../data/nav';
 import { pick } from '../../../lib/i18n';
+
+const subscribeNoop = () => () => {};
 
 export function ThemeToggle() {
   
@@ -18,11 +20,8 @@ export function ThemeToggle() {
   const { setTheme, resolvedTheme } = useCustomTheme();
   const params = useParams();
   const locale = params.locale as string;
-  const [mounted, setMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
+  // false ตอน SSR/hydrate (แสดง placeholder) แล้วเป็น true หลัง hydrate — ไม่ต้อง setState ใน effect
+  const mounted = useSyncExternalStore(subscribeNoop, () => true, () => false);
 
   if (!mounted) {
     // Placeholder เพื่อจองพื้นที่ ป้องกัน Layout กระตุก

@@ -1,7 +1,7 @@
 // 📍 ที่อยู่ไฟล์: app/contexts/ThemeContext.tsx
 'use client';
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useSyncExternalStore } from 'react';
 import { siteConfig } from '../../lib/siteConfig';
 
 type Theme = 'light' | 'dark' | 'system';
@@ -33,6 +33,17 @@ function readStoredTheme(): Theme | null {
   }
 }
 
+const DARK_QUERY = '(prefers-color-scheme: dark)';
+
+// ธีมของระบบ (prefers-color-scheme) เป็น external store — server snapshot เป็น light เหมือนค่าเริ่มต้นเดิม
+function subscribeSystemDark(onChange: () => void) {
+  const mq = window.matchMedia(DARK_QUERY);
+  mq.addEventListener('change', onChange);
+  return () => mq.removeEventListener('change', onChange);
+}
+const getSystemDark = () => window.matchMedia(DARK_QUERY).matches;
+const getServerSystemDark = () => false;
+
 export function CustomThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => {
     // 1. (สำหรับ SSR) คืนค่า 'system' เพื่อป้องกัน Mismatch
@@ -43,27 +54,21 @@ export function CustomThemeProvider({ children }: { children: React.ReactNode })
     return readStoredTheme() || 'system';
   });
   
-  const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>('light');
+  const systemDark = useSyncExternalStore(subscribeSystemDark, getSystemDark, getServerSystemDark);
+  // ธีมที่แท้จริง คำนวณตอน render (ไม่เก็บเป็น state)
+  const resolvedTheme: 'light' | 'dark' = theme === 'system' ? (systemDark ? 'dark' : 'light') : theme;
 
   useEffect(() => {
-    // 3. เมื่อ state 'theme' เปลี่ยน
+    // เมื่อ 'theme' หรือธีมของระบบเปลี่ยน: อัปเดต class บน <html> และบันทึก localStorage
     const root = window.document.documentElement;
-    let actualTheme: 'light' | 'dark';
+    // อ่านจาก matchMedia ตรง ๆ (ไม่ใช้ค่า server snapshot ตอน hydrate) เพื่อไม่ให้ class ผิดชั่วคราว
+    const actualTheme: 'light' | 'dark' =
+      theme === 'system' ? (getSystemDark() ? 'dark' : 'light') : theme;
 
-    if (theme === 'system') {
-      // 4. ตรวจสอบ 'system'
-      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-      actualTheme = systemTheme.matches ? 'dark' : 'light';
-    } else {
-      actualTheme = theme;
-    }
-    
-    // 5. อัปเดต <html> และ state
     root.classList.remove('light', 'dark');
     root.classList.add(actualTheme);
-    setResolvedTheme(actualTheme);
-    
-    // 6. บันทึกลง localStorage (ถ้าไม่ใช่ 'system')
+
+    // บันทึกลง localStorage (ถ้าไม่ใช่ 'system')
     try {
       if (theme !== 'system') {
         localStorage.setItem(LOCAL_STORAGE_KEY, theme);
@@ -73,21 +78,7 @@ export function CustomThemeProvider({ children }: { children: React.ReactNode })
     } catch {
       // localStorage ใช้ไม่ได้ (เช่น private mode) — ข้าม
     }
-    
-    // 7. เพิ่ม Listener เพื่อตรวจจับการเปลี่ยนแปลง 'system'
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleChange = (e: MediaQueryListEvent) => {
-      if (theme === 'system') {
-        const newActualTheme = e.matches ? 'dark' : 'light';
-        root.classList.remove('light', 'dark');
-        root.classList.add(newActualTheme);
-        setResolvedTheme(newActualTheme);
-      }
-    };
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-
-  }, [theme]); // <-- ทำงานทุกครั้งที่ 'theme' (light, dark, system) เปลี่ยน
+  }, [theme, systemDark]); // <-- ทำงานทุกครั้งที่ 'theme' (light, dark, system) เปลี่ยน
 
   const value = {
     theme,
