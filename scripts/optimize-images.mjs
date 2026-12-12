@@ -45,7 +45,7 @@ await fs.mkdir(path.join(IMG, 'logos'), { recursive: true });
 
 for (const [src, out] of WORK) await convert(src, path.join(IMG, 'work', out), { width: WORK_MAX_WIDTH, quality: WORK_QUALITY });
 for (const [src, out] of LOGOS) await convert(src, path.join(IMG, 'logos', out), { width: 128, height: 128, quality: 90 });
-await convert('code-bg-light.png', path.join(IMG, 'code-bg-light.webp'), { width: 1200, quality: 80 });
+// code-bg-light/dark เป็น SVG แล้ว (public/images/code-bg-*.svg) ไม่ต้องแปลง
 
 // favicon.ico เดิมเป็นไฟล์ PNG 460×460 (278 KB) ที่ตั้งชื่อนามสกุล .ico — สร้าง ICO จริงที่ฝัง PNG 16/32/48 (ภาพเดิม ย่อเท่านั้น)
 const FAV_SRC = path.resolve('app/favicon-source.png');

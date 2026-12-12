@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="1090" viewBox="0 0 1140 1090" role="img" aria-label="Code sample">
+  <title>Code sample</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aab7c1"/><stop offset="1" stop-color="#9da9b3"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="28" stdDeviation="26" flood-color="#000" flood-opacity="0.38"/></filter>
+  </defs>
+  <rect width="1140" height="1090" fill="url(#bg)"/>
+  <rect x="78" y="78" width="984" height="934" rx="12" fill="#1e1e1e" filter="url(#sh)"/>
+  <circle cx="129" cy="132" r="15" fill="#ff5f5a"/><circle cx="179" cy="132" r="15" fill="#ffbe2e"/><circle cx="229" cy="132" r="15" fill="#2aca44"/>
+  <g xml:space="preserve" style="white-space:pre" font-family="Consolas, 'Cascadia Mono', 'SF Mono', Menlo, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="25">
+  <text x="143" y="206" text-anchor="end" fill="#858585">1</text>
+  <text x="180" y="206" textLength="521.5" lengthAdjust="spacing"><tspan fill="#6a9955">// /app/utils/getSixnineSolution.js</tspan></text>
+  <text x="143" y="244" text-anchor="end" fill="#858585">2</text>
+  <text x="143" y="282" text-anchor="end" fill="#858585">3</text>
+  <text x="180" y="282" textLength="819.5" lengthAdjust="spacing"><tspan fill="#c586c0">import</tspan><tspan fill="#d4d4d4"> { </tspan><tspan fill="#4ec9b0">Code</tspan><tspan fill="#d4d4d4">, </tspan><tspan fill="#4ec9b0">Design</tspan><tspan fill="#d4d4d4">, </tspan><tspan fill="#4ec9b0">Strategy</tspan><tspan fill="#d4d4d4"> } </tspan><tspan fill="#c586c0">from</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#ce9178">'sixnine-tools'</tspan><tspan fill="#d4d4d4">;</tspan></text>
+  <text x="143" y="320" text-anchor="end" fill="#858585">4</text>
+  <text x="143" y="358" text-anchor="end" fill="#858585">5</text>
+  <text x="180" y="358" textLength="715.2" lengthAdjust="spacing"><tspan fill="#c586c0">export</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#569cd6">function</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#dcdcaa">getSolution</tspan><tspan fill="#d4d4d4">(</tspan><tspan fill="#9cdcfe">problem</tspan><tspan fill="#d4d4d4">, </tspan><tspan fill="#9cdcfe">deadline</tspan><tspan fill="#d4d4d4">) {</tspan></text>
+  <text x="143" y="396" text-anchor="end" fill="#858585">6</text>
+  <text x="143" y="434" text-anchor="end" fill="#858585">7</text>
+  <text x="209.8" y="434" textLength="521.5" lengthAdjust="spacing"><tspan fill="#569cd6">const</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#4fc1ff">logic</tspan><tspan fill="#d4d4d4"> = &lt;</tspan><tspan fill="#4ec9b0">Code</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#9cdcfe">skill</tspan><tspan fill="#d4d4d4">=</tspan><tspan fill="#ce9178">"dev"</tspan><tspan fill="#d4d4d4"> /&gt;;</tspan></text>
+  <text x="143" y="472" text-anchor="end" fill="#858585">8</text>
+  <text x="209.8" y="472" textLength="655.6" lengthAdjust="spacing"><tspan fill="#569cd6">const</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#4fc1ff">art</tspan><tspan fill="#d4d4d4"> = &lt;</tspan><tspan fill="#4ec9b0">Design</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#9cdcfe">experience</tspan><tspan fill="#d4d4d4">=</tspan><tspan fill="#ce9178">"10+_yrs"</tspan><tspan fill="#d4d4d4"> /&gt;;</tspan></text>
+  <text x="143" y="510" text-anchor="end" fill="#858585">9</text>
+  <text x="209.8" y="510" textLength="610.9" lengthAdjust="spacing"><tspan fill="#569cd6">const</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#4fc1ff">plan</tspan><tspan fill="#d4d4d4"> = &lt;</tspan><tspan fill="#4ec9b0">Strategy</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#9cdcfe">insight</tspan><tspan fill="#d4d4d4">=</tspan><tspan fill="#ce9178">"data"</tspan><tspan fill="#d4d4d4"> /&gt;;</tspan></text>
+  <text x="143" y="548" text-anchor="end" fill="#858585">10</text>
+  <text x="143" y="586" text-anchor="end" fill="#858585">11</text>
+  <text x="209.8" y="586" textLength="640.7" lengthAdjust="spacing"><tspan fill="#6a9955">// The simple formula for complex problems.</tspan></text>
+  <text x="143" y="624" text-anchor="end" fill="#858585">12</text>
+  <text x="209.8" y="624" textLength="640.7" lengthAdjust="spacing"><tspan fill="#569cd6">const</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#4fc1ff">solution</tspan><tspan fill="#d4d4d4"> = </tspan><tspan fill="#dcdcaa">combine</tspan><tspan fill="#d4d4d4">(</tspan><tspan fill="#4fc1ff">logic</tspan><tspan fill="#d4d4d4">, </tspan><tspan fill="#4fc1ff">art</tspan><tspan fill="#d4d4d4">, </tspan><tspan fill="#4fc1ff">plan</tspan><tspan fill="#d4d4d4">);</tspan></text>
+  <text x="143" y="662" text-anchor="end" fill="#858585">13</text>
+  <text x="143" y="700" text-anchor="end" fill="#858585">14</text>
+  <text x="209.8" y="700" textLength="447.0" lengthAdjust="spacing"><tspan fill="#c586c0">if</tspan><tspan fill="#d4d4d4"> (</tspan><tspan fill="#9cdcfe">deadline</tspan><tspan fill="#d4d4d4">.</tspan><tspan fill="#dcdcaa">isImpossible</tspan><tspan fill="#d4d4d4">()) {</tspan></text>
+  <text x="143" y="738" text-anchor="end" fill="#858585">15</text>
+  <text x="239.6" y="738" textLength="342.7" lengthAdjust="spacing"><tspan fill="#6a9955">// Which it usually is.</tspan></text>
+  <text x="143" y="776" text-anchor="end" fill="#858585">16</text>
+  <text x="239.6" y="776" textLength="536.4" lengthAdjust="spacing"><tspan fill="#569cd6">const</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#4fc1ff">coffee</tspan><tspan fill="#d4d4d4"> = </tspan><tspan fill="#dcdcaa">inject</tspan><tspan fill="#d4d4d4">(</tspan><tspan fill="#ce9178">"extra_shot"</tspan><tspan fill="#d4d4d4">);</tspan></text>
+  <text x="143" y="814" text-anchor="end" fill="#858585">17</text>
+  <text x="239.6" y="814" textLength="730.1" lengthAdjust="spacing"><tspan fill="#c586c0">return</tspan><tspan fill="#d4d4d4"> &lt;</tspan><tspan fill="#4ec9b0">Miracle</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#9cdcfe">data</tspan><tspan fill="#d4d4d4">={</tspan><tspan fill="#4fc1ff">solution</tspan><tspan fill="#d4d4d4">} </tspan><tspan fill="#9cdcfe">fuel</tspan><tspan fill="#d4d4d4">={</tspan><tspan fill="#4fc1ff">coffee</tspan><tspan fill="#d4d4d4">} /&gt;;</tspan></text>
+  <text x="143" y="852" text-anchor="end" fill="#858585">18</text>
+  <text x="209.8" y="852" textLength="14.9" lengthAdjust="spacing"><tspan fill="#d4d4d4">}</tspan></text>
+  <text x="143" y="890" text-anchor="end" fill="#858585">19</text>
+  <text x="143" y="928" text-anchor="end" fill="#858585">20</text>
+  <text x="209.8" y="928" textLength="774.8" lengthAdjust="spacing"><tspan fill="#c586c0">return</tspan><tspan fill="#d4d4d4"> &lt;</tspan><tspan fill="#4ec9b0">ApiResponse</tspan><tspan fill="#d4d4d4"> </tspan><tspan fill="#9cdcfe">data</tspan><tspan fill="#d4d4d4">={</tspan><tspan fill="#4fc1ff">solution</tspan><tspan fill="#d4d4d4">} </tspan><tspan fill="#9cdcfe">status</tspan><tspan fill="#d4d4d4">={</tspan><tspan fill="#b5cea8">200</tspan><tspan fill="#d4d4d4">} /&gt;;</tspan></text>
+  <text x="143" y="966" text-anchor="end" fill="#858585">21</text>
+  <text x="180" y="966" textLength="14.9" lengthAdjust="spacing"><tspan fill="#d4d4d4">}</tspan></text>
+  </g>
+</svg>

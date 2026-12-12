@@ -249,10 +249,11 @@ export default async function HomePage({
           
           <section id="expertise" aria-labelledby="expertise-title" className="relative pb-56 scroll-mt-24 pt-32 md:pt-24 lg:pt-32">
             
-            <div 
+            {/* ภาพโค้ดพื้นหลัง (SVG) — ใช้ภาพเดียวกันทั้งสองธีมเหมือนเดิม (code-bg-dark.svg เก็บไว้ใช้ภายหลัง) */}
+            <div
               className="absolute inset-0 z-0 opacity-20 dark:opacity-10"
               style={{
-                backgroundImage: "url('/images/code-bg-light.webp')",
+                backgroundImage: "url('/images/code-bg-light.svg')",
                 backgroundPosition: 'bottom center',
                 backgroundRepeat: 'no-repeat',
                 backgroundSize: '600px auto'
