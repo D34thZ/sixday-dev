@@ -39,7 +39,7 @@ export interface Project {
 }
 
 export const projects: Project[] = [
-  // ---------------- ผลงานเด่น (featured) ----------------
+  // ---------------- ผลงานเด่น (featured): ELIX Warranty, ZEAL Warranty, ELIX Thailand ----------------
   {
     slug: 'elix-warranty',
     featured: true,
@@ -51,14 +51,23 @@ export const projects: Project[] = [
       th: 'ELIX Warranty – ระบบลงทะเบียนและตรวจสอบประกันฟิล์มออนไลน์',
       en: 'ELIX Warranty – Online Warranty Registration & Verification for Window Film',
     },
+    // source: owner, 2026-12-12
     summary: {
-      th: 'ระบบลงทะเบียนและตรวจสอบประกันฟิล์มกรองแสงออนไลน์ ตรวจสอบได้ด้วย QR Code, LINE หรือรหัสประกัน',
-      en: 'An online system for registering and verifying window-film warranties — check by QR code, LINE or warranty code.',
+      th: 'ระบบรับประกันฟิล์มออนไลน์ของแบรนด์ ELIX ตรวจสอบได้ด้วย QR Code หรือเข้าสู่ระบบด้วย LINE ต่อยอดจากบทเรียนของ ZEAL Warranty',
+      en: "ELIX's online film-warranty system, checkable by QR code or LINE login, built on lessons from ZEAL Warranty.",
     },
     // แหล่งข้อมูล: summary / whatIDid / imageAlt เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
-    // problem / role / results ยังรอเจ้าของ: เป็น placeholder ของผลงานนี้โดยเฉพาะ (ซ่อนบนเว็บจนกว่าจะเติมข้อมูลจริง)
-    problem: tbc('โจทย์/ปัญหาของลูกค้า — ELIX Warranty', "the client's brief / problem — ELIX Warranty"),
-    role: tbc('บทบาทของผมใน ELIX Warranty', 'my role on ELIX Warranty'),
+    // problem / role / results: ได้จากเจ้าของแล้ว (ดู source ด้านล่าง)
+    // source: owner, 2026-12-11
+    problem: {
+      th: 'ELIX เป็นแบรนด์ใหม่ที่ต้องมีระบบรับประกันออนไลน์พร้อมใช้ตั้งแต่วันแรก จึงนำปัญหาและจุดอ่อนที่พบระหว่างใช้งาน ZEAL Warranty มาแก้ตั้งแต่ขั้นออกแบบ',
+      en: 'As a new brand, ELIX needed an online warranty system from day one. The design built in the problems and weak points found while running ZEAL Warranty.',
+    },
+    // source: owner, 2026-12-11
+    role: {
+      th: 'ทำคนเดียวทั้งหมด ต่อยอดจากประสบการณ์พัฒนา ZEAL Warranty จึงพัฒนาได้เร็วกว่าเดิม',
+      en: 'Solo project. Building on the ZEAL Warranty experience made delivery faster.',
+    },
     whatIDid: [
       {
         th: 'หน้าตรวจสอบประกันที่เลือกวิธีตรวจสอบได้ 2 แบบ: QR Code และ LINE',
@@ -78,7 +87,11 @@ export const projects: Project[] = [
       },
     ],
     tech: ['Next.js', 'Firebase', 'Vercel'],
-    results: [num('ผลลัพธ์ที่วัดได้ — ELIX Warranty', 'measurable result — ELIX Warranty')],
+    // source: owner, 2026-12-11
+    results: [
+      { th: 'มี Dashboard ภาพรวม ระบบเคลม และหน้าวิเคราะห์ข้อมูลสำหรับทีมงาน', en: 'Overview dashboard, claims management and analytics for the team' },
+      { th: 'ใบรับประกันในระบบกว่า 1,200 ใบ (ข้อมูล ธ.ค. 2026)', en: '1,200+ warranties in the system (as of Dec 2026)' },
+    ],
     liveUrl: 'https://warranty.elixthailand.com/check',
     image: '/images/work/elix-warranty-desktop.webp',
     imageSize: { width: 1440, height: 900 },
@@ -99,14 +112,23 @@ export const projects: Project[] = [
       th: 'ZEAL Warranty – ระบบรับประกันและวิเคราะห์ข้อมูล',
       en: 'ZEAL Warranty – Warranty & Data Analytics System',
     },
+    // source: owner, 2026-12-12
     summary: {
-      th: 'ระบบรับประกันฟิล์มพร้อมแดชบอร์ดดูข้อมูลลูกค้าและพิมพ์สติกเกอร์ QR Code สำหรับงานรับประกัน',
-      en: 'A film-warranty system with a dashboard for customer records and printable QR code stickers for warranties.',
+      th: 'ระบบรับประกันออนไลน์ที่แทนใบรับประกันกระดาษแบบ 3 ส่วน พร้อม Dashboard รวมทุกสาขาและ export Excel ให้ทีม Data',
+      en: 'An online warranty system replacing three-part paper forms, with an all-branch dashboard and Excel export for the data team.',
     },
     // แหล่งข้อมูล: summary / whatIDid / imageAlt เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
-    // problem / role / results ยังรอเจ้าของ: เป็น placeholder ของผลงานนี้โดยเฉพาะ (ซ่อนบนเว็บจนกว่าจะเติมข้อมูลจริง)
-    problem: tbc('โจทย์/ปัญหาของลูกค้า — ZEAL Warranty', "the client's brief / problem — ZEAL Warranty"),
-    role: tbc('บทบาทของผมใน ZEAL Warranty', 'my role on ZEAL Warranty'),
+    // problem / role / results: ได้จากเจ้าของแล้ว (ดู source ด้านล่าง)
+    // source: owner, 2026-12-11
+    problem: {
+      th: 'เดิมใช้ใบรับประกันกระดาษแบบฉีก 3 ส่วน ให้บริษัท ลูกค้า และสาขาเก็บคนละส่วน ลูกค้ามักทำหาย สาขาลืมส่งส่วนของบริษัทกลับมา ส่วนข้อมูลที่จดด้วยมือหรือเก็บในระบบปิดก็ดึงออกมาติดตามหรือวิเคราะห์ได้ยาก',
+      en: 'Warranties were issued on three-part paper forms, with one copy each for the company, the customer and the branch. Customers often lost theirs, branches forgot to send the company copy back, and handwritten or closed-system records were hard to retrieve for follow-up or analysis.',
+    },
+    // source: owner, 2026-12-11
+    role: {
+      th: 'ทำคนเดียวทั้งหมด ตั้งแต่ออกแบบ พัฒนา ทดสอบ จนถึงนำไปใช้งานจริง ใช้เวลาพัฒนา 1 เดือน ทดสอบ 1 เดือน และเริ่มใช้งานจริงที่บางสาขาในเดือนที่ 3',
+      en: 'Solo project covering design, development, testing and rollout: one month to build, one month of testing, and a live pilot at selected branches in month three.',
+    },
     whatIDid: [
       {
         th: 'แดชบอร์ดที่มีเมนูหน้าหลัก ลงทะเบียนใหม่ และดูข้อมูลลูกค้า',
@@ -126,7 +148,13 @@ export const projects: Project[] = [
       },
     ],
     tech: ['Next.js', 'Firebase', 'Vercel'],
-    results: [num('ผลลัพธ์ที่วัดได้ — ZEAL Warranty', 'measurable result — ZEAL Warranty')],
+    // source: owner, 2026-12-11
+    results: [
+      { th: 'เปลี่ยนใบรับประกันกระดาษเป็นระบบออนไลน์ ไม่มีปัญหาใบหายหรือเอกสารตกหล่นระหว่างสาขากับบริษัทอีก', en: 'Replaced paper forms with an online system, so warranties are no longer lost between customers, branches and head office' },
+      { th: 'ตัดขั้นตอนจดมือ ฉีกแยกเอกสาร และส่งไปบริษัทแม่ ประหยัดทั้งเวลาและต้นทุน', en: 'Removed handwriting, form splitting and shipping to head office, saving time and cost' },
+      { th: 'มี Dashboard สรุปข้อมูลรวมทุกสาขาสำหรับผู้บริหาร และ export เป็น Excel ให้ทีม Data วิเคราะห์ต่อ', en: 'Executive dashboard consolidating all branches, plus Excel export for the data team' },
+      { th: 'งานรับประกันในระบบกว่า 19,000 รายการ (ข้อมูล ธ.ค. 2026)', en: '19,000+ warranty jobs in the system (as of Dec 2026)' },
+    ],
     repoUrl: 'https://github.com/sixday-dev/zeal-warranty-system',
     image: '/images/work/zeal-warranty-desktop.webp',
     imageSize: { width: 1440, height: 672 },
@@ -137,58 +165,9 @@ export const projects: Project[] = [
     categoryKey: 'data',
   },
   {
-    slug: 'ud-auto-glass-booking',
+    slug: 'elix-thailand',
     featured: true,
     order: 3,
-    name: 'UD Auto Glass Booking',
-    seoKind: { th: 'ระบบจองคิว', en: 'Booking System' },
-    isApp: true,
-    title: {
-      th: 'UD Auto Glass Booking – ระบบจองคิวและ Dashboard',
-      en: 'UD Auto Glass Booking – Appointment Booking & Dashboard',
-    },
-    summary: {
-      th: 'ระบบจองคิวเข้ารับบริการแบบ 3 ขั้นตอน เลือกบริการ กรอกรายละเอียด และยืนยัน พร้อม Dashboard',
-      en: 'A 3-step service booking flow — choose a service, enter details, confirm — with a dashboard.',
-    },
-    // แหล่งข้อมูล: summary / whatIDid / imageAlt เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
-    // problem / role / results ยังรอเจ้าของ: เป็น placeholder ของผลงานนี้โดยเฉพาะ (ซ่อนบนเว็บจนกว่าจะเติมข้อมูลจริง)
-    problem: tbc('โจทย์/ปัญหาของลูกค้า — UD Auto Glass Booking', "the client's brief / problem — UD Auto Glass Booking"),
-    role: tbc('บทบาทของผมใน UD Auto Glass Booking', 'my role on UD Auto Glass Booking'),
-    whatIDid: [
-      {
-        th: 'ขั้นตอนจองคิว 3 ขั้น: เลือกบริการ → รายละเอียด → ยืนยัน',
-        en: 'A 3-step flow: Select service → Details → Confirm.',
-      },
-      {
-        th: 'ฟอร์มข้อมูลรถ (ยี่ห้อ รุ่น เลขทะเบียน) และอัปโหลดรูปความเสียหาย (บังคับ)',
-        en: 'A car details form (make, model, license plate) with a required damage-photo upload.',
-      },
-      {
-        th: 'เลือกสถานที่รับบริการได้ทั้งเข้ารับบริการที่สาขาและบริการนอกสถานที่ พร้อมเลือกสาขา',
-        en: 'Choose between in-branch service and on-site service, with a branch selector.',
-      },
-      {
-        th: 'เลือกวันและเวลานัดหมาย',
-        en: 'Pick the appointment date and time.',
-      },
-    ],
-    tech: ['Full-stack', '[รอยืนยัน: tech stack]'],
-    results: [num('ผลลัพธ์ที่วัดได้ — UD Auto Glass Booking', 'measurable result — UD Auto Glass Booking')],
-    repoUrl: 'https://github.com/sixday-dev/showcase-ud-auto-glass-UDG',
-    image: '/images/work/ud-auto-glass-booking-desktop.webp',
-    imageSize: { width: 1209, height: 906 },
-    imageAlt: {
-      th: 'ฟอร์มจองคิว UD Auto Glass ขั้นที่ 2 จาก 3 มีช่องข้อมูลรถ ช่องอัปโหลดรูปความเสียหาย ตัวเลือกเข้ารับบริการที่สาขาหรือนอกสถานที่ และช่องเลือกวันที่',
-      en: 'The UD Auto Glass booking form at step 2 of 3, with car detail fields, a damage-photo upload, a choice of branch or on-site service, and a date picker.',
-    },
-    categoryKey: 'fullStack',
-  },
-  // ---------------- ผลงานอื่น ----------------
-  {
-    slug: 'elix-thailand',
-    featured: false,
-    order: 4,
     name: 'ELIX Thailand',
     seoKind: { th: 'เว็บไซต์แบรนด์', en: 'Brand Website' },
     isApp: false,
@@ -196,14 +175,23 @@ export const projects: Project[] = [
       th: 'ELIX Thailand – เว็บแบรนด์ฟิล์ม Hi-End',
       en: 'ELIX Thailand – Hi-End Window Film Brand Website',
     },
+    // source: owner, 2026-12-12
     summary: {
-      th: 'เว็บไซต์แบรนด์ฟิล์มกรองแสงรถยนต์ระดับ Hi-End แนะนำฟิล์มซีรีส์ Diamond, Platinum และ Gold',
-      en: 'A brand website for Hi-End car window film, presenting the Diamond, Platinum and Gold series.',
+      th: 'เว็บไซต์เปิดตัวแบรนด์ฟิล์มกรองแสง ELIX ให้ลูกค้าดูรุ่นฟิล์ม รีวิว ราคาโดยประมาณ และรายชื่อตัวแทนจำหน่าย',
+      en: 'Launch website for the ELIX window-film brand: film series, reviews, rough pricing and a dealer list.',
     },
     // แหล่งข้อมูล: summary / whatIDid / imageAlt เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
-    // problem / role / results ยังรอเจ้าของ: เป็น placeholder ของผลงานนี้โดยเฉพาะ (ซ่อนบนเว็บจนกว่าจะเติมข้อมูลจริง)
-    problem: tbc('โจทย์/ปัญหาของลูกค้า — ELIX Thailand', "the client's brief / problem — ELIX Thailand"),
-    role: tbc('บทบาทของผมใน ELIX Thailand', 'my role on ELIX Thailand'),
+    // problem / role: ได้จากเจ้าของแล้ว (ดู source ด้านล่าง); results ยังรอเจ้าของ (ซ่อนบนเว็บ)
+    // source: owner, 2026-12-12
+    problem: {
+      th: 'ELIX เป็นแบรนด์ฟิล์มกรองแสงใหม่ ต้องมีเว็บไซต์สำหรับเปิดตัวแบรนด์ ให้ลูกค้าดูรุ่นฟิล์ม รีวิวผลงานติดตั้ง และราคาโดยประมาณ หาตัวแทนจำหน่ายได้สะดวก และใช้เป็นฐานการตลาดด้าน SEO, AEO และ GEO',
+      en: 'ELIX was a new window-film brand that needed a launch website where customers could browse film series, see installation reviews and rough pricing, find dealers easily, and that would anchor SEO, AEO and GEO marketing.',
+    },
+    // source: owner, 2026-12-12
+    role: {
+      th: 'ทำคนเดียวทั้งหมด ตั้งแต่วางแผน ออกแบบ ผลิตภาพนิ่งและวิดีโอประกอบเว็บ จนถึงพัฒนาเว็บไซต์ ใช้เวลาราว 1 เดือน',
+      en: 'Solo project covering planning, design, photo and video production, and development, delivered in about a month.',
+    },
     whatIDid: [
       {
         th: 'หน้าแรกพร้อมเมนูผลิตภัณฑ์ นวัตกรรม ราคา ผลงานติดตั้ง และติดต่อเรา',
@@ -217,6 +205,27 @@ export const projects: Project[] = [
         th: 'ธีมมืดและภาพเคลื่อนไหวเพื่อสื่อภาพลักษณ์พรีเมียมของแบรนด์',
         en: 'A dark theme and motion to convey the brand’s premium image.',
       },
+      // เพิ่มจากการเปิดดูเว็บจริง https://elixthailand.com เมื่อ 2026-12-12 (เฉพาะฟีเจอร์ที่เห็นบนหน้าเว็บ)
+      {
+        th: 'หน้าผลิตภัณฑ์แยกตามซีรีส์ Diamond, Platinum และ Gold พร้อมค่าสเปกของแต่ละรุ่น เช่น แสงผ่าน การปิดกั้นอินฟราเรดและ UV',
+        en: 'Product pages for the Diamond, Platinum and Gold series, with each model’s specs such as light transmission and infrared and UV blocking.',
+      },
+      {
+        th: 'หน้าผลงานติดตั้ง แสดงรถ รุ่นฟิล์ม และวันที่ติดตั้ง แบ่งเป็นฟิล์มมาตรฐานและฟิล์มนวัตกรรม พร้อมปุ่มดูรีวิวในแต่ละงาน',
+        en: 'An installations gallery showing the car, film model and install date, split into standard and innovation films, with a review button on each job.',
+      },
+      {
+        th: 'หน้าราคาติดตั้ง แยกตามซีรีส์และประเภทรถ พร้อมหมายเหตุว่าราคาอาจแตกต่างตามรุ่นและขนาดรถ',
+        en: 'A pricing page by series and vehicle type, noting that prices vary by model and size.',
+      },
+      {
+        th: 'หน้านวัตกรรมสำหรับฟิล์มพรีออเดอร์ (AURORA, MIRAGE, PEARL, EMERALD, AEGIS)',
+        en: 'An innovation page for pre-order films (AURORA, MIRAGE, PEARL, EMERALD, AEGIS).',
+      },
+      {
+        th: 'หน้าติดต่อที่มีรายชื่อตัวแทนจัดจำหน่าย แสดงชื่อ เบอร์โทร เวลาทำการ และลิงก์แผนที่ พร้อมปุ่มนัดหมายผ่าน LINE',
+        en: 'A contact page listing dealers with name, phone, opening hours and a map link, plus a LINE appointment button.',
+      },
     ],
     tech: ['Next.js'],
     results: [num('ผลลัพธ์ที่วัดได้ — ELIX Thailand', 'measurable result — ELIX Thailand')],
@@ -229,10 +238,11 @@ export const projects: Project[] = [
     },
     categoryKey: 'fullStack',
   },
+  // ---------------- ผลงานอื่น ----------------
   {
     slug: 'ud-auto-glass',
     featured: false,
-    order: 5,
+    order: 4,
     name: 'UD Auto Glass',
     seoKind: { th: 'เว็บศูนย์กระจกรถยนต์', en: 'Car Glass Website' },
     isApp: false,
@@ -276,7 +286,7 @@ export const projects: Project[] = [
   {
     slug: '27speed',
     featured: false,
-    order: 6,
+    order: 5,
     name: '27Speed',
     seoKind: { th: 'เว็บศูนย์บริการรถยนต์', en: 'Car Service Website' },
     isApp: false,
@@ -320,7 +330,7 @@ export const projects: Project[] = [
   {
     slug: 'uda-website',
     featured: false,
-    order: 7,
+    order: 6,
     name: 'UDA Website',
     seoKind: { th: 'ยกเครื่อง UI/UX', en: 'UI/UX Overhaul' },
     isApp: false,
@@ -360,7 +370,7 @@ export const projects: Project[] = [
   {
     slug: 'zeal-protech',
     featured: false,
-    order: 8,
+    order: 7,
     name: 'ZEAL PROTECH',
     seoKind: { th: 'ปรับปรุงเว็บไซต์', en: 'Website Renewal' },
     isApp: false,
@@ -404,7 +414,7 @@ export const projects: Project[] = [
   {
     slug: 'jobesan',
     featured: false,
-    order: 9,
+    order: 8,
     name: 'JOBESAN',
     seoKind: { th: 'เว็บแอปหางาน', en: 'Job-Search Web App' },
     isApp: true,
@@ -442,6 +452,65 @@ export const projects: Project[] = [
     imageAlt: {
       th: 'หน้ารายละเอียดงานของ JOBESAN ตำแหน่งหัวหน้าควบคุมการติดตั้งกระจกรถยนต์ มีหัวเว็บสีน้ำเงิน รายละเอียดงาน คุณสมบัติ สวัสดิการ ปุ่มสมัครทันที และโลโก้บริษัท',
       en: 'A JOBESAN job detail page for a car glass installation supervisor, with a blue header, job details, qualifications, benefits, an apply-now button and the company logo.',
+    },
+    categoryKey: 'fullStack',
+  },
+  {
+    slug: 'ud-auto-glass-booking',
+    featured: false,
+    order: 9,
+    name: 'UD Auto Glass Booking',
+    seoKind: { th: 'ระบบจองคิว (ต้นแบบ)', en: 'Booking System (Prototype)' },
+    // ต้นแบบที่ไม่ได้เปิดใช้งานจริง → CreativeWork (ไม่ระบุ operatingSystem/applicationCategory ใน JSON-LD)
+    isApp: false,
+    title: {
+      // source: owner, 2026-12-11
+      th: 'UD Auto Glass Booking - ระบบจองคิวบริการถึงบ้าน (ต้นแบบ)',
+      en: 'UD Auto Glass Booking - At-home Service Booking (Prototype)',
+    },
+    summary: {
+      th: 'ต้นแบบระบบจองคิวแบบ 3 ขั้นตอน เลือกบริการ กรอกรายละเอียด และยืนยัน พร้อม Dashboard',
+      en: 'A prototype 3-step booking flow — choose a service, enter details, confirm — with a dashboard.',
+    },
+    // แหล่งข้อมูล: summary / whatIDid / imageAlt เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
+    // problem / results / tech: ได้จากเจ้าของแล้ว (ดู source ด้านล่าง); role ยังรอเจ้าของ (ซ่อนบนเว็บ)
+    // source: owner, 2026-12-11
+    problem: {
+      th: 'ผู้บริหารต้องการเปิดบริการถึงบ้านลูกค้า แต่บริษัทยังไม่มีระบบรองรับการจองคิวและจัดการงาน',
+      en: 'Management wanted to launch an at-home service, but the company had no system for booking and managing jobs.',
+    },
+    role: tbc('บทบาทของผมใน UD Auto Glass Booking', 'my role on UD Auto Glass Booking'),
+    whatIDid: [
+      {
+        th: 'ขั้นตอนจองคิว 3 ขั้น: เลือกบริการ → รายละเอียด → ยืนยัน',
+        en: 'A 3-step flow: Select service → Details → Confirm.',
+      },
+      {
+        th: 'ฟอร์มข้อมูลรถ (ยี่ห้อ รุ่น เลขทะเบียน) และอัปโหลดรูปความเสียหาย (บังคับ)',
+        en: 'A car details form (make, model, license plate) with a required damage-photo upload.',
+      },
+      {
+        th: 'เลือกสถานที่รับบริการได้ทั้งเข้ารับบริการที่สาขาและบริการนอกสถานที่ พร้อมเลือกสาขา',
+        en: 'Choose between in-branch service and on-site service, with a branch selector.',
+      },
+      {
+        th: 'เลือกวันและเวลานัดหมาย',
+        en: 'Pick the appointment date and time.',
+      },
+    ],
+    // source: owner, 2026-12-12
+    tech: ['Next.js', 'Firebase'],
+    // source: owner, 2026-12-11
+    results: [
+      { th: 'พัฒนาระบบจองคิวและ Dashboard จนใช้งานได้ครบในรูปแบบต้นแบบ', en: 'Delivered a working booking system and dashboard as a functional prototype' },
+      { th: 'ไม่ได้เปิดใช้งานจริง หลังประเมินร่วมกับผู้บริหารแล้วพบว่าความต้องการของลูกค้ายังไม่มากพอ', en: 'Not launched: after review with management, customer demand was too low to justify it' },
+    ],
+    repoUrl: 'https://github.com/sixday-dev/showcase-ud-auto-glass-UDG',
+    image: '/images/work/ud-auto-glass-booking-desktop.webp',
+    imageSize: { width: 1209, height: 906 },
+    imageAlt: {
+      th: 'ภาพหน้าจอต้นแบบ: ฟอร์มจองคิว UD Auto Glass ขั้นที่ 2 จาก 3 มีช่องข้อมูลรถ ช่องอัปโหลดรูปความเสียหาย ตัวเลือกเข้ารับบริการที่สาขาหรือนอกสถานที่ และช่องเลือกวันที่',
+      en: 'Prototype screenshot: the UD Auto Glass booking form at step 2 of 3, with car detail fields, a damage-photo upload, a choice of branch or on-site service, and a date picker.',
     },
     categoryKey: 'fullStack',
   },

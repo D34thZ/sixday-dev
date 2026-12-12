@@ -12,8 +12,9 @@ export const years = {
     en: '[รอยืนยัน: จำนวนปี Web & Full-stack Development]',
   },
   uiuxDesign: {
-    th: '[รอยืนยัน: จำนวนปี UI/UX & Graphic Design]',
-    en: '[รอยืนยัน: จำนวนปี UI/UX & Graphic Design]',
+    // source: owner, 2026-12-12
+    th: '10+ ปี',
+    en: '10+ years',
   },
   digitalData: {
     th: '[รอยืนยัน: จำนวนปี Digital Strategy & Data]',
@@ -63,7 +64,7 @@ export const expertise: { title: Localized; subtitle: Localized; cards: Expertis
       title: { th: 'การออกแบบ UI/UX และกราฟิก', en: 'UI/UX & Graphic Design' },
       sub: {
         th: design.th ? `ประสบการณ์ ${design.th}` : 'แบรนด์ อัตลักษณ์ และอินเทอร์เฟซ',
-        en: design.en ? `${design.en} of Experience` : 'Branding, visual identity & interfaces',
+        en: design.en ? `${design.en} of experience` : 'Branding, visual identity & interfaces',
       },
       desc: {
         th: 'มองปัญหาด้วยสายตาของดีไซเนอร์ แก้ปัญหาด้วยสมองของนักพัฒนา ประสบการณ์กว่าทศวรรษในการสร้างแบรนด์, อัตลักษณ์องค์กร (Branding) และการออกแบบ User Interface (UI/UX) ที่สวยงามและใช้งานง่าย',

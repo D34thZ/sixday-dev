@@ -52,16 +52,18 @@ export const faqItems: FaqItem[] = [
     id: 'remote',
     q: { th: 'ทำงานแบบ remote ได้ไหม', en: 'Can you work remotely?' },
     a: {
-      th: '[รอยืนยัน: รับงานแบบ remote ได้หรือไม่ และเงื่อนไข]',
-      en: '[รอยืนยัน: whether remote work is possible, and under what conditions]',
+      // source: owner, 2026-12-12
+      th: 'รับงานแบบ remote ได้ ประชุม สรุปงาน และอัปเดตความคืบหน้าทางออนไลน์ตลอดโปรเจกต์',
+      en: 'Yes, I work remotely, with meetings, briefs and progress updates handled online throughout the project.',
     },
   },
   {
     id: 'timeline-price',
     q: { th: 'ใช้เวลาและราคาเท่าไร', en: 'How long does a project take and what does it cost?' },
     a: {
-      th: '[รอยืนยัน: ระยะเวลาและช่วงราคาโดยประมาณ]',
-      en: '[รอยืนยัน: typical timeline and price range]',
+      // source: owner, 2026-12-12 — บรรทัดที่ขึ้นต้นด้วย "• " แสดงเป็นรายการ (FaqSection) ข้อความใน JSON-LD เป็นข้อความเดียวกัน
+      th: 'ขึ้นอยู่กับขอบเขตงาน ตัวอย่างโดยประมาณ:\n• Landing page 15,000–40,000 บาท (1–2 สัปดาห์)\n• เว็บไซต์องค์กรหรือแบรนด์ 40,000–120,000 บาท (3–6 สัปดาห์)\n• เว็บแอปหรือระบบเฉพาะ เช่น ระบบรับประกันหรือระบบจองคิว เริ่มต้น 100,000 บาท (6–12 สัปดาห์)\nราคายังไม่รวมค่าโดเมนและโฮสติ้ง ประเมินราคาจริงให้หลังคุยรายละเอียดงาน',
+      en: "It depends on scope. Rough guide:\n• Landing page THB 15,000–40,000 (1–2 weeks)\n• Company or brand website THB 40,000–120,000 (3–6 weeks)\n• Web app or custom system such as a warranty or booking system from THB 100,000 (6–12 weeks)\nDomain and hosting are not included. I'll give a firm quote after we discuss the details.",
     },
   },
 ];
