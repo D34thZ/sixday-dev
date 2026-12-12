@@ -25,9 +25,15 @@ interface OgProps {
 
 // ภาษาไทยไม่มีช่องว่างระหว่างคำ: แทรก zero-width space ตามขอบคำ (Intl.Segmenter) ให้ตัดบรรทัดได้ ไม่ล้นขอบรูป
 function softWrap(text: string, locale: 'th' | 'en'): string {
-  if (locale !== 'th') return text;
+  // "Hi-End" ห้ามตัดบรรทัดที่ขีดกลาง: ใช้ non-breaking hyphen (U+2011)
+  const t = text.replace(/Hi-End/g, 'Hi‑End');
+  if (locale !== 'th') return t;
   const seg = new Intl.Segmenter('th', { granularity: 'word' });
-  return Array.from(seg.segment(text), (s) => s.segment).join('​');
+  // แบ่งคำเฉพาะส่วนที่ไม่ใช่ "Hi‑End" (ไม่แทรก ZWSP ในคำนี้)
+  return t
+    .split(/(Hi‑End)/)
+    .map((part) => (part === 'Hi‑End' ? part : Array.from(seg.segment(part), (x) => x.segment).join('​')))
+    .join('');
 }
 
 export async function renderOg({ brand, kind, title, subtitle, locale }: OgProps) {

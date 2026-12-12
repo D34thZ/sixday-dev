@@ -71,7 +71,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
 
       <header className="mb-10">
         <h1 className="text-3xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4">
-          {t(project.title)}
+          {t(project.title)
+            .split('Hi-End')
+            .flatMap((part, i) => (i === 0 ? [part] : [<span key={i} className="whitespace-nowrap">Hi-End</span>, part]))}
         </h1>
         <p className={bodyText}>{t(project.summary)}</p>
       </header>
