@@ -20,9 +20,9 @@ export const siteConfig = {
     nicknameTh: 'ปาร์ค',
     // รูปแบบแสดงผล: "Kritsada Khunon (Park)" / "กฤษฎา ขุนอ่อน (ปาร์ค)"
     display: { en: 'Kritsada Khunon (Park)', th: 'กฤษฎา ขุนอ่อน (ปาร์ค)' },
-    // [รอยืนยัน: jobTitle] ค่าชั่วคราวจากหัวข้อไทม์ไลน์แถวแรก รอเจ้าของยืนยัน
+    // source: owner, 2026-12-12 (ยืนยัน jobTitle แล้ว)
     jobTitle: { en: 'Creative Technologist Team Lead', th: 'ครีเอทีฟเทคโนโลจิสต์ หัวหน้าทีม' },
-    // [รอยืนยัน: jobTitle] ชื่อตำแหน่งแบบสั้น ใช้ใน <title>/OG ให้ตรงกับ jobTitle ด้านบนเมื่อเจ้าของยืนยัน
+    // ชื่อตำแหน่งแบบสั้น ใช้ใน <title>/OG (มาจาก jobTitle ที่เจ้าของยืนยันแล้ว)
     roleShort: { en: 'Creative Technologist', th: 'Creative Technologist' },
     image: '/images/profile-kritsada.webp',
     imageAlt: {

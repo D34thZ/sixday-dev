@@ -51,9 +51,10 @@ export const projects: Project[] = [
       th: 'ELIX Warranty – ระบบลงทะเบียนและตรวจสอบประกันฟิล์มออนไลน์',
       en: 'ELIX Warranty – Online Warranty Registration & Verification for Window Film',
     },
+    // source: owner, 2026-12-12
     summary: {
-      th: 'ระบบลงทะเบียนและตรวจสอบประกันฟิล์มกรองแสงออนไลน์ ตรวจสอบได้ด้วย QR Code, LINE หรือรหัสประกัน',
-      en: 'An online system for registering and verifying window-film warranties — check by QR code, LINE or warranty code.',
+      th: 'ระบบรับประกันฟิล์มออนไลน์ของแบรนด์ ELIX ตรวจสอบได้ด้วย QR Code หรือเข้าสู่ระบบด้วย LINE ต่อยอดจากบทเรียนของ ZEAL Warranty',
+      en: "ELIX's online film-warranty system, checkable by QR code or LINE login, built on lessons from ZEAL Warranty.",
     },
     // แหล่งข้อมูล: summary / whatIDid / imageAlt เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
     // problem / role / results: ได้จากเจ้าของแล้ว (ดู source ด้านล่าง)
@@ -111,9 +112,10 @@ export const projects: Project[] = [
       th: 'ZEAL Warranty – ระบบรับประกันและวิเคราะห์ข้อมูล',
       en: 'ZEAL Warranty – Warranty & Data Analytics System',
     },
+    // source: owner, 2026-12-12
     summary: {
-      th: 'ระบบรับประกันฟิล์มพร้อมแดชบอร์ดดูข้อมูลลูกค้าและพิมพ์สติกเกอร์ QR Code สำหรับงานรับประกัน',
-      en: 'A film-warranty system with a dashboard for customer records and printable QR code stickers for warranties.',
+      th: 'ระบบรับประกันออนไลน์ที่แทนใบรับประกันกระดาษแบบ 3 ส่วน พร้อม Dashboard รวมทุกสาขาและ export Excel ให้ทีม Data',
+      en: 'An online warranty system replacing three-part paper forms, with an all-branch dashboard and Excel export for the data team.',
     },
     // แหล่งข้อมูล: summary / whatIDid / imageAlt เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
     // problem / role / results: ได้จากเจ้าของแล้ว (ดู source ด้านล่าง)
@@ -173,14 +175,23 @@ export const projects: Project[] = [
       th: 'ELIX Thailand – เว็บแบรนด์ฟิล์ม Hi-End',
       en: 'ELIX Thailand – Hi-End Window Film Brand Website',
     },
+    // source: owner, 2026-12-12
     summary: {
-      th: 'เว็บไซต์แบรนด์ฟิล์มกรองแสงรถยนต์ระดับ Hi-End แนะนำฟิล์มซีรีส์ Diamond, Platinum และ Gold',
-      en: 'A brand website for Hi-End car window film, presenting the Diamond, Platinum and Gold series.',
+      th: 'เว็บไซต์เปิดตัวแบรนด์ฟิล์มกรองแสง ELIX ให้ลูกค้าดูรุ่นฟิล์ม รีวิว ราคาโดยประมาณ และรายชื่อตัวแทนจำหน่าย',
+      en: 'Launch website for the ELIX window-film brand: film series, reviews, rough pricing and a dealer list.',
     },
     // แหล่งข้อมูล: summary / whatIDid / imageAlt เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
-    // problem / role / results ยังรอเจ้าของ: เป็น placeholder ของผลงานนี้โดยเฉพาะ (ซ่อนบนเว็บจนกว่าจะเติมข้อมูลจริง)
-    problem: tbc('โจทย์/ปัญหาของลูกค้า — ELIX Thailand', "the client's brief / problem — ELIX Thailand"),
-    role: tbc('บทบาทของผมใน ELIX Thailand', 'my role on ELIX Thailand'),
+    // problem / role: ได้จากเจ้าของแล้ว (ดู source ด้านล่าง); results ยังรอเจ้าของ (ซ่อนบนเว็บ)
+    // source: owner, 2026-12-12
+    problem: {
+      th: 'ELIX เป็นแบรนด์ฟิล์มกรองแสงใหม่ ต้องมีเว็บไซต์สำหรับเปิดตัวแบรนด์ ให้ลูกค้าดูรุ่นฟิล์ม รีวิวผลงานติดตั้ง และราคาโดยประมาณ หาตัวแทนจำหน่ายได้สะดวก และใช้เป็นฐานการตลาดด้าน SEO, AEO และ GEO',
+      en: 'ELIX was a new window-film brand that needed a launch website where customers could browse film series, see installation reviews and rough pricing, find dealers easily, and that would anchor SEO, AEO and GEO marketing.',
+    },
+    // source: owner, 2026-12-12
+    role: {
+      th: 'ทำคนเดียวทั้งหมด ตั้งแต่วางแผน ออกแบบ ผลิตภาพนิ่งและวิดีโอประกอบเว็บ จนถึงพัฒนาเว็บไซต์ ใช้เวลาราว 1 เดือน',
+      en: 'Solo project covering planning, design, photo and video production, and development, delivered in about a month.',
+    },
     whatIDid: [
       {
         th: 'หน้าแรกพร้อมเมนูผลิตภัณฑ์ นวัตกรรม ราคา ผลงานติดตั้ง และติดต่อเรา',
@@ -193,6 +204,27 @@ export const projects: Project[] = [
       {
         th: 'ธีมมืดและภาพเคลื่อนไหวเพื่อสื่อภาพลักษณ์พรีเมียมของแบรนด์',
         en: 'A dark theme and motion to convey the brand’s premium image.',
+      },
+      // เพิ่มจากการเปิดดูเว็บจริง https://elixthailand.com เมื่อ 2026-12-12 (เฉพาะฟีเจอร์ที่เห็นบนหน้าเว็บ)
+      {
+        th: 'หน้าผลิตภัณฑ์แยกตามซีรีส์ Diamond, Platinum และ Gold พร้อมค่าสเปกของแต่ละรุ่น เช่น แสงผ่าน การปิดกั้นอินฟราเรดและ UV',
+        en: 'Product pages for the Diamond, Platinum and Gold series, with each model’s specs such as light transmission and infrared and UV blocking.',
+      },
+      {
+        th: 'หน้าผลงานติดตั้ง แสดงรถ รุ่นฟิล์ม และวันที่ติดตั้ง แบ่งเป็นฟิล์มมาตรฐานและฟิล์มนวัตกรรม พร้อมปุ่มดูรีวิวในแต่ละงาน',
+        en: 'An installations gallery showing the car, film model and install date, split into standard and innovation films, with a review button on each job.',
+      },
+      {
+        th: 'หน้าราคาติดตั้ง แยกตามซีรีส์และประเภทรถ พร้อมหมายเหตุว่าราคาอาจแตกต่างตามรุ่นและขนาดรถ',
+        en: 'A pricing page by series and vehicle type, noting that prices vary by model and size.',
+      },
+      {
+        th: 'หน้านวัตกรรมสำหรับฟิล์มพรีออเดอร์ (AURORA, MIRAGE, PEARL, EMERALD, AEGIS)',
+        en: 'An innovation page for pre-order films (AURORA, MIRAGE, PEARL, EMERALD, AEGIS).',
+      },
+      {
+        th: 'หน้าติดต่อที่มีรายชื่อตัวแทนจัดจำหน่าย แสดงชื่อ เบอร์โทร เวลาทำการ และลิงก์แผนที่ พร้อมปุ่มนัดหมายผ่าน LINE',
+        en: 'A contact page listing dealers with name, phone, opening hours and a map link, plus a LINE appointment button.',
       },
     ],
     tech: ['Next.js'],
@@ -441,7 +473,7 @@ export const projects: Project[] = [
       en: 'A prototype 3-step booking flow — choose a service, enter details, confirm — with a dashboard.',
     },
     // แหล่งข้อมูล: summary / whatIDid / imageAlt เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
-    // problem / results: ได้จากเจ้าของแล้ว (ดู source ด้านล่าง); role และ tech ยังรอเจ้าของ (ซ่อนบนเว็บ)
+    // problem / results / tech: ได้จากเจ้าของแล้ว (ดู source ด้านล่าง); role ยังรอเจ้าของ (ซ่อนบนเว็บ)
     // source: owner, 2026-12-11
     problem: {
       th: 'ผู้บริหารต้องการเปิดบริการถึงบ้านลูกค้า แต่บริษัทยังไม่มีระบบรองรับการจองคิวและจัดการงาน',
@@ -466,7 +498,8 @@ export const projects: Project[] = [
         en: 'Pick the appointment date and time.',
       },
     ],
-    tech: ['Full-stack', '[รอยืนยัน: tech stack]'],
+    // source: owner, 2026-12-12
+    tech: ['Next.js', 'Firebase'],
     // source: owner, 2026-12-11
     results: [
       { th: 'พัฒนาระบบจองคิวและ Dashboard จนใช้งานได้ครบในรูปแบบต้นแบบ', en: 'Delivered a working booking system and dashboard as a functional prototype' },

@@ -5,6 +5,33 @@ import { isLocale, pick } from '../../../lib/i18n';
 import { resolveFaq } from '../../../data/faq';
 import { faqLabels } from '../../../data/ui';
 
+/** คำตอบหลายบรรทัด: บรรทัดที่ขึ้นต้นด้วย "• " แสดงเป็นรายการ ส่วนที่เหลือเป็นย่อหน้า */
+function Answer({ text }: { text: string }) {
+  const blocks: { list: boolean; lines: string[] }[] = [];
+  for (const line of text.split('\n')) {
+    const list = line.startsWith('• ');
+    const last = blocks[blocks.length - 1];
+    if (last && last.list === list && list) last.lines.push(line.slice(2));
+    else blocks.push({ list, lines: [list ? line.slice(2) : line] });
+  }
+  const text2 = 'text-base text-slate-700 dark:text-slate-300';
+  return (
+    <div className={`px-6 pb-6 space-y-3 ${text2}`}>
+      {blocks.map((b, i) =>
+        b.list ? (
+          <ul key={i} className="list-disc space-y-1 pl-6 marker:text-slate-400">
+            {b.lines.map((l, j) => (
+              <li key={j}>{l}</li>
+            ))}
+          </ul>
+        ) : (
+          <p key={i}>{b.lines.join(' ')}</p>
+        ),
+      )}
+    </div>
+  );
+}
+
 export default function FaqSection({ locale }: { locale: string }) {
   const loc = isLocale(locale) ? locale : 'en';
   const items = resolveFaq(loc);
@@ -27,7 +54,7 @@ export default function FaqSection({ locale }: { locale: string }) {
                 +
               </span>
             </summary>
-            <p className="px-6 pb-6 text-base text-slate-700 dark:text-slate-300">{item.a}</p>
+            <Answer text={item.a} />
           </details>
         ))}
       </div>
