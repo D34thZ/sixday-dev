@@ -56,8 +56,8 @@ export const projects: Project[] = [
       th: 'ระบบรับประกันฟิล์มออนไลน์ของแบรนด์ ELIX ตรวจสอบได้ด้วย QR Code หรือเข้าสู่ระบบด้วย LINE ต่อยอดจากบทเรียนของ ZEAL Warranty',
       en: "ELIX's online film-warranty system, checkable by QR code or LINE login, built on lessons from ZEAL Warranty.",
     },
-    // แหล่งข้อมูล: summary / whatIDid / imageAlt เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
-    // problem / role / results: ได้จากเจ้าของแล้ว (ดู source ด้านล่าง)
+    // summary: จากเจ้าของ (source: owner, 2026-12-12) · problem / role / results: จากเจ้าของ (source: owner, 2026-12-11)
+    // whatIDid / imageAlt: เขียนจากเว็บจริงและภาพที่แคป (D2) และตรวจกับหน้า /check จริงเมื่อ 2026-12-11
     // source: owner, 2026-12-11
     problem: {
       th: 'ELIX เป็นแบรนด์ใหม่ที่ต้องมีระบบรับประกันออนไลน์พร้อมใช้ตั้งแต่วันแรก จึงนำปัญหาและจุดอ่อนที่พบระหว่างใช้งาน ZEAL Warranty มาแก้ตั้งแต่ขั้นออกแบบ',
@@ -117,8 +117,8 @@ export const projects: Project[] = [
       th: 'ระบบรับประกันออนไลน์ที่แทนใบรับประกันกระดาษแบบ 3 ส่วน พร้อม Dashboard รวมทุกสาขาและ export Excel ให้ทีม Data',
       en: 'An online warranty system replacing three-part paper forms, with an all-branch dashboard and Excel export for the data team.',
     },
-    // แหล่งข้อมูล: summary / whatIDid / imageAlt เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
-    // problem / role / results: ได้จากเจ้าของแล้ว (ดู source ด้านล่าง)
+    // summary: จากเจ้าของ (source: owner, 2026-12-12) · problem / role / results: จากเจ้าของ (source: owner, 2026-12-11)
+    // whatIDid / imageAlt: เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
     // source: owner, 2026-12-11
     problem: {
       th: 'เดิมใช้ใบรับประกันกระดาษแบบฉีก 3 ส่วน ให้บริษัท ลูกค้า และสาขาเก็บคนละส่วน ลูกค้ามักทำหาย สาขาลืมส่งส่วนของบริษัทกลับมา ส่วนข้อมูลที่จดด้วยมือหรือเก็บในระบบปิดก็ดึงออกมาติดตามหรือวิเคราะห์ได้ยาก',
@@ -180,8 +180,8 @@ export const projects: Project[] = [
       th: 'เว็บไซต์เปิดตัวแบรนด์ฟิล์มกรองแสง ELIX ให้ลูกค้าดูรุ่นฟิล์ม รีวิว ราคาโดยประมาณ และรายชื่อตัวแทนจำหน่าย',
       en: 'Launch website for the ELIX window-film brand: film series, reviews, rough pricing and a dealer list.',
     },
-    // แหล่งข้อมูล: summary / whatIDid / imageAlt เขียนจากเว็บจริงและภาพที่แคป (D2) ไม่ใช่บทบาทที่เจ้าของระบุ — ตรวจว่าตรงกับงานจริง
-    // problem / role: ได้จากเจ้าของแล้ว (ดู source ด้านล่าง); results ยังรอเจ้าของ (ซ่อนบนเว็บ)
+    // summary / problem / role: จากเจ้าของ (source: owner, 2026-12-12) · results: ยังรอเจ้าของ (ซ่อนบนเว็บ)
+    // whatIDid / imageAlt: เขียนจากเว็บจริงและภาพที่แคป (D2) เพิ่มรายการจากการเปิดดู elixthailand.com เมื่อ 2026-12-12
     // source: owner, 2026-12-12
     problem: {
       th: 'ELIX เป็นแบรนด์ฟิล์มกรองแสงใหม่ ต้องมีเว็บไซต์สำหรับเปิดตัวแบรนด์ ให้ลูกค้าดูรุ่นฟิล์ม รีวิวผลงานติดตั้ง และราคาโดยประมาณ หาตัวแทนจำหน่ายได้สะดวก และใช้เป็นฐานการตลาดด้าน SEO, AEO และ GEO',
