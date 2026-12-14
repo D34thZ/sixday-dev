@@ -29,7 +29,7 @@ export interface Project {
   tech: string[];
   results: Localized[];
   liveUrl?: string;
-  repoUrl?: string; // ลิงก์ github.com/sixday-dev/... ของผลงานเดิม — ห้ามแก้ (งานค้างรอเปลี่ยนชื่อ org)
+  repoUrl?: string; // ลิงก์ repo ของผลงานบน github.com/D34thZ/...
   image: string;
   /** ขนาดจริงของไฟล์ภาพ (กัน CLS ใน next/image) */
   imageSize: { width: number; height: number };
@@ -155,7 +155,7 @@ export const projects: Project[] = [
       { th: 'มี Dashboard สรุปข้อมูลรวมทุกสาขาสำหรับผู้บริหาร และ export เป็น Excel ให้ทีม Data วิเคราะห์ต่อ', en: 'Executive dashboard consolidating all branches, plus Excel export for the data team' },
       { th: 'งานรับประกันในระบบกว่า 19,000 รายการ (ข้อมูล ธ.ค. 2026)', en: '19,000+ warranty jobs in the system (as of Dec 2026)' },
     ],
-    repoUrl: 'https://github.com/sixday-dev/zeal-warranty-system',
+    repoUrl: 'https://github.com/D34thZ/zeal-warranty-system',
     image: '/images/work/zeal-warranty-desktop.webp',
     imageSize: { width: 1440, height: 672 },
     imageAlt: {
@@ -372,7 +372,7 @@ export const projects: Project[] = [
     ],
     tech: ['React'],
     results: [num('ผลลัพธ์ที่วัดได้ — UDA Website', 'measurable result — UDA Website')],
-    repoUrl: 'https://github.com/sixday-dev/uda-website-showcase',
+    repoUrl: 'https://github.com/D34thZ/uda-website-showcase',
     image: '/images/work/uda-website-desktop.webp',
     imageSize: { width: 1440, height: 953 },
     imageAlt: {
@@ -416,7 +416,7 @@ export const projects: Project[] = [
     ],
     tech: ['HTML', 'CSS', 'JavaScript'],
     results: [num('ผลลัพธ์ที่วัดได้ — ZEAL PROTECH', 'measurable result — ZEAL PROTECH')],
-    repoUrl: 'https://github.com/sixday-dev/zeal-website-showcase',
+    repoUrl: 'https://github.com/D34thZ/zeal-website-showcase',
     image: '/images/work/zeal-protech-desktop.webp',
     imageSize: { width: 1440, height: 767 },
     imageAlt: {
@@ -460,7 +460,7 @@ export const projects: Project[] = [
     ],
     tech: ['React', 'Supabase'],
     results: [num('ผลลัพธ์ที่วัดได้ — JOBESAN', 'measurable result — JOBESAN')],
-    repoUrl: 'https://github.com/sixday-dev/jobesan-app-showcase',
+    repoUrl: 'https://github.com/D34thZ/jobesan-app-showcase',
     image: '/images/work/jobesan-desktop.webp',
     imageSize: { width: 1117, height: 907 },
     imageAlt: {
@@ -519,7 +519,7 @@ export const projects: Project[] = [
       { th: 'พัฒนาระบบจองคิวและ Dashboard จนใช้งานได้ครบในรูปแบบต้นแบบ', en: 'Delivered a working booking system and dashboard as a functional prototype' },
       { th: 'ไม่ได้เปิดใช้งานจริง หลังประเมินร่วมกับผู้บริหารแล้วพบว่าความต้องการของลูกค้ายังไม่มากพอ', en: 'Not launched: after review with management, customer demand was too low to justify it' },
     ],
-    repoUrl: 'https://github.com/sixday-dev/showcase-ud-auto-glass-UDG',
+    repoUrl: 'https://github.com/D34thZ/showcase-ud-auto-glass-UDG',
     image: '/images/work/ud-auto-glass-booking-desktop.webp',
     imageSize: { width: 1209, height: 906 },
     imageAlt: {
