@@ -228,7 +228,21 @@ export const projects: Project[] = [
       },
     ],
     tech: ['Next.js'],
-    results: [num('ผลลัพธ์ที่วัดได้ — ELIX Thailand', 'measurable result — ELIX Thailand')],
+    // results: Google PageSpeed Insights, mobile, 2026-12-14; ตัวเลขจำนวนซีรีส์/รุ่น/งาน ตรวจจาก elixthailand.com เมื่อ 2026-12-14
+    results: [
+      {
+        th: 'ได้คะแนน 100 ด้าน Performance, Best Practices และ SEO ใน Google PageSpeed Insights บนมือถือ (ธ.ค. 2026)',
+        en: 'Scores 100 for Performance, Best Practices and SEO in Google PageSpeed Insights on mobile (Dec 2026)',
+      },
+      {
+        th: 'Largest Contentful Paint 1.7 วินาที และ Accessibility 94 บนมือถือ',
+        en: '1.7 s Largest Contentful Paint and 94 for Accessibility on mobile',
+      },
+      {
+        th: 'นำเสนอฟิล์ม 3 ซีรีส์ ฟิล์มนวัตกรรม 5 รุ่น และผลงานติดตั้ง 12 งาน พร้อมรายชื่อตัวแทนจำหน่าย',
+        en: 'Showcases 3 film series, 5 innovation films and 12 installations, with a dealer list',
+      },
+    ],
     liveUrl: 'https://elixthailand.com',
     image: '/images/work/elixthailand-desktop.webp',
     imageSize: { width: 1440, height: 900 },
