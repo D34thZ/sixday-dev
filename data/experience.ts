@@ -109,8 +109,7 @@ export const timeline: TimelineEntry[] = [
     places: [
       {
         id: 'tita-clinic',
-        // [รอยืนยัน: ชื่ออังกฤษ] ใช้ชื่อไทยในหน้า /en ไปก่อน
-        org: { en: 'ทิตาคลินิก เวชกรรม', th: 'ทิตาคลินิก เวชกรรม' },
+        org: { en: 'Tita Clinic', th: 'ทิตาคลินิก เวชกรรม' },
         period: { start: { y: 2019, m: 6 }, end: { y: 2022, m: 12 } },
         description: {
           en: 'Graphic design, content production, ad campaigns and WordPress website maintenance.',
@@ -119,8 +118,7 @@ export const timeline: TimelineEntry[] = [
       },
       {
         id: 'roma-clinic',
-        // [รอยืนยัน: ชื่ออังกฤษ] ใช้ชื่อไทยในหน้า /en ไปก่อน
-        org: { en: 'โรมาคลินิก เวชกรรม', th: 'โรมาคลินิก เวชกรรม' },
+        org: { en: 'Roma Clinic', th: 'โรมาคลินิก เวชกรรม' },
         period: { start: { y: 2019, m: 6 }, end: { y: 2022, m: 12 } },
         description: {
           en: 'Graphic design, content production, ad campaigns and WordPress website maintenance.',
@@ -139,8 +137,7 @@ export const timeline: TimelineEntry[] = [
     places: [
       {
         id: 'jood3jood',
-        // [รอยืนยัน: ชื่ออังกฤษ] ใช้ชื่อไทยในหน้า /en ไปก่อน
-        org: { en: 'จุด3จุด', th: 'จุด3จุด' },
+        org: { en: 'Jood3jood', th: 'จุด3จุด' },
         logo: '/images/logos/logo-jood3jood.webp',
       },
     ],
