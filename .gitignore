@@ -45,3 +45,6 @@ next-env.d.ts
 
 # internal briefs (not committed)
 docs/briefs/
+
+# pony-trail audit snapshots (local tooling)
+.pony-trail/
