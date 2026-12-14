@@ -96,7 +96,8 @@ export const timeline: TimelineEntry[] = [
       },
       {
         id: 't-auto-shop',
-        org: { en: 'T auto shop (Chiang Mai)', th: 'T auto shop (เชียงใหม่)' },
+        org: { en: 'T auto shop', th: 'T auto shop' },
+        location: { en: 'Chiang Mai, Thailand', th: 'เชียงใหม่, ประเทศไทย' },
         role: { en: 'Video Editor', th: 'ตัดต่อวิดีโอ' },
         period: { start: { y: 2022, m: 8 }, end: { y: 2023, m: 12 } },
       },
