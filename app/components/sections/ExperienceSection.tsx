@@ -50,7 +50,7 @@ const Period: React.FC<{ period: ResolvedPeriod }> = ({ period }) => (
   </>
 );
 
-// โลโก้ fallback: ตัวอักษรย่อของชื่อบริษัท (ใช้เมื่อยังไม่มีโลโก้ที่ตรงกับบริษัท)
+// โลโก้ fallback: ตัวอักษรย่อจากชื่อภาษาอังกฤษของบริษัทเสมอ (ทั้ง /th และ /en) เมื่อยังไม่มีโลโก้ที่ตรง
 const initials = (org: string) => {
   // ถ้ามีชื่อแบรนด์ภาษาอังกฤษในวงเล็บ ใช้ตัวย่อจากชื่อนั้น (เช่น "ELIX Thailand" → ET)
   const brand = org.match(/\(([A-Za-z][^)]*)\)/)?.[1];
@@ -77,7 +77,7 @@ const PlaceItem: React.FC<{ place: ResolvedPlace }> = ({ place }) => (
         aria-hidden="true"
         className="h-16 w-16 flex-shrink-0 flex items-center justify-center rounded-lg bg-blue-100 text-blue-800 text-lg font-bold shadow-md dark:bg-blue-900/50 dark:text-blue-200"
       >
-        {initials(place.org)}
+        {initials(place.orgEn)}
       </span>
     )}
     <div className="space-y-1 text-sm text-slate-600 dark:text-slate-300">

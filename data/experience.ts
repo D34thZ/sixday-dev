@@ -199,6 +199,7 @@ export function resolvePeriod(period: Period, locale: Locale): ResolvedPeriod {
 export interface ResolvedPlace {
   id: string;
   org: string;
+  orgEn: string; // ชื่อ en เสมอ — ใช้คำนวณตัวย่อไอคอน
   role?: string;
   period?: ResolvedPeriod;
   domain?: string;
@@ -222,6 +223,7 @@ export function resolveTimeline(locale: Locale): ResolvedEntry[] {
     places: e.places.map((p) => ({
       id: p.id,
       org: p.org[locale],
+      orgEn: p.org.en,
       role: p.role?.[locale],
       period: p.period && resolvePeriod(p.period, locale),
       domain: p.domain,
